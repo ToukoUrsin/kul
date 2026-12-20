@@ -1,62 +1,139 @@
-"""Collect every number shown anywhere (app, README, write-up, film) into numbers.json, from the eval outputs.
-usage: python eval/numbers.py  -> numbers.json and web/public/numbers.json"""
-import json, os, random, subprocess, sys, time
+"""Every number shown anywhere (app, README, write-up, film) comes from numbers.json, built here from eval/out.
+  python eval/make_numbers.py   -> numbers.json, web/public/numbers.json, README results table"""
+import json, os, random, re, subprocess, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "eval", "out")
 
-SETS = [  # (label shown, file, extra baseline file or None)
-    ("Real scanned sheets (Chhattisgarh 2023, Bihar 2025, Odisha 2024): 28 pages", "scans_v1.json", "scans_v1_qwen.json"),
-    ("Born-digital sheets (Kerala 2026)", "kerala26_clean.json", None),
-    ("Born-digital sheets photographed and forwarded (Kerala 2021, synthetic damage)", "kerala21_forwarded.json", None),
+# (key, label, main file, as-published file, qwen file)
+SETS = [
+    ("heldout3", "Held-out set 3: 42 scanned pages never seen, Kul v3 frozen before the run", "heldout3.json", "heldout3_asgiven.json", "heldout3_qwen.json"),
+    ("heldout2", "Held-out set 2: 42 scanned pages, Kul v2 frozen before the run", "heldout2.json", "heldout2_asgiven.json", None),
+    ("heldout1", "Held-out set 1: 34 scanned pages, Kul v1 frozen before the run", "heldout_v1.json", "heldout_v1_asgiven.json", None),
+    ("heldout1_v3", "Held-out set 1 re-run with Kul v3 (after the fact)", "heldout1_v3prompt.json", None, None),
+    ("heldout2_v3", "Held-out set 2 re-run with Kul v3 (after the fact)", "heldout2_v3prompt.json", None, None),
+    ("dev", "Development set: 28 scanned pages used to build Kul", "scans_v6_blanks.json", "scans_v4_asgiven.json", None),
+    ("kerala26", "Born-digital sheets: Kerala 2026, 40 pages, text layer as answer key", "kerala26_clean.json", None, None),
+    ("forwarded", "Kerala 2021 pages with synthetic photo damage, 30 pages", "kerala21_forwarded.json", None, None),
 ]
-NAMES = {"raw_patram": "Patram 1.5, read once, accept everything", "patram_self_abstain": "Patram 1.5, read once, its own 'unclear' marks",
-         "logprob_only": "Patram 1.5, read once, its own confidence", "sums_single_read": "Patram 1.5, read once + the sheet's sums",
-         "kul": "Kul: Patram 1.5 read twice + the sheet's sums"}
+SYSTEMS = [  # (id, name, which file, policy)
+    ("published_raw", "Patram 1.5 on the page as published, accept every number", "asgiven", "raw_patram"),
+    ("published_conf", "Patram 1.5 as published + its own confidence (cut -0.01)", "asgiven", "logprob@-0.01"),
+    ("straight_raw", "Patram 1.5 on the straightened page, accept every number", "main", "raw_patram"),
+    ("straight_selfflag", "... + Patram's own 'unclear' marks", "main", "patram_self_abstain"),
+    ("straight_conf01", "... + its own confidence (cut -0.01)", "main", "logprob@-0.01"),
+    ("straight_conf001", "... + its own confidence (cut -0.001)", "main", "logprob@-0.001"),
+    ("sums_once", "... + the sheet's sums (one read)", "main", "sums_single_read"),
+    ("kul", "Kul: two Patram reads + the sheet's sums", "main", "kul"),
+    ("qwen_kul", "Qwen2.5-VL-7B in Kul's place of Patram (same gate)", "qwen", "kul"),
+    ("qwen_raw", "Qwen2.5-VL-7B on the straightened page, accept every number", "qwen", "raw_patram"),
+]
 
 
-def totals(pages, pol):
+def load(f):
+    if not f or not os.path.exists(os.path.join(OUT, f)):
+        return None
+    return [p for p in json.load(open(os.path.join(OUT, f)))["pages"] if "scores" in p]
+
+
+def tot(pages, pol):
     t = {"cells": 0, "accepted": 0, "wrong": 0, "review": 0}
     for p in pages:
-        s = p.get("scores", {}).get(pol)
+        s = p["scores"].get(pol)
         if s:
             for k in t: t[k] += s[k]
     return t
 
 
-def boot_ci(pages, pol, stat, n=2000, seed=0):
-    rng = random.Random(seed); vals = []
+def ci(pages, pol, n=2000, seed=0):
+    rng = random.Random(seed); v = []
     for _ in range(n):
         smp = [pages[rng.randrange(len(pages))] for _ in pages]
-        vals.append(stat(totals(smp, pol)))
-    vals.sort(); return [vals[int(0.025 * n)], vals[int(0.975 * n) - 1]]
+        t = tot(smp, pol); v.append(t["wrong"] / t["accepted"] if t["accepted"] else 0.0)
+    v.sort(); return [v[int(0.025 * n)], v[int(0.975 * n) - 1]]
 
 
-risk = lambda t: t["wrong"] / t["accepted"] if t["accepted"] else 0.0
-cov = lambda t: t["accepted"] / t["cells"] if t["cells"] else 0.0
+def paired(a, pa, b, pb, n=5000, seed=0):
+    A = {p["id"]: p["scores"][pa] for p in a}; B = {p["id"]: p["scores"][pb] for p in b if pb in p["scores"]}
+    ids = sorted(set(A) & set(B)); rng = random.Random(seed); d = []
+    def r(D, s):
+        acc = sum(D[i]["accepted"] for i in s); return sum(D[i]["wrong"] for i in s) / acc if acc else 0.0
+    for _ in range(n):
+        s = [ids[rng.randrange(len(ids))] for _ in ids]; d.append(r(A, s) - r(B, s))
+    d.sort(); return {"pages": len(ids), "diff": r(A, ids) - r(B, ids), "ci95": [d[int(0.025 * n)], d[int(0.975 * n) - 1]]}
 
-rows, detail = [], {}
-for label, f, qf in SETS:
-    path = os.path.join(OUT, f)
-    if not os.path.exists(path):
+
+sets = {}
+for key, label, fm, fa, fq in SETS:
+    main = load(fm)
+    if not main:
         continue
-    d = json.load(open(path)); pages = [p for p in d["pages"] if "scores" in p]
-    detail[label] = {"pages": len(pages), "file": "eval/out/" + f}
-    for pol, name in NAMES.items():
-        t = totals(pages, pol)
-        rows.append({"set": label, "system": name, "policy": pol, **t,
-                     "risk_ci": boot_ci(pages, pol, risk), "coverage_ci": boot_ci(pages, pol, cov)})
-    if qf and os.path.exists(os.path.join(OUT, qf)):
-        q = [p for p in json.load(open(os.path.join(OUT, qf)))["pages"] if "scores" in p]
-        for pol, name in (("raw_patram", "Qwen2.5-VL-7B, read once, accept everything"), ("kul", "Qwen2.5-VL-7B read twice + the same sums")):
-            t = totals(q, pol)
-            rows.append({"set": label, "system": name, "policy": "qwen_" + pol, **t, "risk_ci": boot_ci(q, pol, risk), "coverage_ci": boot_ci(q, pol, cov)})
+    files = {"main": main, "asgiven": load(fa), "qwen": load(fq)}
+    rows = []
+    for sid, name, which, pol in SYSTEMS:
+        pages = files[which]
+        if not pages:
+            continue
+        t = tot(pages, pol)
+        if not t["cells"]:
+            continue
+        rows.append({"id": sid, "system": name, **t, "accepted_share": t["accepted"] / t["cells"],
+                     "wrong_share": t["wrong"] / t["accepted"] if t["accepted"] else 0.0, "wrong_share_ci95": ci(pages, pol)})
+    cmp = {}
+    if files["asgiven"]:
+        cmp["kul_vs_published_conf"] = paired(main, "kul", files["asgiven"], "logprob@-0.01")
+        cmp["kul_vs_published_raw"] = paired(main, "kul", files["asgiven"], "raw_patram")
+    cmp["kul_vs_straight_conf001"] = paired(main, "kul", main, "logprob@-0.001")
+    cmp["kul_vs_straight_conf01"] = paired(main, "kul", main, "logprob@-0.01")
+    curve = {"patram": [], "kul": []}
+    for cut in ("-3.0", "-1.0", "-0.3", "-0.1", "-0.03", "-0.01", "-0.001"):
+        t = tot(main, "logprob@" + cut)
+        if t["accepted"]: curve["patram"].append({"cut": float(cut), "accepted_share": t["accepted"] / t["cells"], "wrong_share": t["wrong"] / t["accepted"], "wrong": t["wrong"]})
+    for pol, cut in (("kul", -0.5), ("kul@-0.1", -0.1), ("kul@-0.03", -0.03), ("kul@-0.01", -0.01), ("kul@-0.001", -0.001)):
+        t = tot(main, pol)
+        if t["accepted"]: curve["kul"].append({"cut": cut, "accepted_share": t["accepted"] / t["cells"], "wrong_share": t["wrong"] / t["accepted"], "wrong": t["wrong"]})
+    sets[key] = {"label": label, "pages": len(main), "rows": rows, "compare": cmp, "curve": curve}
+
+cord = None
+cp = os.path.join(OUT, "cord_scores.json")
+if os.path.exists(cp):
+    cord = json.load(open(cp))
 commit = subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-out = {"generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "commit": commit, "rows": rows, "sets": detail,
-       "notes": ["Wrong among accepted = numbers Kul (or a baseline) accepted that differ from the answer key. Brackets in numbers.json give 95% bootstrap intervals over pages.",
-                 "Answer keys: Kerala from the PDF text layer; scanned pages from two independent transcriptions that agree (eval/labels/scans).",
-                 "The forwarded-photo set is real Kerala sheets with synthetic damage (half resolution, blur, noise, JPEG quality 20)."]}
+out = {"generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "commit": commit, "sets": sets, "cord": cord,
+       "notes": ["Wrong among accepted = accepted numbers that differ from the answer key. Brackets: 95% bootstrap intervals over pages.",
+                 "Scanned pages: two independent transcriptions, committed before each frozen run (eval/labels). Kerala: the PDF text layer.",
+                 "The forwarded-photo set is real pages with synthetic damage."]}
 json.dump(out, open(os.path.join(ROOT, "numbers.json"), "w"), indent=1)
 os.makedirs(os.path.join(ROOT, "web", "public"), exist_ok=True)
 json.dump(out, open(os.path.join(ROOT, "web", "public", "numbers.json"), "w"))
-for r in rows:
-    print(f"{r['set'][:40]:40s} {r['system'][:48]:48s} acc {cov(r):6.1%} wrong {risk(r):7.3%} ({r['wrong']}) ci {['%.3f%%' % (100 * x) for x in r['risk_ci']]}")
+
+
+def pct(x, d=1):
+    return f"{100 * x:.{d}f}%"
+
+
+lines = []
+if "heldout3" in sets:
+    st = sets["heldout3"]
+    lines.append(f"\n**{st['label']}**\n\n| Way of reading | Numbers accepted | Wrong among accepted |\n|---|---|---|")
+    for r in st["rows"]:
+        if r["id"] in ("straight_selfflag",): continue
+        lines.append(f"| {r['system']} | {pct(r['accepted_share'])} of {r['cells']:,} | {pct(r['wrong_share'], 2)} ({r['wrong']:,}) |")
+lines.append("\n**Every set** (Kul against Patram alone and against Patram's best confidence cut, same reads)\n\n| Set | Kul: accepted, wrong | Patram as published: wrong | Patram straightened + confidence -0.001: accepted, wrong |\n|---|---|---|---|")
+for key in ("heldout3", "heldout2", "heldout1", "heldout2_v3", "heldout1_v3", "dev", "kerala26", "forwarded"):
+    if key not in sets: continue
+    st = sets[key]; R_ = {r["id"]: r for r in st["rows"]}
+    k = R_.get("kul"); p = R_.get("published_raw") or R_.get("straight_raw"); c = R_.get("straight_conf001")
+    if not k: continue
+    lines.append(f"| {st['label']} | {pct(k['accepted_share'])}, {k['wrong']:,} ({pct(k['wrong_share'], 2)}) | "
+                 + (f"{p['wrong']:,} ({pct(p['wrong_share'], 2)})" if p else "-") + " | "
+                 + (f"{pct(c['accepted_share'])}, {c['wrong']:,} ({pct(c['wrong_share'], 2)})" if c else "-") + " |")
+if cord:
+    lines.append("\n**Public benchmark: CORD v2 receipts (test split), the receipt's TOTAL**\n\n| Way of reading | Receipts accepted | Wrong among accepted |\n|---|---|---|")
+    for k, v in cord.items():
+        lines.append(f"| {k} | {v['accepted']} of {v['receipts']} | {v['wrong']} |")
+table = "\n".join(lines) + f"\n\nAll numbers: numbers.json (commit {commit}). Reproduce: `python eval/reproduce.py`.\n"
+rp = os.path.join(ROOT, "README.md")
+md = open(rp).read()
+md = re.sub(r"<!-- RESULTS -->.*<!-- /RESULTS -->", "<!-- RESULTS -->\n" + table.replace("\\", "\\\\") + "<!-- /RESULTS -->", md, flags=re.S)
+open(rp, "w").write(md)
+print(json.dumps({k: [(r["id"], r["accepted"], r["wrong"]) for r in v["rows"]] for k, v in sets.items()}, indent=0)[:3000])

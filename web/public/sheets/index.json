@@ -1,8 +1,22 @@
 [
  {
+  "id": "cg23_005-09",
+  "title": "Bhatgaon (5), Chhattisgarh",
+  "place": "Bhatgaon (5), Chhattisgarh",
+  "election": "Assembly election 2023 · scanned Form 20",
+  "thumb": "/sheets/cg23_005-09_t.jpg",
+  "stats": {
+   "numbers": 672,
+   "accept": 513,
+   "resolved": 5,
+   "review": 112,
+   "abstain": 42
+  }
+ },
+ {
   "id": "br25_100-15",
-  "title": "Bihar, constituency 100",
-  "place": "Bihar, constituency 100",
+  "title": "Barauli (100), Bihar",
+  "place": "Barauli (100), Bihar",
   "election": "Assembly election 2025 · scanned Form 20",
   "thumb": "/sheets/br25_100-15_t.jpg",
   "stats": {
@@ -14,23 +28,9 @@
   }
  },
  {
-  "id": "cg23_015-04",
-  "title": "Chhattisgarh, constituency 15",
-  "place": "Chhattisgarh, constituency 15",
-  "election": "Assembly election 2023 · scanned Form 20",
-  "thumb": "/sheets/cg23_015-04_t.jpg",
-  "stats": {
-   "numbers": 476,
-   "accept": 382,
-   "resolved": 0,
-   "review": 94,
-   "abstain": 0
-  }
- },
- {
   "id": "od24_120-03",
-  "title": "Odisha, constituency 120",
-  "place": "Odisha, constituency 120",
+  "title": "Khandapada (120), Odisha",
+  "place": "Khandapada (120), Odisha",
   "election": "Assembly election 2024 · scanned Form 20",
   "thumb": "/sheets/od24_120-03_t.jpg",
   "stats": {
@@ -42,9 +42,23 @@
   }
  },
  {
+  "id": "cg23_025-04",
+  "title": "Kota (25), Chhattisgarh",
+  "place": "Kota (25), Chhattisgarh",
+  "election": "Assembly election 2023 · scanned Form 20",
+  "thumb": "/sheets/cg23_025-04_t.jpg",
+  "stats": {
+   "numbers": 817,
+   "accept": 0,
+   "resolved": 0,
+   "review": 551,
+   "abstain": 266
+  }
+ },
+ {
   "id": "k26_004-02",
-  "title": "Kerala, constituency 4",
-  "place": "Kerala, constituency 4",
+  "title": "Kanhangad (4), Kerala",
+  "place": "Kanhangad (4), Kerala",
   "election": "Assembly election 2026 · digital Form 20",
   "thumb": "/sheets/k26_004-02_t.jpg",
   "stats": {

@@ -11,6 +11,67 @@ review**, or **abstain** — decided by something the model cannot fake: the she
 votes must add up to its printed total of valid votes; valid + rejected + NOTA must add up to its printed total.
 
 <!-- RESULTS -->
+
+**Held-out set 3: 42 scanned pages never seen, Kul v3 frozen before the run**
+
+| Way of reading | Numbers accepted | Wrong among accepted |
+|---|---|---|
+| Patram 1.5 on the page as published, accept every number | 84.2% of 19,214 | 6.03% (976) |
+| Patram 1.5 as published + its own confidence (cut -0.01) | 74.4% of 19,090 | 3.36% (477) |
+| Patram 1.5 on the straightened page, accept every number | 91.8% of 19,092 | 1.44% (252) |
+| ... + its own confidence (cut -0.01) | 85.2% of 19,050 | 0.37% (60) |
+| ... + its own confidence (cut -0.001) | 76.3% of 19,032 | 0.21% (30) |
+| ... + the sheet's sums (one read) | 72.7% of 19,018 | 0.01% (2) |
+| Kul: two Patram reads + the sheet's sums | 73.3% of 19,018 | 0.01% (2) |
+
+**Held-out set 2: 42 scanned pages, Kul v2 frozen before the run**
+
+| Way of reading | Numbers accepted | Wrong among accepted |
+|---|---|---|
+| Patram 1.5 on the page as published, accept every number | 82.6% of 16,366 | 2.62% (354) |
+| Patram 1.5 as published + its own confidence (cut -0.01) | 81.2% of 16,361 | 2.09% (277) |
+| Patram 1.5 on the straightened page, accept every number | 91.1% of 16,484 | 1.94% (292) |
+| ... + its own confidence (cut -0.01) | 87.3% of 16,447 | 1.12% (161) |
+| ... + its own confidence (cut -0.001) | 81.9% of 16,411 | 0.65% (87) |
+| ... + the sheet's sums (one read) | 84.6% of 16,454 | 0.94% (131) |
+| Kul: two Patram reads + the sheet's sums | 84.9% of 16,454 | 0.94% (131) |
+
+**Held-out set 1: 34 scanned pages, Kul v1 frozen before the run**
+
+| Way of reading | Numbers accepted | Wrong among accepted |
+|---|---|---|
+| Patram 1.5 on the page as published, accept every number | 75.5% of 14,641 | 6.28% (694) |
+| Patram 1.5 as published + its own confidence (cut -0.01) | 68.1% of 14,592 | 3.96% (393) |
+| Patram 1.5 on the straightened page, accept every number | 81.8% of 14,614 | 3.52% (421) |
+| ... + its own confidence (cut -0.01) | 74.8% of 14,579 | 1.43% (156) |
+| ... + its own confidence (cut -0.001) | 66.7% of 14,555 | 0.62% (60) |
+| ... + the sheet's sums (one read) | 66.8% of 14,530 | 0.71% (69) |
+| Kul: two Patram reads + the sheet's sums | 67.7% of 14,529 | 0.56% (55) |
+
+**Development set: 28 scanned pages used to build Kul**
+
+| Way of reading | Numbers accepted | Wrong among accepted |
+|---|---|---|
+| Patram 1.5 on the page as published, accept every number | 71.3% of 12,179 | 2.07% (180) |
+| Patram 1.5 as published + its own confidence (cut -0.01) | 68.3% of 12,177 | 1.40% (116) |
+| Patram 1.5 on the straightened page, accept every number | 76.1% of 12,154 | 1.38% (128) |
+| ... + its own confidence (cut -0.01) | 70.1% of 12,148 | 0.08% (7) |
+| ... + its own confidence (cut -0.001) | 63.9% of 12,147 | 0.00% (0) |
+| ... + the sheet's sums (one read) | 64.5% of 12,148 | 0.01% (1) |
+| Kul: two Patram reads + the sheet's sums | 70.6% of 12,147 | 0.00% (0) |
+
+**Public benchmark: CORD v2 receipts (test split), the receipt's TOTAL**
+
+| Way of reading | Receipts accepted | Wrong among accepted |
+|---|---|---|
+| Patram once, accept the total | 92 of 95 | 3 |
+| Patram once + own confidence >= -0.001 | 41 of 95 | 0 |
+| Patram once + own confidence >= -0.01 | 64 of 95 | 0 |
+| Patram once + own confidence >= -0.1 | 77 of 95 | 0 |
+| Kul: two reads agree + the receipt's sum closes | 61 of 95 | 0 |
+| Kul, or Patram's confidence >= -0.001 | 73 of 95 | 0 |
+
+All numbers: numbers.json (commit 3bbbcfc). Reproduce: `python eval/reproduce.py`.
 <!-- /RESULTS -->
 
 ## How it works (one page through Kul)
@@ -27,13 +88,13 @@ votes must add up to its printed total of valid votes; valid + rejected + NOTA m
    two values Patram read — it never writes a value); review otherwise; abstain when nothing is readable. If a page's
    sums cannot be found for most of its columns, every number on it goes to a person.
 
-Patram does all the reading. The only other open tool is the page-turn fallback's Tesseract orientation detector
-in the web app's upload path (orientation only, no reading).
+Patram does all the reading, including choosing which way up a page is: no other OCR or vision model runs anywhere in Kul.
 
 ## Evaluation
-- **Real scanned sheets, held out.** 78 pages from 39 documents never used while building Kul (Chhattisgarh 2023,
-  Bihar 2025, Odisha 2024), chosen at random. Each page was transcribed twice, independently, and the two transcriptions
-  were committed (eval/labels/) before Kul's settings were frozen and before Kul ran on them. A number is a label only
+- **Real scanned sheets, held out, in three rounds.** 118 pages never used while building Kul (Chhattisgarh 2023,
+  Bihar 2025, Odisha 2024), drawn at random: 34, then 42, then 42 pages. Before each round every page was transcribed twice,
+  independently, both transcriptions were committed (eval/labels/), and that version of Kul was frozen with a git tag
+  (frozen-heldout-v1, -v2, -v3). Each round's failures gave one fix, tested only on the next round's new pages. A number is a label only
   where both transcriptions agree and the row's printed arithmetic holds.
 - **Development set.** 28 other scanned pages, used to build Kul.
 - **Born-digital sheets.** Kerala 2026 Form 20: the PDF text layer is the answer key.
@@ -42,8 +103,9 @@ in the web app's upload path (orientation only, no reading).
   Patram once with a cut on its own token confidence; the sheet's sums with a single read; and Qwen2.5-VL-7B through
   the same gate.
 
-Reproduce: `python eval/reproduce.py` re-scores every number from the stored Patram outputs (eval/cache, no GPU);
-`python eval/reproduce.py --rerun` calls a Patram 1.5 server (PATRAM_URL) and runs everything again.
+Reproduce: `python eval/reproduce.py` re-scores every number from the stored Patram reads (eval/reads, no GPU);
+`python eval/reproduce.py --rerun` fetches every page from its public PDF (eval/sets/), calls a Patram 1.5 server
+(PATRAM_URL) and runs today's Kul on every set again; the frozen rounds run from their git tags.
 
 ## What is real, synthetic, or simulated
 - Every Form 20 page is a real public document from a Chief Electoral Officer's website (links in eval/labels and in the app).
@@ -61,4 +123,4 @@ and village names are not scored.
 - `pip install -r server/requirements.txt`, then `PATRAM_URL=... python -m kul.try_page page.png out.json`.
 - Web app: `server/app.py` (FastAPI) + `web/` (React); `fly deploy`.
 
-Built by Touko Ursin with AI agents (Claude). MIT licence. Patram 1.5 is © BharatGen, Apache 2.0.
+Built by AI agents (Claude) run by Touko Ursin. MIT licence. Patram 1.5 is © BharatGen, Apache 2.0.

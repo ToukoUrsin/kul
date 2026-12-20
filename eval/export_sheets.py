@@ -28,10 +28,30 @@ for it in items:
     cells = [c for r in res["rows"] for c in r["cells"] if isinstance(c.get("value"), int) or c["status"] == "abstain"]
     cnt = lambda s: sum(1 for c in cells if c["status"] == s)
     stats = {"numbers": len(cells), "accept": cnt("accept"), "resolved": cnt("resolved"), "review": cnt("review"), "abstain": cnt("abstain")}
+    # a plain-words reason for every row that needs a person
+    def row_note(r):
+        vals = {c["col"]: c.get("value") for c in r["cells"]}
+        notes = []
+        for t, s in res["equations"]:
+            run = [vals.get(j) for j in range(s, t)]
+            if all(isinstance(v, int) for v in run) and isinstance(vals.get(t), int):
+                tot = sum(run)
+                if tot != vals[t]:
+                    notes.append({"target": t, "from": s, "to": t - 1, "sum": tot, "printed": vals[t]})
+        differ = [{"col": c["col"], "reads": c.get("reads")} for c in r["cells"] if c.get("reads") and c["status"] == "review"]
+        return {"sums": notes, "differ": differ}
+    # where each row sits on the page: the evenly spaced ruled lines between rows (only when they account for every row)
+    from kul.render import row_spans
+    spans = row_spans(img, len(res["rows"]))
+    placed = res["rows"]
+    if not spans:   # a stray header line read as a row: place only the rows that are mostly numbers
+        placed = [r for r in res["rows"] if sum(isinstance(c.get("value"), int) for c in r["cells"]) >= 0.5 * max(res["ncols"], 1)]
+        spans = row_spans(img, len(placed))
+    row_y = {r["key"]: [int(a), int(b)] for r, (a, b) in zip(placed, spans)} if spans else {}
     sheet = {"id": it["id"], "title": it["place"], "place": it["place"], "election": it["election"], "page": it["page"],
              "source_url": it["source_url"], "source_name": it.get("source_name", ""), "image": f"/sheets/{it['id']}.jpg",
              "width": img.width, "height": img.height, "ncols": res["ncols"], "headers": headers,
-             "rows": [{"key": r["key"], "band": r.get("band"), "cells": [{k: v for k, v in c.items() if k in ("col", "value", "status", "why", "reads")} for c in r["cells"]]} for r in res["rows"]],
+             "rows": [{"key": r["key"], "band": r.get("band"), "y": row_y.get(r["key"]), "note": row_note(r) if any(c["status"] == "review" for c in r["cells"]) else None, "cells": [{k: v for k, v in c.items() if k in ("col", "value", "status", "why", "reads")} for c in r["cells"]]} for r in res["rows"]],
              "bands": [[int(a), int(b)] for a, b in res["bands"]], "equations": res["equations"], "stats": stats}
     if it.get("synthetic"): sheet["synthetic"] = it["synthetic"]
     if it.get("note"): sheet["note"] = it["note"]

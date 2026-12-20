@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Cell, Row, Sheet, SheetCard } from "./types";
 import { Upload } from "./Upload";
-import { Evidence } from "./Evidence";
+import { Evidence, useNumbers, pct, n as fmtN } from "./Evidence";
 
 const STATUS_LABEL: Record<string, string> = {
   accept: "Checked",
@@ -19,6 +19,11 @@ export default function App() {
   const [cards, setCards] = useState<SheetCard[]>([]);
   const [sheet, setSheet] = useState<Sheet | null>(null);
   const [loadErr, setLoadErr] = useState("");
+  const nums = useNumbers();
+  const h3 = nums?.sets["heldout3"];
+  const kul = h3?.rows.find(r => r.id === "kul");
+  const pub = h3?.rows.find(r => r.id === "published_raw");
+  const best = h3?.rows.find(r => r.id === "straight_conf001");
 
   useEffect(() => {
     fetch("/sheets/index.json").then(r => r.json()).then((c: SheetCard[]) => {
@@ -51,6 +56,12 @@ export default function App() {
           Each booth's votes in Form 20 must add up to the printed total. Kul has BharatGen's Patram 1.5 read the page twice,
           lets that arithmetic referee, and sends only the numbers that do not add up to a person.
         </p>
+        {kul && pub && (
+          <p className="proof">
+            On {h3!.pages} scanned pages it had never seen, Kul accepted <b>{pct(kul.accepted_share, 0)}</b> of {fmtN(kul.cells)} numbers and got <b>{kul.wrong}</b> wrong.
+            Patram alone, on the pages as published, got <b className="bad">{fmtN(pub.wrong)}</b> wrong ({pct(pub.wrong_share, 1)}){best && <>; on straightened pages with its own confidence, <b className="bad">{fmtN(best.wrong)}</b> wrong at {pct(best.accepted_share, 0)} accepted</>}.
+          </p>
+        )}
       </section>
 
       {loadErr && <p className="err" role="alert">{loadErr}</p>}
@@ -72,27 +83,36 @@ export default function App() {
       </section>
 
       <Upload onResult={s => { setSheet(s); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
-      <Evidence />
+      <Evidence nums={nums} />
 
       <footer className="foot">
         <p>Patram 1.5 (BharatGen, Apache 2.0) does all the reading. Form 20 sheets are public records from the Chief Electoral Officers' websites; each sheet links to its source.</p>
-        <p>Built by Touko Ursin with AI agents (Claude).</p>
+        <p>Built by AI agents (Claude) run by Touko Ursin.</p>
       </footer>
     </div>
   );
 }
 
+function rowReason(r: Row, headers?: string[] | null): string {
+  const n = r.note;
+  if (n && n.sums.length) {
+    const e = n.sums[0];
+    return `these add up to ${e.sum.toLocaleString("en-IN")}, the sheet says ${e.printed.toLocaleString("en-IN")}`;
+  }
+  if (n && n.differ.length) return `the two reads differ in ${n.differ.length === 1 ? "one number" : n.differ.length + " numbers"}`;
+  const c = r.cells.find(x => x.status === "review");
+  return c?.why || "needs a look";
+}
+
 function SheetView({ sheet }: { sheet: Sheet }) {
   const [sel, setSel] = useState<{ row: Row; cell: Cell } | null>(null);
   const scanRef = useRef<HTMLDivElement>(null);
-  const flagged = useMemo(() => {
-    const out: { row: Row; cell: Cell }[] = [];
-    sheet.rows.forEach(r => r.cells.forEach(c => { if (c.status === "review") out.push({ row: r, cell: c }); }));
-    return out;
-  }, [sheet]);
+  const flaggedRows = useMemo(() => sheet.rows.filter(r => r.cells.some(c => c.status === "review")), [sheet]);
+  const flagged = useMemo(() => flaggedRows.map(r => ({ row: r, cell: r.cells.find(c => c.status === "review")! })), [flaggedRows]);
   useEffect(() => { setSel(flagged[0] ?? null); }, [sheet, flagged]);
   const s = sheet.stats;
-  const band = sel && sel.row.band != null ? sheet.bands[sel.row.band] : null;
+  const bandOf = sel && sel.row.band != null ? sheet.bands[sel.row.band] : null;
+  const band = sel ? (sel.row.y ?? bandOf) : null;
   const cols = Array.from({ length: sheet.ncols - 1 }, (_, i) => i + 1);
 
   return (
@@ -124,24 +144,24 @@ function SheetView({ sheet }: { sheet: Sheet }) {
         <div className="read">
           {flagged.length > 0 ? (
             <div className="flags">
-              <h3>For a person to check</h3>
+              <h3>{flaggedRows.length === 1 ? "One row" : `${flaggedRows.length} rows`} for a person to check</h3>
               <ul>
-                {flagged.slice(0, 12).map((f, i) => (
+                {flagged.slice(0, 8).map((f, i) => (
                   <li key={i}>
-                    <button className={"flag" + (sel?.cell === f.cell ? " on" : "")} onClick={() => setSel(f)}>
-                      <span>Row {f.row.key}, column {f.cell.col}</span>
-                      <span className="flag-why">{f.cell.why}</span>
+                    <button className={"flag" + (sel?.row === f.row ? " on" : "")} onClick={() => setSel(f)}>
+                      <span>Row {f.row.key}</span>
+                      <span className="flag-why">{rowReason(f.row)}</span>
                     </button>
                   </li>
                 ))}
-                {flagged.length > 12 && <li className="more">and {flagged.length - 12} more, marked in the table</li>}
+                {flagged.length > 8 && <li className="more">and {flagged.length - 8} more rows, marked in the table</li>}
               </ul>
             </div>
           ) : (
             <p className="clean">Every number on this page agrees with the sheet's own sums.</p>
           )}
 
-          {sel && <Detail sheet={sheet} sel={sel} band={band} />}
+          {sel && <Detail sheet={sheet} sel={sel} band={bandOf ?? band} />}
 
           <div className="table-wrap" tabIndex={0} aria-label="Numbers as read, with their status">
             <table className="grid">
@@ -192,10 +212,12 @@ function Detail({ sheet, sel, band }: { sheet: Sheet; sel: { row: Row; cell: Cel
         }} role="img" aria-label={`The part of the scan that holds row ${row.key}`} />
       )}
       <p className="detail-line">
-        <b>Row {row.key}, column {cell.col}: {fmt(cell.value)}</b> — {STATUS_LABEL[cell.status]}.
+        <b>Row {row.key}</b>{cell.status === "review" ? <> — {rowReason(row)}.</> : <>, column {cell.col}: <b>{fmt(cell.value)}</b> — {STATUS_LABEL[cell.status]}.</>}
       </p>
-      {cell.reads && <p className="detail-line">First read: <b>{fmt(cell.reads[0])}</b> · second read: <b>{fmt(cell.reads[1])}</b></p>}
-      {cell.why && <p className="detail-why">{cell.why}</p>}
+      {row.note?.differ?.slice(0, 3).map((d, i) => (
+        <p key={i} className="detail-why">Column {d.col}: first read <b>{fmt(d.reads?.[0])}</b>, second read <b>{fmt(d.reads?.[1])}</b></p>
+      ))}
+      {cell.status !== "review" && cell.why && <p className="detail-why">{cell.why}</p>}
     </div>
   );
 }

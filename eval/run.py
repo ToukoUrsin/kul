@@ -16,6 +16,7 @@ ap.add_argument("--out", required=True); ap.add_argument("--limit", type=int, de
 ap.add_argument("--tau", type=float, default=TAU); ap.add_argument("--pages", default="")
 ap.add_argument("--workers", type=int, default=3)
 ap.add_argument("--as-given", action="store_true", help="no straightening or turning: the page exactly as published")
+ap.add_argument("--dump", default="", help="folder to store every page's Patram reads and Kul decisions (re-scoring needs no GPU)")
 a = ap.parse_args()
 idx = json.load(open(a.index))
 if a.pages:
@@ -35,6 +36,9 @@ def one(p):
         res.pop("image", None)
     except Exception as e:
         return {"id": p["id"], "error": str(e)[:300]}
+    if a.dump:
+        os.makedirs(a.dump, exist_ok=True)
+        json.dump({"id": p["id"], "truth_rows": p["truth_rows"], "res": res}, open(os.path.join(a.dump, p["id"] + ".json"), "w"), default=lambda v: v.item() if hasattr(v, "item") else str(v))
     pol = policies(res, a.tau)
     wrong = []
     sc = score_page(p["truth_rows"], pol, res["ncols"], wrong)

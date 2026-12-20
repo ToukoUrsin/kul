@@ -75,3 +75,38 @@ def band_image(img, y0, y1, header=None, scale=2.0, pad_to=1.0):
     canvas = Image.new("RGB", (crop.width, H), "white")
     canvas.paste(crop, (0, 0))
     return canvas
+
+
+def row_spans(img, n):
+    """Where the n data rows sit on a ruled page: the longest run of evenly spaced ruled lines (header lines excluded).
+    Returns [(top, bottom)] * n, or None when the ruling does not account for exactly the rows read."""
+    import numpy as np
+    g = np.asarray(img.convert("L"))
+    for level in (128, 175):                # faint ruling: accept lighter and shorter lines
+        for share in (0.45, 0.3, 0.2):
+            got = _row_spans_at(g if level == 128 else np.where(g < level, 0, 255), n, share)
+            if got:
+                return got
+    return None
+
+
+def _row_spans_at(g, n, share):
+    rules = []
+    for y in _dark_rows(g, share):
+        if not rules or y - rules[-1] >= 8:
+            rules.append(int(y))
+    iv = list(zip(rules, rules[1:]))
+    if not iv or not n:
+        return None
+    med = sorted(b - a for a, b in iv)[len(iv) // 2]
+    best, cur = [], []
+    for a, b in iv:
+        if 0.8 * med <= b - a <= 1.25 * med and (not cur or cur[-1][1] == a):
+            cur.append((a, b))
+        else:
+            cur = [(a, b)] if 0.8 * med <= b - a <= 1.25 * med else []
+        if len(cur) > len(best):
+            best = list(cur)
+    if len(best) == n - 1:          # the table's bottom border was not found
+        best.append((best[-1][1], best[-1][1] + med))
+    return best if len(best) == n else None

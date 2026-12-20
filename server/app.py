@@ -9,8 +9,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 STATIC = os.path.join(ROOT, "web", "dist")
 SHEETS = os.path.join(ROOT, "web", "public", "sheets")
-DAILY_CAP = int(os.environ.get("KUL_DAILY_CAP", "80"))
-PER_IP = int(os.environ.get("KUL_PER_IP", "8"))
+DAILY_CAP = int(os.environ.get("KUL_DAILY_CAP", "30"))
+PER_IP = int(os.environ.get("KUL_PER_IP", "5"))
 
 app = FastAPI()
 jobs = {}
@@ -46,17 +46,57 @@ def gpu():
         return {"warm": False}
 
 
+class Refuse(Exception):
+    """A page Kul will not read, with the reason in plain words."""
+
+
+def _open(data, name):
+    """The first page of an upload as an RGB image, and how many pages the file has."""
+    from PIL import Image
+    if name.lower().endswith(".pdf") or data[:4] == b"%PDF":
+        import pymupdf
+        try:
+            doc = pymupdf.open(stream=data, filetype="pdf")
+        except Exception:
+            raise Refuse("This PDF could not be opened; it may be damaged. Send the page as a PNG or JPG instead.")
+        if doc.needs_pass:
+            raise Refuse("This PDF is password-protected. Send an unlocked copy of the page.")
+        if doc.page_count == 0:
+            raise Refuse("This PDF has no pages.")
+        pix = doc[0].get_pixmap(dpi=150)
+        return Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB"), doc.page_count
+    try:
+        try:
+            import pillow_heif; pillow_heif.register_heif_opener()
+        except Exception:
+            pass
+        img = Image.open(io.BytesIO(data))
+        img.load()
+    except Exception:
+        raise Refuse("This file is not a PDF or an image Kul can open (PDF, PNG, JPG, WebP, TIFF or HEIC). Send one page as a PDF or image.")
+    n = getattr(img, "n_frames", 1)
+    return img.convert("RGB"), n
+
+
+def _note(res, pages):
+    notes = []
+    numbers = [c for r in res["rows"] for c in r["cells"] if isinstance(c.get("value"), int)]
+    if not res["rows"] or not numbers:
+        notes.append("Kul found no table of numbers on this page, so it has nothing to accept. It reads tables that print their own totals, such as Form 20 result sheets.")
+    elif not res["equations"]:
+        notes.append("Kul found no columns that add up to a printed total on this page, so nothing could be checked against a sum; every number needs a person.")
+    if pages > 1:
+        notes.append(f"This file has {pages} pages; Kul read the first. Send other pages one at a time.")
+    return " ".join(notes) or None
+
+
 def _work(jid, data, name):
     from PIL import Image
     from kul.pipeline import run_page
     try:
-        if name.lower().endswith(".pdf") or data[:4] == b"%PDF":
-            import pymupdf
-            doc = pymupdf.open(stream=data, filetype="pdf")
-            pix = doc[0].get_pixmap(dpi=150)
-            img = Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB")
-        else:
-            img = Image.open(io.BytesIO(data)).convert("RGB")
+        img, pages = _open(data, name)
+        if min(img.size) < 300:
+            raise Refuse(f"The image is too small to read ({img.width} x {img.height} pixels). Send the page at full size.")
         if max(img.size) > 2600:
             s = 2600 / max(img.size); img = img.resize((int(img.width * s), int(img.height * s)))
         jobs[jid]["stage"] = "reading"
@@ -69,19 +109,24 @@ def _work(jid, data, name):
         out = {"id": jid, "image": f"/api/job/{jid}/image", "width": img.width, "height": img.height,
                "ncols": res["ncols"], "equations": res["equations"], "rows": res["rows"],
                "bands": [list(map(int, b)) for b in res.get("bands", [])], "calls": res["calls"],
-               "seconds": round(time.time() - t, 1)}
+               "seconds": round(time.time() - t, 1), "pages": pages, "note": _note(res, pages)}
         jobs[jid].update(stage="done", result=out)
+    except Refuse as e:
+        jobs[jid].update(stage="error", error=str(e))
     except Exception as e:
-        jobs[jid].update(stage="error", error=str(e)[:300])
+        jobs[jid].update(stage="error", error="Kul could not read this page (" + str(e)[:200] + "). Try a clearer scan or a PNG/JPG of the page.")
 
 
 @app.post("/api/run")
 async def run(request: Request, file: UploadFile = File(...)):
     data = await file.read()
+    if not data:
+        raise HTTPException(400, "The file is empty.")
     if len(data) > 8 * 1024 * 1024:
         raise HTTPException(413, "File too large (max 8 MB).")
     ip = request.headers.get("fly-client-ip") or request.client.host
-    if not _count(ip):
+    test = os.environ.get("KUL_TEST_TOKEN")
+    if not (test and request.headers.get("x-kul-test") == test) and not _count(ip):
         raise HTTPException(429, "Today's limit for live reads is reached. The sheets below were read the same way.")
     jid = uuid.uuid4().hex[:12]
     jobs[jid] = {"stage": "queued", "t0": time.time()}

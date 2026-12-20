@@ -24,7 +24,7 @@ export function Upload({ onResult }: { onResult: (s: Sheet) => void }) {
       const j = await fetch(`/api/job/${id}`).then(x => x.json()).catch(() => null);
       if (!j) return;
       if (j.stage === "reading") setPhase("reading");
-      if (j.stage === "error") { clearInterval(tick); setPhase("error"); setMsg("Kul could not read that page: " + j.error); }
+      if (j.stage === "error") { clearInterval(tick); setPhase("error"); setMsg(j.error); }
       if (j.stage === "done") {
         clearInterval(tick); setPhase("done");
         const res = j.result;
@@ -34,7 +34,7 @@ export function Upload({ onResult }: { onResult: (s: Sheet) => void }) {
           id: res.id, title: f.name, place: f.name, election: "Your page", page: 1, source_url: "#", source_name: "your upload",
           image: res.image, width: res.width, height: res.height, ncols: res.ncols, rows: res.rows, bands: res.bands, equations: res.equations,
           stats: { numbers: cells.length, accept: count("accept"), resolved: count("resolved"), review: count("review"), abstain: count("abstain") },
-          note: res.equations.length ? undefined : "Kul found no printed sums on this page, so nothing could be checked against a total; every number needs a person.",
+          note: res.note ?? undefined,
         });
       }
     }, 2500);
@@ -47,7 +47,7 @@ export function Upload({ onResult }: { onResult: (s: Sheet) => void }) {
       <div className={"drop" + (phase === "sending" || phase === "waking" || phase === "reading" ? " busy" : "")}
         onDragOver={e => e.preventDefault()}
         onDrop={e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) send(f); }}>
-        <input ref={input} type="file" accept=".pdf,image/*" hidden onChange={e => { const f = e.target.files?.[0]; if (f) send(f); e.target.value = ""; }} />
+        <input ref={input} type="file" accept=".pdf,image/*,.heic" hidden onChange={e => { const f = e.target.files?.[0]; if (f) send(f); e.target.value = ""; }} />
         <button className="btn" onClick={() => input.current?.click()} disabled={phase === "sending" || phase === "waking" || phase === "reading"}>
           Choose a page
         </button>
