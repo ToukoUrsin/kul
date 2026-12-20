@@ -15,10 +15,42 @@ function fmt(v: number | string | null | undefined) {
   return typeof v === "number" ? v.toLocaleString("en-IN") : v;
 }
 
+function ReviewMode({ sheet, onClose }: { sheet: Sheet; onClose: () => void }) {
+  // one flagged row at a time, large: the way a person works through what Kul sent them
+  const flagged = sheet.rows.filter(r => r.cells.some(c => c.status === "review"));
+  const [i, setI] = useState(0);
+  const r = flagged[i];
+  if (!r) return null;
+  const y = r.y ?? (r.band != null ? sheet.bands[r.band] : null);
+  const pad = y ? (y[1] - y[0]) * (r.y ? 0.6 : 0) : 0;
+  const y0 = y ? Math.max(0, y[0] - pad) : 0, y1 = y ? Math.min(sheet.height, y[1] + pad) : 0;
+  const n = r.note?.sums?.[0];
+  return (
+    <section className="review" aria-label="Rows for a person to check, one at a time">
+      <p className="review-top"><span>{sheet.place}</span><span>{i + 1} of {flagged.length}</span></p>
+      {y && (
+        <div className="review-zoom" style={{ aspectRatio: `${sheet.width * 0.55} / ${y1 - y0}` }}>
+          <div style={{ position: "absolute", inset: 0, backgroundImage: `url(${sheet.image})`, backgroundRepeat: "no-repeat",
+            backgroundSize: `${100 / 0.55}% auto`, backgroundPosition: `8% ${(y0 / Math.max(1, sheet.height - (y1 - y0))) * 100}%` }} />
+        </div>
+      )}
+      <h2 className="review-row">Row {r.key}</h2>
+      {n ? <p className="review-why">These add up to <b>{n.sum.toLocaleString("en-IN")}</b>. The sheet says <b className="bad">{n.printed.toLocaleString("en-IN")}</b>.</p>
+         : <p className="review-why">{rowReason(r)}.</p>}
+      <p className="review-nav">
+        <button className="btn ghost" onClick={() => setI(Math.max(0, i - 1))} disabled={i === 0}>Previous</button>
+        <button className="btn" onClick={() => (i + 1 < flagged.length ? setI(i + 1) : onClose())}>{i + 1 < flagged.length ? "Next row" : "Done"}</button>
+      </p>
+      <button className="link review-close" onClick={onClose}>Back to the whole sheet</button>
+    </section>
+  );
+}
+
 export default function App() {
   const [cards, setCards] = useState<SheetCard[]>([]);
   const [sheet, setSheet] = useState<Sheet | null>(null);
   const [loadErr, setLoadErr] = useState("");
+  const [review, setReview] = useState(() => location.hash === "#review");
   const nums = useNumbers();
   const h3 = nums?.sets["heldout3"];
   const kul = h3?.rows.find(r => r.id === "kul");
@@ -69,7 +101,9 @@ export default function App() {
       </section>
 
       {loadErr && <p className="err" role="alert">{loadErr}</p>}
-      {sheet ? <SheetView sheet={sheet} /> : !loadErr && <div className="skeleton" aria-busy="true" />}
+      {sheet && review ? <ReviewMode sheet={sheet} onClose={() => { setReview(false); history.replaceState(null, "", " "); }} />
+        : sheet ? <SheetView sheet={sheet} onReview={() => { setReview(true); setTimeout(() => document.querySelector(".review")?.scrollIntoView({ block: "start" }), 50); }} />
+        : !loadErr && <div className="skeleton" aria-busy="true" />}
 
       <section id="sheets" className="cards">
         <h2>Real sheets, read by Kul</h2>
@@ -118,7 +152,7 @@ function rowReason(r: Row, headers?: string[] | null): string {
   return c?.why || "needs a look";
 }
 
-function SheetView({ sheet }: { sheet: Sheet }) {
+function SheetView({ sheet, onReview }: { sheet: Sheet; onReview: () => void }) {
   const [sel, setSel] = useState<{ row: Row; cell: Cell } | null>(null);
   const [all, setAll] = useState(false);
   const scanRef = useRef<HTMLDivElement>(null);
@@ -161,7 +195,7 @@ function SheetView({ sheet }: { sheet: Sheet }) {
           {sel && <Detail sheet={sheet} sel={sel} rowY={sel.row.y ?? null} band={bandOf ?? band} />}
           {flagged.length > 0 ? (
             <div className="flags">
-              <h3>{flaggedRows.length === 1 ? "One row" : `${flaggedRows.length} rows`} for a person to check</h3>
+              <h3 className="flags-h">{flaggedRows.length === 1 ? "One row" : `${flaggedRows.length} rows`} for a person to check <button className="link" onClick={onReview}>Check them one by one →</button></h3>
               <ul>
                 {shown.map((f, i) => (
                   <li key={i}>

@@ -176,3 +176,15 @@ button.more { font: inherit; font-size: 14px; color: var(--ink); background: non
 .tradeoff .tip { position: absolute; transform: translate(-50%, calc(-100% - 12px)); background: var(--ink); color: var(--paper); font-size: 13px; padding: 6px 9px; border-radius: 6px; pointer-events: none; white-space: nowrap; }
 .ev-h3 { margin-top: 26px; }
 @media (max-width: 700px) { .bars-head, .bar-row { grid-template-columns: 1fr 56px; } .bar-cell { grid-column: 1 / -1; } }
+
+.review { background: #fff; border: 1px solid #e2dacb; border-radius: 14px; padding: 22px; max-width: 760px; margin: 0 auto; }
+.review-top { display: flex; justify-content: space-between; color: var(--ink-2); font-size: 15px; margin: 0 0 12px; }
+.review-zoom { position: relative; width: 100%; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; outline: 3px solid var(--saffron-line); outline-offset: -3px; }
+.review-row { font: 600 34px/1.1 var(--serif); margin: 18px 0 6px; }
+.review-why { font-size: 24px; line-height: 1.35; margin: 0 0 18px; font-variant-numeric: tabular-nums; }
+.review-why .bad { color: var(--saffron); }
+.review-nav { display: flex; gap: 12px; margin: 0 0 10px; }
+.btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--rule-2, #cfc6b5); }
+button.link { background: none; border: 0; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; padding: 6px 0; }
+.flags-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.flags-h .link { font-size: 15px; }
