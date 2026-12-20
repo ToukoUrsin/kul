@@ -188,3 +188,5 @@ button.more { font: inherit; font-size: 14px; color: var(--ink); background: non
 button.link { background: none; border: 0; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; padding: 6px 0; }
 .flags-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .flags-h .link { font-size: 15px; }
+
+.c-text { color: var(--ink-2); font-style: italic; }

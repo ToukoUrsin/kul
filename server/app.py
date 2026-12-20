@@ -107,6 +107,17 @@ def _work(jid, data, name):
         t = time.time()
         res = run_page(img, workers=3)
         img = res.pop("image", img)
+        from kul.render import row_spans
+        rows = [r for r in res["rows"] if any(c.get("value") not in (None, "") for c in r["cells"])]   # drop rows nothing was read in
+        for r in rows:
+            for c in r["cells"]:
+                if c.get("value") not in (None, "") and not isinstance(c.get("value"), int):
+                    c["status"] = "text"; c["why"] = "words are shown as read and never checked"
+        placed = [r for r in rows if sum(isinstance(c.get("value"), int) for c in r["cells"]) >= 0.5 * max(res["ncols"], 1)]
+        spans = row_spans(img, len(placed)) if placed else None
+        for r, sp in zip(placed, spans or []):
+            r["y"] = [int(sp[0]), int(sp[1])]
+        res["rows"] = rows
         buf = io.BytesIO(); img.save(buf, "JPEG", quality=85)
         os.makedirs("/tmp/kul_jobs", exist_ok=True)
         open(f"/tmp/kul_jobs/{jid}.jpg", "wb").write(buf.getvalue())
@@ -115,6 +126,7 @@ def _work(jid, data, name):
                "bands": [list(map(int, b)) for b in res.get("bands", [])], "calls": res["calls"],
                "seconds": round(time.time() - t, 1), "pages": pages, "note": _note(res, pages)}
         jobs[jid].update(stage="done", result=out)
+        json.dump({"stage": "done", "result": out}, open(f"/tmp/kul_jobs/{jid}.json", "w"))
     except Refuse as e:
         jobs[jid].update(stage="error", error=str(e))
     except Exception as e:
@@ -141,11 +153,18 @@ async def run(request: Request, file: UploadFile = File(...)):
     return {"id": jid}
 
 
+def re_ok(jid):
+    return len(jid) == 12 and all(ch in "0123456789abcdef" for ch in jid)
+
+
 @app.get("/api/job/{jid}")
 def job(jid: str):
     j = jobs.get(jid)
     if not j:
-        raise HTTPException(404, "Unknown job")
+        p = f"/tmp/kul_jobs/{jid}.json"
+        if re_ok(jid) and os.path.exists(p):
+            return json.load(open(p)) | {"elapsed": 0}
+        raise HTTPException(404, "This read is no longer here: the server keeps a result only until it restarts. Send the page again.")
     el = time.time() - j["t0"]
     if j["stage"] in ("queued", "reading") and el > LIMIT_S:
         j.update(stage="error", error="Kul could not finish reading this page within %d minutes. The page may be very blurry, very small or very large; try a sharper scan, or a PNG of one page." % (LIMIT_S // 60))

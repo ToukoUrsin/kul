@@ -3,6 +3,17 @@ import type { Sheet } from "./types";
 
 type Phase = "idle" | "sending" | "waking" | "reading" | "done" | "error";
 
+export function toSheet(res: any, name: string): Sheet {
+  const cells = res.rows.flatMap((x: any) => x.cells).filter((c: any) => c.status !== "text");
+  const count = (s: string) => cells.filter((c: any) => c.status === s).length;
+  return {
+    id: res.id, title: name, place: name, election: "Your page", page: 1, source_url: "#", source_name: "your upload",
+    image: res.image, width: res.width, height: res.height, ncols: res.ncols, rows: res.rows, bands: res.bands, equations: res.equations,
+    stats: { numbers: cells.length, accept: count("accept"), resolved: count("resolved"), review: count("review"), abstain: count("abstain") },
+    note: res.note ?? undefined,
+  };
+}
+
 export function Upload({ onResult }: { onResult: (s: Sheet) => void }) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [msg, setMsg] = useState("");
@@ -17,6 +28,7 @@ export function Upload({ onResult }: { onResult: (s: Sheet) => void }) {
     const r = await fetch("/api/run", { method: "POST", body: fd });
     if (!r.ok) { const j = await r.json().catch(() => ({})); setPhase("error"); setMsg(j.detail || "The page could not be sent. Try again."); return; }
     const { id } = await r.json();
+    history.replaceState(null, "", "#job=" + id);
     setPhase(warm ? "reading" : "waking");
     const t0 = Date.now();
     const tick = setInterval(async () => {
@@ -29,15 +41,7 @@ export function Upload({ onResult }: { onResult: (s: Sheet) => void }) {
       if (j.stage === "error") { clearInterval(tick); setPhase("error"); setMsg(j.error); }
       if (j.stage === "done") {
         clearInterval(tick); setPhase("done");
-        const res = j.result;
-        const cells = res.rows.flatMap((x: any) => x.cells);
-        const count = (s: string) => cells.filter((c: any) => c.status === s).length;
-        onResult({
-          id: res.id, title: f.name, place: f.name, election: "Your page", page: 1, source_url: "#", source_name: "your upload",
-          image: res.image, width: res.width, height: res.height, ncols: res.ncols, rows: res.rows, bands: res.bands, equations: res.equations,
-          stats: { numbers: cells.length, accept: count("accept"), resolved: count("resolved"), review: count("review"), abstain: count("abstain") },
-          note: res.note ?? undefined,
-        });
+        onResult(toSheet(j.result, f.name));
       }
     }, 2500);
   }
@@ -45,7 +49,7 @@ export function Upload({ onResult }: { onResult: (s: Sheet) => void }) {
   return (
     <section id="try" className="try">
       <h2>Try a sheet of your own</h2>
-      <p>Any page of a Form 20 result sheet, or any table that prints its own totals. One page, PDF or image, up to 8 MB. Pages are read live by Patram 1.5 on a GPU and are not stored after the result is shown.</p>
+      <p>Any page of a Form 20 result sheet, or any table that prints its own totals. One page, PDF or image, up to 8 MB. Pages are read live by Patram 1.5 on a GPU. A result is kept only until the server restarts (at most a day), so you can reload it, and is used for nothing else.</p>
       <div className={"drop" + (phase === "sending" || phase === "waking" || phase === "reading" ? " busy" : "")}
         onDragOver={e => e.preventDefault()}
         onDrop={e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) send(f); }}>
@@ -59,7 +63,7 @@ export function Upload({ onResult }: { onResult: (s: Sheet) => void }) {
         {phase === "sending" && "Sending the page…"}
         {phase === "waking" && `Starting the GPU, which sleeps when nobody uses it. This takes about two minutes. (${secs} s)`}
         {phase === "reading" && `Patram is reading the page, then each band of rows again. (${secs} s)`}
-        {phase === "done" && "Done. The result is shown at the top of the page."}
+        {phase === "done" && "Done. The result is shown above."}
         {phase === "error" && <span className="err">{msg}</span>}
       </p>
     </section>

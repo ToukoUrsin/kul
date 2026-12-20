@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Cell, Row, Sheet, SheetCard } from "./types";
-import { Upload } from "./Upload";
+import { Upload, toSheet } from "./Upload";
 import { Evidence, useNumbers, pct, n as fmtN } from "./Evidence";
 
 const STATUS_LABEL: Record<string, string> = {
@@ -8,6 +8,7 @@ const STATUS_LABEL: Record<string, string> = {
   resolved: "Settled by the sum",
   review: "Needs a person",
   abstain: "Not readable",
+  text: "Words, shown as read",
 };
 
 function fmt(v: number | string | null | undefined) {
@@ -58,9 +59,14 @@ export default function App() {
   const best = h3?.rows.find(r => r.id === "straight_conf001");
 
   useEffect(() => {
+    const m = location.hash.match(/^#job=([0-9a-f]{12})$/);
+    if (m) fetch(`/api/job/${m[1]}`).then(r => r.ok ? r.json() : null).then(j => { if (j?.stage === "done") setSheet(toSheet(j.result, "Your page")); }).catch(() => {});
+  }, []);
+
+  useEffect(() => {
     fetch("/sheets/index.json").then(r => r.json()).then((c: SheetCard[]) => {
       setCards(c);
-      if (c.length) open(c[0].id);
+      if (c.length && !location.hash.startsWith("#job=")) open(c[0].id);
     }).catch(() => setLoadErr("The sheets could not be loaded. Reload the page."));
   }, []);
 
@@ -162,7 +168,7 @@ function SheetView({ sheet, onReview }: { sheet: Sheet; onReview: () => void }) 
   const shown = all ? flagged : flagged.slice(0, 5);
   const s = sheet.stats;
   const bandOf = sel && sel.row.band != null ? sheet.bands[sel.row.band] : null;
-  const band = sel ? (sel.row.y ?? bandOf) : null;
+  const band = sel?.row.y ?? null;   // only where the ruled lines place the row; a band from a turned page would point at the wrong place
   const cols = Array.from({ length: sheet.ncols - 1 }, (_, i) => i + 1);
 
   return (
@@ -192,7 +198,7 @@ function SheetView({ sheet, onReview }: { sheet: Sheet; onReview: () => void }) 
         </div>
 
         <div className="read">
-          {sel && <Detail sheet={sheet} sel={sel} rowY={sel.row.y ?? null} band={bandOf ?? band} />}
+          {sel && <Detail sheet={sheet} sel={sel} rowY={sel.row.y ?? null} band={bandOf} />}
           {flagged.length > 0 ? (
             <div className="flags">
               <h3 className="flags-h">{flaggedRows.length === 1 ? "One row" : `${flaggedRows.length} rows`} for a person to check <button className="link" onClick={onReview}>Check them one by one →</button></h3>
@@ -208,9 +214,9 @@ function SheetView({ sheet, onReview }: { sheet: Sheet; onReview: () => void }) 
                 {!all && flagged.length > 5 && <li><button className="more" onClick={() => setAll(true)}>Show {flagged.length - 5} more</button></li>}
               </ul>
             </div>
-          ) : (
+          ) : s.numbers > 0 && s.abstain === 0 ? (
             <p className="clean">Every number on this page agrees with the sheet's own sums.</p>
-          )}
+          ) : null}
 
           <div className="table-wrap" tabIndex={0} aria-label="Numbers as read, with their status">
             <table className="grid">
