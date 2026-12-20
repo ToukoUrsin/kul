@@ -5,12 +5,14 @@ from .patram_client import ask
 PAGE_PROMPT = (
     "Read the table on this page. Output only CSV, one line per data row, no header, "
     "columns in the order they appear left to right. Copy each number exactly as printed. "
+    "If a cell is empty on the page, leave it empty (nothing between the commas); never write 0 for an empty cell. "
     "If a cell is unclear, write ? for it."
 )
 BAND_PROMPT = (
     "This image is a horizontal slice of a table: the column headings may be on top, then a few rows. "
     "Read only the data rows (not the headings). Output only CSV, one line per data row, no header, "
     "columns in the order they appear left to right. Copy each number exactly as printed. "
+    "If a cell is empty on the page, leave it empty (nothing between the commas); never write 0 for an empty cell. "
     "If a cell is unclear, write ? for it."
 )
 HEADER_PROMPT = (
