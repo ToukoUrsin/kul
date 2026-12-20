@@ -22,7 +22,7 @@ function ReviewMode({ sheet, onClose }: { sheet: Sheet; onClose: () => void }) {
   const r = flagged[i];
   if (!r) return null;
   const y = r.y ?? (r.band != null ? sheet.bands[r.band] : null);
-  const pad = y ? (y[1] - y[0]) * (r.y ? 0.6 : 0) : 0;
+  const pad = y ? (y[1] - y[0]) * (r.y ? 1.4 : 0) : 0;
   const y0 = y ? Math.max(0, y[0] - pad) : 0, y1 = y ? Math.min(sheet.height, y[1] + pad) : 0;
   const n = r.note?.sums?.[0];
   return (
@@ -31,7 +31,7 @@ function ReviewMode({ sheet, onClose }: { sheet: Sheet; onClose: () => void }) {
       {y && (
         <div className="review-zoom" style={{ aspectRatio: `${sheet.width * 0.55} / ${y1 - y0}` }}>
           <div style={{ position: "absolute", inset: 0, backgroundImage: `url(${sheet.image})`, backgroundRepeat: "no-repeat",
-            backgroundSize: `${100 / 0.55}% auto`, backgroundPosition: `8% ${(y0 / Math.max(1, sheet.height - (y1 - y0))) * 100}%` }} />
+            backgroundSize: `${100 / 0.55}% auto`, backgroundPosition: `22% ${(y0 / Math.max(1, sheet.height - (y1 - y0))) * 100}%` }} />
         </div>
       )}
       <h2 className="review-row">Row {r.key}</h2>
