@@ -1,0 +1,2343 @@
+{
+ "index": "data/scans/index.json",
+ "degrade": 0,
+ "forwarded": false,
+ "tau": -0.5,
+ "pages": [
+  {
+   "id": "cg23_005-09",
+   "ncols": 23,
+   "equations": [
+    [
+     18,
+     1
+    ]
+   ],
+   "calls": 7,
+   "gpu_seconds_serial": 302.4,
+   "scores": {
+    "raw_patram": {
+     "cells": 651,
+     "accepted": 660,
+     "wrong": 660,
+     "review": 0,
+     "abstain": 21
+    },
+    "patram_self_abstain": {
+     "cells": 651,
+     "accepted": 660,
+     "wrong": 660,
+     "review": 0,
+     "abstain": 21
+    },
+    "logprob_only": {
+     "cells": 651,
+     "accepted": 660,
+     "wrong": 660,
+     "review": 0,
+     "abstain": 21
+    },
+    "sums_single_read": {
+     "cells": 651,
+     "accepted": 624,
+     "wrong": 624,
+     "review": 0,
+     "abstain": 55
+    },
+    "kul": {
+     "cells": 651,
+     "accepted": 573,
+     "wrong": 573,
+     "review": 0,
+     "abstain": 101
+    }
+   },
+   "kul_wrong": [
+    {
+     "serial": "245",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "246",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "247",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "248",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "249",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "250",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "251",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "252",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "253",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "254",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "255",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "256",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "257",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "258",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "259",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "260",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "261",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "262",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "263",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "264",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "265",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "266",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "267",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "268",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "269",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "270",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "271",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "272",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "273",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    },
+    {
+     "serial": "274",
+     "misaligned": true,
+     "truth_n": 21,
+     "pred_n": 22
+    }
+   ]
+  },
+  {
+   "id": "cg23_010-02",
+   "ncols": 19,
+   "equations": [
+    [
+     14,
+     1
+    ],
+    [
+     17,
+     14
+    ]
+   ],
+   "calls": 7,
+   "gpu_seconds_serial": 214.0,
+   "scores": {
+    "raw_patram": {
+     "cells": 432,
+     "accepted": 432,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "patram_self_abstain": {
+     "cells": 432,
+     "accepted": 432,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "logprob_only": {
+     "cells": 432,
+     "accepted": 432,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "sums_single_read": {
+     "cells": 432,
+     "accepted": 432,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "kul": {
+     "cells": 432,
+     "accepted": 399,
+     "wrong": 0,
+     "review": 33,
+     "abstain": 0
+    }
+   },
+   "kul_wrong": []
+  },
+  {
+   "id": "cg23_015-04",
+   "ncols": 15,
+   "equations": [
+    [
+     10,
+     2
+    ],
+    [
+     13,
+     10
+    ]
+   ],
+   "calls": 7,
+   "gpu_seconds_serial": 240.3,
+   "scores": {
+    "raw_patram": {
+     "cells": 442,
+     "accepted": 442,
+     "wrong": 4,
+     "review": 0,
+     "abstain": 0
+    },
+    "patram_self_abstain": {
+     "cells": 442,
+     "accepted": 442,
+     "wrong": 4,
+     "review": 0,
+     "abstain": 0
+    },
+    "logprob_only": {
+     "cells": 442,
+     "accepted": 439,
+     "wrong": 3,
+     "review": 3,
+     "abstain": 0
+    },
+    "sums_single_read": {
+     "cells": 442,
+     "accepted": 424,
+     "wrong": 1,
+     "review": 18,
+     "abstain": 0
+    },
+    "kul": {
+     "cells": 442,
+     "accepted": 396,
+     "wrong": 0,
+     "review": 46,
+     "abstain": 0
+    }
+   },
+   "kul_wrong": []
+  },
+  {
+   "id": "cg23_020-09",
+   "ncols": 15,
+   "equations": [
+    [
+     10,
+     1
+    ],
+    [
+     13,
+     10
+    ]
+   ],
+   "calls": 7,
+   "gpu_seconds_serial": 177.8,
+   "scores": {
+    "raw_patram": {
+     "cells": 266,
+     "accepted": 266,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "patram_self_abstain": {
+     "cells": 266,
+     "accepted": 266,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "logprob_only": {
+     "cells": 266,
+     "accepted": 266,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "sums_single_read": {
+     "cells": 266,
+     "accepted": 266,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "kul": {
+     "cells": 266,
+     "accepted": 211,
+     "wrong": 0,
+     "review": 55,
+     "abstain": 0
+    }
+   },
+   "kul_wrong": []
+  },
+  {
+   "id": "cg23_025-04",
+   "ncols": 21,
+   "equations": [
+    [
+     16,
+     1
+    ],
+    [
+     19,
+     16
+    ]
+   ],
+   "calls": 3,
+   "gpu_seconds_serial": 105.8,
+   "scores": {
+    "raw_patram": {
+     "cells": 780,
+     "accepted": 780,
+     "wrong": 24,
+     "review": 0,
+     "abstain": 0
+    },
+    "patram_self_abstain": {
+     "cells": 780,
+     "accepted": 780,
+     "wrong": 24,
+     "review": 0,
+     "abstain": 0
+    },
+    "logprob_only": {
+     "cells": 780,
+     "accepted": 769,
+     "wrong": 14,
+     "review": 11,
+     "abstain": 0
+    },
+    "sums_single_read": {
+     "cells": 780,
+     "accepted": 512,
+     "wrong": 1,
+     "review": 268,
+     "abstain": 0
+    },
+    "kul": {
+     "cells": 780,
+     "accepted": 374,
+     "wrong": 1,
+     "review": 406,
+     "abstain": 0
+    }
+   },
+   "kul_wrong": [
+    {
+     "serial": "144",
+     "truth": 959,
+     "got": 859,
+     "status": "accept"
+    }
+   ]
+  },
+  {
+   "id": "cg23_030-04",
+   "ncols": 3001,
+   "equations": [],
+   "calls": 7,
+   "gpu_seconds_serial": 480.0,
+   "scores": {
+    "raw_patram": {
+     "cells": 1134,
+     "accepted": 2999,
+     "wrong": 2999,
+     "review": 0,
+     "abstain": 1107
+    },
+    "patram_self_abstain": {
+     "cells": 1134,
+     "accepted": 2999,
+     "wrong": 2999,
+     "review": 0,
+     "abstain": 1107
+    },
+    "logprob_only": {
+     "cells": 1134,
+     "accepted": 2998,
+     "wrong": 2998,
+     "review": 0,
+     "abstain": 1107
+    },
+    "sums_single_read": {
+     "cells": 1134,
+     "accepted": 2983,
+     "wrong": 2983,
+     "review": 0,
+     "abstain": 1107
+    },
+    "kul": {
+     "cells": 1134,
+     "accepted": 2983,
+     "wrong": 2983,
+     "review": 0,
+     "abstain": 1107
+    }
+   },
+   "kul_wrong": [
+    {
+     "serial": "109",
+     "misaligned": true,
+     "truth_n": 27,
+     "pred_n": 3000
+    }
+   ]
+  },
+  {
+   "id": "cg23_035-02",
+   "ncols": 19,
+   "equations": [
+    [
+     16,
+     14
+    ],
+    [
+     18,
+     15
+    ]
+   ],
+   "calls": 7,
+   "gpu_seconds_serial": 122.8,
+   "scores": {
+    "raw_patram": {
+     "cells": 594,
+     "accepted": 561,
+     "wrong": 561,
+     "review": 0,
+     "abstain": 33
+    },
+    "patram_self_abstain": {
+     "cells": 594,
+     "accepted": 561,
+     "wrong": 561,
+     "review": 0,
+     "abstain": 33
+    },
+    "logprob_only": {
+     "cells": 594,
+     "accepted": 516,
+     "wrong": 516,
+     "review": 0,
+     "abstain": 78
+    },
+    "sums_single_read": {
+     "cells": 594,
+     "accepted": 416,
+     "wrong": 416,
+     "review": 0,
+     "abstain": 178
+    },
+    "kul": {
+     "cells": 594,
+     "accepted": 416,
+     "wrong": 416,
+     "review": 0,
+     "abstain": 178
+    }
+   },
+   "kul_wrong": [
+    {
+     "serial": "24",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "25",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "27",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "28",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "29",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "30",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "31",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "32",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "33",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "34",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "35",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "36",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "37",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "38",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "39",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "40",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "41",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "42",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "43",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "44",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "45",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "46",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "47",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "48",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "49",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "50",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "51",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "52",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "53",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "54",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "55",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "56",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    },
+    {
+     "serial": "58",
+     "misaligned": true,
+     "truth_n": 18,
+     "pred_n": 17
+    }
+   ]
+  },
+  {
+   "id": "cg23_040-01",
+   "ncols": 17,
+   "equations": [
+    [
+     12,
+     2
+    ],
+    [
+     15,
+     12
+    ]
+   ],
+   "calls": 7,
+   "gpu_seconds_serial": 60.1,
+   "scores": {
+    "raw_patram": {
+     "cells": 165,
+     "accepted": 30,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 135
+    },
+    "patram_self_abstain": {
+     "cells": 165,
+     "accepted": 30,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 135
+    },
+    "logprob_only": {
+     "cells": 165,
+     "accepted": 30,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 135
+    },
+    "sums_single_read": {
+     "cells": 165,
+     "accepted": 30,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 135
+    },
+    "kul": {
+     "cells": 165,
+     "accepted": 90,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 75
+    }
+   },
+   "kul_wrong": []
+  },
+  {
+   "id": "cg23_045-04",
+   "ncols": 17,
+   "equations": [
+    [
+     13,
+     2
+    ]
+   ],
+   "calls": 7,
+   "gpu_seconds_serial": 74.1,
+   "scores": {
+    "raw_patram": {
+     "cells": 285,
+     "accepted": 285,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "patram_self_abstain": {
+     "cells": 285,
+     "accepted": 285,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "logprob_only": {
+     "cells": 285,
+     "accepted": 285,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "sums_single_read": {
+     "cells": 285,
+     "accepted": 284,
+     "wrong": 284,
+     "review": 0,
+     "abstain": 1
+    },
+    "kul": {
+     "cells": 285,
+     "accepted": 284,
+     "wrong": 284,
+     "review": 0,
+     "abstain": 1
+    }
+   },
+   "kul_wrong": [
+    {
+     "serial": "52",
+     "misaligned": true,
+     "truth_n": 15,
+     "pred_n": 16
+    },
+    {
+     "serial": "53",
+     "misaligned": true,
+     "truth_n": 15,
+     "pred_n": 16
+    },
+    {
+     "serial": "54",
+     "misaligned": true,
+     "truth_n": 15,
+     "pred_n": 16
+    },
+    {
+     "serial": "55",
+     "misaligned": true,
+     "truth_n": 15,
+     "pred_n": 16
+    },
+    {
+     "serial": "56",
+     "misaligned": true,
+     "truth_n": 15,
+     "pred_n": 16
+    },
+    {
+     "serial": "57",
+     "misaligned": true,
+     "truth_n": 15,
+     "pred_n": 16
+    },
+    {
+     "serial": "58",
+     "misaligned": true,
+     "truth_n": 15,
+     "pred_n": 16
+    },
+    {
+     "serial": "59",
+     "misaligned": true,
+     "truth_n": 15,
+     "pred_n": 16
+    },
+    {
+     "serial": "60",
+     "misaligned": true,
+     "truth_n": 15,
+     "pred_n": 16
+    },
+    {
+     "serial": "61",
+     "misaligned": true,
+     "truth_n": 15,
+     "pred_n": 16
+    },
+    {
+     "serial": "62",
+     "misaligned": true,
+     "truth_n": 15,
+     "pred_n": 16
+    },
+    {
+     "serial": "63",
+     "misaligned": true,
+     "truth_n": 15,
+     "pred_n": 16
+    },
+    {
+     "serial": "64",
+     "misaligned": true,
+     "truth_n": 15,
+     "pred_n": 16
+    },
+    {
+     "serial": "65",
+     "misaligned": true,
+     "truth_n": 15,
+     "pred_n": 16
+    },
+    {
+     "serial": "66",
+     "misaligned": true,
+     "truth_n": 15,
+     "pred_n": 16
+    },
+    {
+     "serial": "67",
+     "misaligned": true,
+     "truth_n": 15,
+     "pred_n": 16
+    },
+    {
+     "serial": "68",
+     "misaligned": true,
+     "truth_n": 15,
+     "pred_n": 16
+    },
+    {
+     "serial": "69",
+     "misaligned": true,
+     "truth_n": 15,
+     "pred_n": 16
+    },
+    {
+     "serial": "70",
+     "misaligned": true,
+     "truth_n": 15,
+     "pred_n": 16
+    }
+   ]
+  },
+  {
+   "id": "cg23_050-01",
+   "ncols": 19,
+   "equations": [
+    [
+     15,
+     1
+    ]
+   ],
+   "calls": 7,
+   "gpu_seconds_serial": 117.0,
+   "scores": {
+    "raw_patram": {
+     "cells": 414,
+     "accepted": 414,
+     "wrong": 47,
+     "review": 0,
+     "abstain": 0
+    },
+    "patram_self_abstain": {
+     "cells": 414,
+     "accepted": 414,
+     "wrong": 47,
+     "review": 0,
+     "abstain": 0
+    },
+    "logprob_only": {
+     "cells": 414,
+     "accepted": 399,
+     "wrong": 41,
+     "review": 15,
+     "abstain": 0
+    },
+    "sums_single_read": {
+     "cells": 414,
+     "accepted": 211,
+     "wrong": 2,
+     "review": 203,
+     "abstain": 0
+    },
+    "kul": {
+     "cells": 414,
+     "accepted": 211,
+     "wrong": 2,
+     "review": 203,
+     "abstain": 0
+    }
+   },
+   "kul_wrong": [
+    {
+     "serial": "6",
+     "truth": 4,
+     "got": 3,
+     "status": "accept"
+    },
+    {
+     "serial": "7",
+     "truth": 3,
+     "got": 6,
+     "status": "accept"
+    }
+   ]
+  },
+  {
+   "id": "cg23_055-01",
+   "ncols": 12,
+   "equations": [
+    [
+     7,
+     1
+    ],
+    [
+     10,
+     7
+    ]
+   ],
+   "calls": 7,
+   "gpu_seconds_serial": 59.9,
+   "scores": {
+    "raw_patram": {
+     "cells": 319,
+     "accepted": 319,
+     "wrong": 1,
+     "review": 0,
+     "abstain": 0
+    },
+    "patram_self_abstain": {
+     "cells": 319,
+     "accepted": 319,
+     "wrong": 1,
+     "review": 0,
+     "abstain": 0
+    },
+    "logprob_only": {
+     "cells": 319,
+     "accepted": 319,
+     "wrong": 1,
+     "review": 0,
+     "abstain": 0
+    },
+    "sums_single_read": {
+     "cells": 319,
+     "accepted": 312,
+     "wrong": 0,
+     "review": 7,
+     "abstain": 0
+    },
+    "kul": {
+     "cells": 319,
+     "accepted": 304,
+     "wrong": 0,
+     "review": 15,
+     "abstain": 0
+    }
+   },
+   "kul_wrong": []
+  },
+  {
+   "id": "cg23_060-06",
+   "ncols": 10,
+   "equations": [
+    [
+     5,
+     1
+    ],
+    [
+     8,
+     5
+    ]
+   ],
+   "calls": 7,
+   "gpu_seconds_serial": 69.5,
+   "scores": {
+    "raw_patram": {
+     "cells": 315,
+     "accepted": 315,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "patram_self_abstain": {
+     "cells": 315,
+     "accepted": 315,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "logprob_only": {
+     "cells": 315,
+     "accepted": 315,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "sums_single_read": {
+     "cells": 315,
+     "accepted": 315,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "kul": {
+     "cells": 315,
+     "accepted": 315,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    }
+   },
+   "kul_wrong": []
+  },
+  {
+   "id": "cg23_065-02",
+   "ncols": 20,
+   "equations": [
+    [
+     15,
+     2
+    ],
+    [
+     18,
+     15
+    ]
+   ],
+   "calls": 7,
+   "gpu_seconds_serial": 130.2,
+   "scores": {
+    "raw_patram": {
+     "cells": 437,
+     "accepted": 437,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "patram_self_abstain": {
+     "cells": 437,
+     "accepted": 437,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "logprob_only": {
+     "cells": 437,
+     "accepted": 437,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "sums_single_read": {
+     "cells": 437,
+     "accepted": 437,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "kul": {
+     "cells": 437,
+     "accepted": 428,
+     "wrong": 0,
+     "review": 9,
+     "abstain": 0
+    }
+   },
+   "kul_wrong": []
+  },
+  {
+   "id": "cg23_070-03",
+   "ncols": 21,
+   "equations": [
+    [
+     16,
+     2
+    ],
+    [
+     19,
+     16
+    ]
+   ],
+   "calls": 7,
+   "gpu_seconds_serial": 137.8,
+   "scores": {
+    "raw_patram": {
+     "cells": 800,
+     "accepted": 580,
+     "wrong": 9,
+     "review": 0,
+     "abstain": 220
+    },
+    "patram_self_abstain": {
+     "cells": 800,
+     "accepted": 580,
+     "wrong": 9,
+     "review": 0,
+     "abstain": 220
+    },
+    "logprob_only": {
+     "cells": 800,
+     "accepted": 574,
+     "wrong": 6,
+     "review": 6,
+     "abstain": 220
+    },
+    "sums_single_read": {
+     "cells": 800,
+     "accepted": 507,
+     "wrong": 2,
+     "review": 73,
+     "abstain": 220
+    },
+    "kul": {
+     "cells": 800,
+     "accepted": 563,
+     "wrong": 2,
+     "review": 77,
+     "abstain": 160
+    }
+   },
+   "kul_wrong": [
+    {
+     "serial": "88",
+     "truth": 0,
+     "got": 1,
+     "status": "accept"
+    },
+    {
+     "serial": "88",
+     "truth": 8,
+     "got": 7,
+     "status": "accept"
+    }
+   ]
+  },
+  {
+   "id": "cg23_075-12",
+   "ncols": 17,
+   "equations": [
+    [
+     15,
+     12
+    ]
+   ],
+   "calls": 3,
+   "gpu_seconds_serial": 48.5,
+   "scores": {
+    "raw_patram": {
+     "cells": 432,
+     "accepted": 432,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "patram_self_abstain": {
+     "cells": 432,
+     "accepted": 432,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "logprob_only": {
+     "cells": 432,
+     "accepted": 432,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "sums_single_read": {
+     "cells": 432,
+     "accepted": 428,
+     "wrong": 0,
+     "review": 4,
+     "abstain": 0
+    },
+    "kul": {
+     "cells": 432,
+     "accepted": 428,
+     "wrong": 0,
+     "review": 4,
+     "abstain": 0
+    }
+   },
+   "kul_wrong": []
+  },
+  {
+   "id": "cg23_080-13",
+   "error": "500 Server Error: Internal Server Error for url: https://touko-ursin--patram-serve-serve.us-east.modal.run/v1/chat/completions"
+  },
+  {
+   "id": "cg23_085-02",
+   "ncols": 13,
+   "equations": [
+    [
+     9,
+     1
+    ]
+   ],
+   "calls": 7,
+   "gpu_seconds_serial": 77.5,
+   "scores": {
+    "raw_patram": {
+     "cells": 312,
+     "accepted": 312,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "patram_self_abstain": {
+     "cells": 312,
+     "accepted": 312,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "logprob_only": {
+     "cells": 312,
+     "accepted": 312,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "sums_single_read": {
+     "cells": 312,
+     "accepted": 312,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "kul": {
+     "cells": 312,
+     "accepted": 312,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    }
+   },
+   "kul_wrong": []
+  },
+  {
+   "id": "cg23_090-02",
+   "ncols": 14,
+   "equations": [
+    [
+     9,
+     1
+    ],
+    [
+     12,
+     9
+    ]
+   ],
+   "calls": 7,
+   "gpu_seconds_serial": 67.0,
+   "scores": {
+    "raw_patram": {
+     "cells": 273,
+     "accepted": 273,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "patram_self_abstain": {
+     "cells": 273,
+     "accepted": 273,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "logprob_only": {
+     "cells": 273,
+     "accepted": 273,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "sums_single_read": {
+     "cells": 273,
+     "accepted": 273,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "kul": {
+     "cells": 273,
+     "accepted": 269,
+     "wrong": 0,
+     "review": 4,
+     "abstain": 0
+    }
+   },
+   "kul_wrong": []
+  },
+  {
+   "id": "br25_001-18",
+   "ncols": 13,
+   "equations": [
+    [
+     8,
+     1
+    ],
+    [
+     11,
+     8
+    ]
+   ],
+   "calls": 7,
+   "gpu_seconds_serial": 53.6,
+   "scores": {
+    "raw_patram": {
+     "cells": 252,
+     "accepted": 252,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "patram_self_abstain": {
+     "cells": 252,
+     "accepted": 252,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "logprob_only": {
+     "cells": 252,
+     "accepted": 252,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "sums_single_read": {
+     "cells": 252,
+     "accepted": 252,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "kul": {
+     "cells": 252,
+     "accepted": 209,
+     "wrong": 0,
+     "review": 43,
+     "abstain": 0
+    }
+   },
+   "kul_wrong": []
+  },
+  {
+   "id": "br25_001-21",
+   "ncols": 13,
+   "equations": [
+    [
+     8,
+     1
+    ],
+    [
+     11,
+     8
+    ]
+   ],
+   "calls": 7,
+   "gpu_seconds_serial": 40.8,
+   "scores": {
+    "raw_patram": {
+     "cells": 96,
+     "accepted": 96,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "patram_self_abstain": {
+     "cells": 96,
+     "accepted": 96,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "logprob_only": {
+     "cells": 96,
+     "accepted": 96,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "sums_single_read": {
+     "cells": 96,
+     "accepted": 96,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "kul": {
+     "cells": 96,
+     "accepted": 84,
+     "wrong": 0,
+     "review": 12,
+     "abstain": 0
+    }
+   },
+   "kul_wrong": []
+  },
+  {
+   "id": "br25_100-05",
+   "ncols": 15,
+   "equations": [
+    [
+     10,
+     1
+    ],
+    [
+     13,
+     10
+    ]
+   ],
+   "calls": 7,
+   "gpu_seconds_serial": 64.6,
+   "scores": {
+    "raw_patram": {
+     "cells": 336,
+     "accepted": 336,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "patram_self_abstain": {
+     "cells": 336,
+     "accepted": 336,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "logprob_only": {
+     "cells": 336,
+     "accepted": 336,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "sums_single_read": {
+     "cells": 336,
+     "accepted": 336,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "kul": {
+     "cells": 336,
+     "accepted": 332,
+     "wrong": 0,
+     "review": 4,
+     "abstain": 0
+    }
+   },
+   "kul_wrong": []
+  },
+  {
+   "id": "br25_100-15",
+   "ncols": 15,
+   "equations": [
+    [
+     10,
+     1
+    ],
+    [
+     13,
+     10
+    ]
+   ],
+   "calls": 7,
+   "gpu_seconds_serial": 65.1,
+   "scores": {
+    "raw_patram": {
+     "cells": 336,
+     "accepted": 336,
+     "wrong": 1,
+     "review": 0,
+     "abstain": 0
+    },
+    "patram_self_abstain": {
+     "cells": 336,
+     "accepted": 336,
+     "wrong": 1,
+     "review": 0,
+     "abstain": 0
+    },
+    "logprob_only": {
+     "cells": 336,
+     "accepted": 336,
+     "wrong": 1,
+     "review": 0,
+     "abstain": 0
+    },
+    "sums_single_read": {
+     "cells": 336,
+     "accepted": 323,
+     "wrong": 0,
+     "review": 13,
+     "abstain": 0
+    },
+    "kul": {
+     "cells": 336,
+     "accepted": 335,
+     "wrong": 0,
+     "review": 1,
+     "abstain": 0
+    }
+   },
+   "kul_wrong": []
+  },
+  {
+   "id": "br25_200-03",
+   "ncols": 21,
+   "equations": [
+    [
+     16,
+     1
+    ],
+    [
+     19,
+     16
+    ]
+   ],
+   "calls": 7,
+   "gpu_seconds_serial": 133.9,
+   "scores": {
+    "raw_patram": {
+     "cells": 700,
+     "accepted": 680,
+     "wrong": 6,
+     "review": 0,
+     "abstain": 20
+    },
+    "patram_self_abstain": {
+     "cells": 700,
+     "accepted": 680,
+     "wrong": 6,
+     "review": 0,
+     "abstain": 20
+    },
+    "logprob_only": {
+     "cells": 700,
+     "accepted": 675,
+     "wrong": 2,
+     "review": 5,
+     "abstain": 20
+    },
+    "sums_single_read": {
+     "cells": 700,
+     "accepted": 631,
+     "wrong": 0,
+     "review": 49,
+     "abstain": 20
+    },
+    "kul": {
+     "cells": 700,
+     "accepted": 624,
+     "wrong": 1,
+     "review": 76,
+     "abstain": 0
+    }
+   },
+   "kul_wrong": [
+    {
+     "serial": "77",
+     "truth": 400,
+     "got": 277,
+     "status": "accept"
+    }
+   ]
+  },
+  {
+   "id": "br25_200-08",
+   "ncols": 21,
+   "equations": [
+    [
+     19,
+     16
+    ]
+   ],
+   "calls": 7,
+   "gpu_seconds_serial": 130.6,
+   "scores": {
+    "raw_patram": {
+     "cells": 700,
+     "accepted": 660,
+     "wrong": 74,
+     "review": 0,
+     "abstain": 40
+    },
+    "patram_self_abstain": {
+     "cells": 700,
+     "accepted": 660,
+     "wrong": 74,
+     "review": 0,
+     "abstain": 40
+    },
+    "logprob_only": {
+     "cells": 700,
+     "accepted": 650,
+     "wrong": 66,
+     "review": 10,
+     "abstain": 40
+    },
+    "sums_single_read": {
+     "cells": 700,
+     "accepted": 368,
+     "wrong": 21,
+     "review": 292,
+     "abstain": 40
+    },
+    "kul": {
+     "cells": 700,
+     "accepted": 448,
+     "wrong": 24,
+     "review": 212,
+     "abstain": 40
+    }
+   },
+   "kul_wrong": [
+    {
+     "serial": "260",
+     "truth": 2,
+     "got": 0,
+     "status": "accept"
+    },
+    {
+     "serial": "270",
+     "truth": 56,
+     "got": 139,
+     "status": "accept"
+    },
+    {
+     "serial": "270",
+     "truth": 4,
+     "got": 3,
+     "status": "accept"
+    },
+    {
+     "serial": "270",
+     "truth": 703,
+     "got": 632,
+     "status": "accept"
+    },
+    {
+     "serial": "270",
+     "truth": 8,
+     "got": 4,
+     "status": "accept"
+    },
+    {
+     "serial": "270",
+     "truth": 711,
+     "got": 636,
+     "status": "accept"
+    },
+    {
+     "serial": "272",
+     "truth": 681,
+     "got": 627,
+     "status": "accept"
+    },
+    {
+     "serial": "272",
+     "truth": 7,
+     "got": 4,
+     "status": "accept"
+    },
+    {
+     "serial": "272",
+     "truth": 688,
+     "got": 631,
+     "status": "accept"
+    },
+    {
+     "serial": "274",
+     "truth": 647,
+     "got": 497,
+     "status": "accept"
+    },
+    {
+     "serial": "274",
+     "truth": 8,
+     "got": 2,
+     "status": "accept"
+    },
+    {
+     "serial": "274",
+     "truth": 655,
+     "got": 499,
+     "status": "accept"
+    },
+    {
+     "serial": "275",
+     "truth": 3,
+     "got": 16,
+     "status": "accept"
+    },
+    {
+     "serial": "275",
+     "truth": 497,
+     "got": 521,
+     "status": "accept"
+    },
+    {
+     "serial": "275",
+     "truth": 2,
+     "got": 8,
+     "status": "accept"
+    },
+    {
+     "serial": "275",
+     "truth": 499,
+     "got": 529,
+     "status": "accept"
+    },
+    {
+     "serial": "276",
+     "truth": 16,
+     "got": 8,
+     "status": "accept"
+    },
+    {
+     "serial": "276",
+     "truth": 521,
+     "got": 527,
+     "status": "accept"
+    },
+    {
+     "serial": "276",
+     "truth": 8,
+     "got": 2,
+     "status": "accept"
+    },
+    {
+     "serial": "277",
+     "truth": 2,
+     "got": 6,
+     "status": "accept"
+    },
+    {
+     "serial": "277",
+     "truth": 8,
+     "got": 3,
+     "status": "accept"
+    },
+    {
+     "serial": "277",
+     "truth": 527,
+     "got": 782,
+     "status": "accept"
+    },
+    {
+     "serial": "277",
+     "truth": 2,
+     "got": 7,
+     "status": "accept"
+    },
+    {
+     "serial": "277",
+     "truth": 529,
+     "got": 789,
+     "status": "accept"
+    }
+   ]
+  },
+  {
+   "id": "od24_050-01",
+   "ncols": 16,
+   "equations": [
+    [
+     11,
+     2
+    ],
+    [
+     14,
+     11
+    ]
+   ],
+   "calls": 7,
+   "gpu_seconds_serial": 94.9,
+   "scores": {
+    "raw_patram": {
+     "cells": 390,
+     "accepted": 390,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "patram_self_abstain": {
+     "cells": 390,
+     "accepted": 390,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 0
+    },
+    "logprob_only": {
+     "cells": 390,
+     "accepted": 389,
+     "wrong": 0,
+     "review": 1,
+     "abstain": 0
+    },
+    "sums_single_read": {
+     "cells": 390,
+     "accepted": 389,
+     "wrong": 0,
+     "review": 1,
+     "abstain": 0
+    },
+    "kul": {
+     "cells": 390,
+     "accepted": 381,
+     "wrong": 0,
+     "review": 9,
+     "abstain": 0
+    }
+   },
+   "kul_wrong": []
+  },
+  {
+   "id": "od24_050-05",
+   "ncols": 16,
+   "equations": [
+    [
+     14,
+     11
+    ]
+   ],
+   "calls": 7,
+   "gpu_seconds_serial": 85.1,
+   "scores": {
+    "raw_patram": {
+     "cells": 390,
+     "accepted": 390,
+     "wrong": 50,
+     "review": 0,
+     "abstain": 0
+    },
+    "patram_self_abstain": {
+     "cells": 390,
+     "accepted": 390,
+     "wrong": 50,
+     "review": 0,
+     "abstain": 0
+    },
+    "logprob_only": {
+     "cells": 390,
+     "accepted": 385,
+     "wrong": 47,
+     "review": 5,
+     "abstain": 0
+    },
+    "sums_single_read": {
+     "cells": 390,
+     "accepted": 247,
+     "wrong": 23,
+     "review": 143,
+     "abstain": 0
+    },
+    "kul": {
+     "cells": 390,
+     "accepted": 330,
+     "wrong": 37,
+     "review": 60,
+     "abstain": 0
+    }
+   },
+   "kul_wrong": [
+    {
+     "serial": "117",
+     "truth": 2,
+     "got": 0,
+     "status": "accept"
+    },
+    {
+     "serial": "117",
+     "truth": 0,
+     "got": 1,
+     "status": "accept"
+    },
+    {
+     "serial": "117",
+     "truth": 4,
+     "got": 2,
+     "status": "accept"
+    },
+    {
+     "serial": "117",
+     "truth": 953,
+     "got": 741,
+     "status": "accept"
+    },
+    {
+     "serial": "118",
+     "truth": 1,
+     "got": 0,
+     "status": "accept"
+    },
+    {
+     "serial": "118",
+     "truth": 739,
+     "got": 641,
+     "status": "accept"
+    },
+    {
+     "serial": "118",
+     "truth": 2,
+     "got": 1,
+     "status": "accept"
+    },
+    {
+     "serial": "118",
+     "truth": 741,
+     "got": 642,
+     "status": "accept"
+    },
+    {
+     "serial": "120",
+     "truth": 622,
+     "got": 657,
+     "status": "accept"
+    },
+    {
+     "serial": "120",
+     "truth": 1,
+     "got": 2,
+     "status": "accept"
+    },
+    {
+     "serial": "120",
+     "truth": 623,
+     "got": 659,
+     "status": "accept"
+    },
+    {
+     "serial": "121",
+     "truth": 657,
+     "got": 510,
+     "status": "accept"
+    },
+    {
+     "serial": "121",
+     "truth": 2,
+     "got": 0,
+     "status": "accept"
+    },
+    {
+     "serial": "121",
+     "truth": 659,
+     "got": 510,
+     "status": "accept"
+    },
+    {
+     "serial": "122",
+     "truth": 510,
+     "got": 721,
+     "status": "accept"
+    },
+    {
+     "serial": "122",
+     "truth": 510,
+     "got": 721,
+     "status": "accept"
+    },
+    {
+     "serial": "123",
+     "truth": 721,
+     "got": 407,
+     "status": "accept"
+    },
+    {
+     "serial": "123",
+     "truth": 0,
+     "got": 1,
+     "status": "accept"
+    },
+    {
+     "serial": "123",
+     "truth": 721,
+     "got": 408,
+     "status": "accept"
+    },
+    {
+     "serial": "124",
+     "truth": 407,
+     "got": 680,
+     "status": "accept"
+    },
+    {
+     "serial": "124",
+     "truth": 1,
+     "got": 6,
+     "status": "accept"
+    },
+    {
+     "serial": "124",
+     "truth": 408,
+     "got": 686,
+     "status": "accept"
+    },
+    {
+     "serial": "125",
+     "truth": 680,
+     "got": 433,
+     "status": "accept"
+    },
+    {
+     "serial": "125",
+     "truth": 6,
+     "got": 0,
+     "status": "accept"
+    },
+    {
+     "serial": "125",
+     "truth": 686,
+     "got": 433,
+     "status": "accept"
+    },
+    {
+     "serial": "126",
+     "truth": 433,
+     "got": 856,
+     "status": "accept"
+    },
+    {
+     "serial": "126",
+     "truth": 0,
+     "got": 3,
+     "status": "accept"
+    },
+    {
+     "serial": "126",
+     "truth": 433,
+     "got": 859,
+     "status": "accept"
+    },
+    {
+     "serial": "127",
+     "truth": 856,
+     "got": 772,
+     "status": "accept"
+    },
+    {
+     "serial": "127",
+     "truth": 859,
+     "got": 775,
+     "status": "accept"
+    },
+    {
+     "serial": "128",
+     "truth": 772,
+     "got": 1068,
+     "status": "accept"
+    },
+    {
+     "serial": "128",
+     "truth": 3,
+     "got": 4,
+     "status": "accept"
+    },
+    {
+     "serial": "128",
+     "truth": 775,
+     "got": 1072,
+     "status": "accept"
+    },
+    {
+     "serial": "129",
+     "truth": 0,
+     "got": 1,
+     "status": "accept"
+    },
+    {
+     "serial": "129",
+     "truth": 1068,
+     "got": 1006,
+     "status": "accept"
+    },
+    {
+     "serial": "129",
+     "truth": 4,
+     "got": 2,
+     "status": "accept"
+    },
+    {
+     "serial": "129",
+     "truth": 1072,
+     "got": 1008,
+     "status": "accept"
+    }
+   ]
+  },
+  {
+   "id": "od24_120-03",
+   "ncols": 17,
+   "equations": [
+    [
+     12,
+     2
+    ],
+    [
+     15,
+     12
+    ]
+   ],
+   "calls": 7,
+   "gpu_seconds_serial": 89.3,
+   "scores": {
+    "raw_patram": {
+     "cells": 448,
+     "accepted": 448,
+     "wrong": 7,
+     "review": 0,
+     "abstain": 0
+    },
+    "patram_self_abstain": {
+     "cells": 448,
+     "accepted": 448,
+     "wrong": 7,
+     "review": 0,
+     "abstain": 0
+    },
+    "logprob_only": {
+     "cells": 448,
+     "accepted": 443,
+     "wrong": 4,
+     "review": 5,
+     "abstain": 0
+    },
+    "sums_single_read": {
+     "cells": 448,
+     "accepted": 377,
+     "wrong": 0,
+     "review": 71,
+     "abstain": 0
+    },
+    "kul": {
+     "cells": 448,
+     "accepted": 433,
+     "wrong": 0,
+     "review": 15,
+     "abstain": 0
+    }
+   },
+   "kul_wrong": []
+  },
+  {
+   "id": "od24_120-06",
+   "ncols": 17,
+   "equations": [
+    [
+     12,
+     2
+    ],
+    [
+     15,
+     12
+    ]
+   ],
+   "calls": 5,
+   "gpu_seconds_serial": 79.3,
+   "scores": {
+    "raw_patram": {
+     "cells": 448,
+     "accepted": 272,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 176
+    },
+    "patram_self_abstain": {
+     "cells": 448,
+     "accepted": 272,
+     "wrong": 0,
+     "review": 0,
+     "abstain": 176
+    },
+    "logprob_only": {
+     "cells": 448,
+     "accepted": 271,
+     "wrong": 0,
+     "review": 1,
+     "abstain": 176
+    },
+    "sums_single_read": {
+     "cells": 448,
+     "accepted": 271,
+     "wrong": 0,
+     "review": 1,
+     "abstain": 176
+    },
+    "kul": {
+     "cells": 448,
+     "accepted": 271,
+     "wrong": 0,
+     "review": 1,
+     "abstain": 176
+    }
+   },
+   "kul_wrong": []
+  }
+ ]
+}

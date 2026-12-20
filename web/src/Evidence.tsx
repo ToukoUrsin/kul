@@ -26,7 +26,7 @@ export function Evidence({ nums }: { nums: Numbers | null }) {
   return (
     <section id="evidence" className="evidence">
       <h2>How well it works</h2>
-      <p>On {main.pages} scanned result pages from Chhattisgarh, Bihar and Odisha that Kul had never seen. Every number on them was typed in twice, independently, before Kul ran; a number counts only where both agree. Kul's settings were frozen first.</p>
+      <p>On {main.pages} scanned result pages from Chhattisgarh, Bihar and Odisha that Kul had never seen. Every number on them was transcribed twice, independently, by two separate AI passes reading the page images, before Kul ran; a number counts only where both agree. Kul's settings were frozen first.</p>
       <div className="bars" role="table" aria-label="Wrong numbers among the numbers each way of reading accepted">
         <div className="bars-head" role="row"><span role="columnheader">Way of reading</span><span role="columnheader">Accepted</span><span role="columnheader">Wrong among accepted</span></div>
         {rows.map(r => (

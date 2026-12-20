@@ -13,7 +13,7 @@ Kul returns every number with a status â€” accept, send for review, or abstain â
 one thing the page provides:
 1. Page geometry. Kul levels a tilted scan (projection-profile deskew). If Patram's rows do not add up, it reads the page
    turned a quarter each way and keeps the orientation whose rows add up best.
-2. Two reads by Patram 1.5. An OCR 3.0 prompt asks for the table as CSV, empty cells kept empty; then every band of about
+2. Two reads by Patram 1.5. A plain table prompt asks for the table as CSV, empty cells kept empty; then every band of about
    six rows is cropped, enlarged and read again. Patram's token log-probabilities come with every cell.
 3. The sheet's own arithmetic, discovered per page: which column equals the sum of which run of columns (candidates ->
    valid votes; valid + rejected + NOTA -> total). No template per state.
@@ -23,8 +23,10 @@ one thing the page provides:
 
 ## Evaluation
 Pages: real scanned Form 20 from the Chief Electoral Officers of Chhattisgarh (2023), Bihar (2025) and Odisha (2024).
-Answer keys: every page transcribed twice, independently, by eye; a number is a label only where both agree and its row's
-printed arithmetic holds; committed to the repository before each run. Three rounds: each version of Kul was frozen (git tag)
+Answer keys: every page transcribed twice, independently, by two separate AI passes (Claude reading enlarged crops, no OCR,
+never seeing Kul's output); a number is a label only where both agree and its row's printed arithmetic holds; committed to
+the repository before each run. Dropping the arithmetic condition changes the keys by 0-4 rows per set and no result
+(eval/label_check.py), and the born-digital Kerala pages, whose key is the PDF's own text, need no transcription at all. Three rounds: each version of Kul was frozen (git tag)
 and then run on pages never used before (34, 42, then 42 pages). Baselines from the same Patram reads: accept everything;
 Patram's own "unclear" marks; a cut on Patram's own token confidence; the sums with one read; and Qwen2.5-VL-7B in Patram's
 place. Also: born-digital Kerala 2026 sheets (text layer as answer key), Kerala sheets with synthetic photo damage, and the
@@ -72,7 +74,7 @@ calls and 94 s of GPU request time on one L40S (the band reads run in parallel).
 | Kul: two reads agree + the receipt's sum closes | 61 of 95 | 0 |
 | Kul, or Patram's confidence >= -0.001 | 73 of 95 | 0 |
 
-All numbers: numbers.json (commit 0968e7c). Reproduce: `python eval/reproduce.py`.
+All numbers: numbers.json (commit bbe31e7). Reproduce: `python eval/reproduce.py`.
 <!-- /RESULTS -->
 
 ![Trade-off on held-out set 3](tradeoff.png)
@@ -92,6 +94,10 @@ All numbers: numbers.json (commit 0968e7c). Reproduce: `python eval/reproduce.py
   book), images under 1,000 pixels, password PDFs, non-document files.
 - Patram's own "unclear" marks never fired inside these tables; its token confidence does the work. Hindi headings and village
   names are read only as context and not scored. On receipts (CORD) the sums do not beat a confidence cut: totals there are short and clear.
+- **What does the work.** The sheet's sums, not the second read: one read plus the sums gives the same 2 wrong on held-out
+  set 3 at 72.7% accepted (Kul 73.3%); the second read mainly settles disagreements. And it does not win every round: on
+  held-out set 2 a plain confidence cut let through fewer wrong numbers than Kul v2 (87 against 131), and still fewer than
+  Kul v3 on the same pages (43 against 58).
 - **Coverage is the price:** on held-out set 3 about a quarter of numbers go to a person, mostly whole pages whose sums could not be found.
 
 ## Next

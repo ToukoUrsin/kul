@@ -50,14 +50,14 @@ votes must add up to its printed total of valid votes; valid + rejected + NOTA m
 | Kul: two reads agree + the receipt's sum closes | 61 of 95 | 0 |
 | Kul, or Patram's confidence >= -0.001 | 73 of 95 | 0 |
 
-All numbers: numbers.json (commit 0968e7c). Reproduce: `python eval/reproduce.py`.
+All numbers: numbers.json (commit bbe31e7). Reproduce: `python eval/reproduce.py`.
 <!-- /RESULTS -->
 
 ## How it works (one page through Kul)
 1. **Straighten and turn.** Scans are often tilted, so a row's right-hand columns drift into the next row. Kul levels
    the page (projection-profile deskew). If the rows Patram reads still do not add up, Kul reads the page turned a quarter
    each way and keeps the orientation whose rows add up best — the sums decide which way is up.
-2. **Read twice with Patram 1.5.** An OCR 3.0 prompt asks for the table as CSV, empty cells kept empty. Then each band of
+2. **Read twice with Patram 1.5.** A plain table prompt asks for the table as CSV, empty cells kept empty. Then each band of
    about six rows is cropped, enlarged and read again as a second, independent read. Patram's own token
    log-probabilities come back with every cell.
 3. **Find the sheet's arithmetic.** Kul discovers which column is the sum of which run of columns by testing every
@@ -75,9 +75,9 @@ Patram does all the reading, including choosing which way up a page is: no other
   independently, both transcriptions were committed (eval/labels/), and that version of Kul was frozen with a git tag
   (frozen-heldout-v1, -v2, -v3). Each round's failures gave one fix, tested only on the next round's new pages. A number is a label only
   where both transcriptions agree and the row's printed arithmetic holds.
-- **Development set.** 28 other scanned pages, used to build Kul.
+- **Development set.** 27 other scanned pages, used to build Kul.
 - **Born-digital sheets.** Kerala 2026 Form 20: the PDF text layer is the answer key.
-- **Public benchmark.** CORD v2 receipts (test split): a receipt's item prices add up to its total; same method.
+- **Public benchmark.** CORD v2 receipts (test split): a receipt's item prices add up to its total; a receipt version of the same check (eval/cord/; the web app reads only tables with numbered rows).
 - **Baselines, from the same Patram reads.** Patram once, accept everything; Patram once with its own "unclear" marks;
   Patram once with a cut on its own token confidence; the sheet's sums with a single read; and Qwen2.5-VL-7B through
   the same gate.

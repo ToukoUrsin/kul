@@ -170,7 +170,7 @@ function SheetView({ sheet, onReview }: { sheet: Sheet; onReview: () => void }) 
       <div className="sheet-head">
         <div>
           <h2 className="sheet-title">{sheet.place}</h2>
-          <p className="sheet-sub">{sheet.election} · page {sheet.page} · <a href={sheet.source_url} rel="noopener">source PDF</a>{sheet.synthetic && <> · <span className="tag">{sheet.synthetic}</span></>}</p>
+          <p className="sheet-sub">{sheet.election} · page {sheet.page}{sheet.source_url && sheet.source_url !== "#" && <> · <a href={sheet.source_url} rel="noopener">source PDF</a></>}{sheet.synthetic && <> · <span className="tag">{sheet.synthetic}</span></>}</p>
         </div>
         <p className="tally">
           <span><b>{s.numbers.toLocaleString("en-IN")}</b> numbers read</span>

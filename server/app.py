@@ -9,8 +9,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 STATIC = os.path.join(ROOT, "web", "dist")
 SHEETS = os.path.join(ROOT, "web", "public", "sheets")
-DAILY_CAP = int(os.environ.get("KUL_DAILY_CAP", "30"))
-PER_IP = int(os.environ.get("KUL_PER_IP", "5"))
+DAILY_CAP = int(os.environ.get("KUL_DAILY_CAP", "60"))
+PER_IP = int(os.environ.get("KUL_PER_IP", "10"))
 LIMIT_S = int(os.environ.get("KUL_LIMIT_S", "300"))
 
 app = FastAPI()
@@ -21,14 +21,17 @@ lock = threading.Lock()
 
 
 def _count(ip):
+    """None when the read may run, else the reason it may not (a GPU costs money; these caps keep the demo free)."""
     with lock:
         today = time.strftime("%Y-%m-%d")
         if today != day[0]:
             usage.clear(); day[0] = today
-        if usage["*"] >= DAILY_CAP or usage[ip] >= PER_IP:
-            return False
+        if usage["*"] >= DAILY_CAP:
+            return "Today's %d live reads for everyone are used up. The sheets above were read the same way; try again tomorrow (UTC)." % DAILY_CAP
+        if usage[ip] >= PER_IP:
+            return "You have used today's %d live reads from this connection. The sheets above were read the same way." % PER_IP
         usage["*"] += 1; usage[ip] += 1
-        return True
+        return None
 
 
 @app.get("/api/health")
@@ -128,8 +131,10 @@ async def run(request: Request, file: UploadFile = File(...)):
     ip = request.headers.get("fly-client-ip") or request.client.host
     test = os.environ.get("KUL_TEST_TOKEN")
     sent = (request.headers.get("x-kul-test") or "").strip()
-    if not (test and sent and sent == test.strip()) and not _count(ip):
-        raise HTTPException(429, "Today's limit for live reads is reached. The sheets below were read the same way.")
+    if not (test and sent and sent == test.strip()):
+        why = _count(ip)
+        if why:
+            raise HTTPException(429, why)
     jid = uuid.uuid4().hex[:12]
     jobs[jid] = {"stage": "queued", "t0": time.time()}
     threading.Thread(target=_work, args=(jid, data, file.filename or ""), daemon=True).start()

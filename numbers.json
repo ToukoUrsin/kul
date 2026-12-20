@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-20 17:34 UTC",
- "commit": "0968e7c",
+ "generated": "2026-12-20 18:38 UTC",
+ "commit": "bbe31e7",
  "sets": {
   "heldout3": {
    "label": "Held-out set 3: 42 scanned pages never seen, Kul v3 frozen before the run",
@@ -1719,6 +1719,29 @@
    "other": 55,
    "pages_with_wrong": 3,
    "worst_page_wrong": 50
+  }
+ },
+ "label_check": {
+  "heldout3": {
+   "cells": 19036,
+   "accepted": 13938,
+   "wrong": 2,
+   "rows_main_key": 1213,
+   "rows_loose_key": 1214
+  },
+  "heldout2_v3": {
+   "cells": 16386,
+   "accepted": 13284,
+   "wrong": 58,
+   "rows_main_key": 1023,
+   "rows_loose_key": 1023
+  },
+  "heldout1_v3": {
+   "cells": 14565,
+   "accepted": 9224,
+   "wrong": 1,
+   "rows_main_key": 859,
+   "rows_loose_key": 863
   }
  },
  "user_test": {

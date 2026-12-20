@@ -1,4 +1,5 @@
-"""Two independent hand transcriptions (A, B) of each scanned page -> answer key.
+"""Two independent transcriptions (A, B) of each scanned page -> answer key. Each was made by a separate AI agent pass
+(Claude) reading enlarged crops of the page image, without OCR and without seeing Kul's output.
 A cell is a label when both transcriptions agree; a row is kept when every number agrees in A and B and the
 row's own printed arithmetic holds (as a check on the transcription, not on any model). Text cells (village names)
 and blank cells are kept but not scored. Writes data/scans/index.json for eval/run.py."""

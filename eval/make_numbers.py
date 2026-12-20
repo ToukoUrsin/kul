@@ -128,8 +128,9 @@ ut = os.path.join(ROOT, "eval", "user_test", "inputs.jsonl")
 if os.path.exists(ut):
     L = [json.loads(l) for l in open(ut) if l.strip()]
     user_test = {"files": len(L), "ok": sum(1 for x in L if x.get("verdict") == "OK"), "fail": [x.get("file") for x in L if x.get("verdict") != "OK"]}
+label_check = json.loads(subprocess.run([sys.executable, os.path.join(ROOT, "eval", "label_check.py")], capture_output=True, text=True).stdout or "null")
 commit = subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-out = {"generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "commit": commit, "sets": sets, "cord": cord, "cost": cost, "wrong_kinds": wrong_kinds, "user_test": user_test,
+out = {"generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "commit": commit, "sets": sets, "cord": cord, "cost": cost, "wrong_kinds": wrong_kinds, "label_check": label_check, "user_test": user_test,
        "notes": ["Wrong among accepted = accepted numbers that differ from the answer key. Brackets: 95% bootstrap intervals over pages.",
                  "Scanned pages: two independent transcriptions, committed before each frozen run (eval/labels). Kerala: the PDF text layer.",
                  "The forwarded-photo set is real pages with synthetic damage."]}
