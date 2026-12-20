@@ -57,10 +57,14 @@ export default function App() {
           lets that arithmetic referee, and sends only the numbers that do not add up to a person.
         </p>
         {kul && pub && (
-          <p className="proof">
-            On {h3!.pages} scanned pages it had never seen, Kul accepted <b>{pct(kul.accepted_share, 0)}</b> of {fmtN(kul.cells)} numbers and got <b>{kul.wrong}</b> wrong.
-            Patram alone, on the pages as published, got <b className="bad">{fmtN(pub.wrong)}</b> wrong ({pct(pub.wrong_share, 1)}){best && <>; on straightened pages with its own confidence, <b className="bad">{fmtN(best.wrong)}</b> wrong at {pct(best.accepted_share, 0)} accepted</>}.
-          </p>
+          <>
+            <div className="stats" aria-label={`On ${h3!.pages} scanned pages Kul had never seen`}>
+              <div className="stat"><b className="ok">{pct(kul.accepted_share, 0)}</b><span>of {fmtN(kul.cells)} numbers accepted, on {h3!.pages} pages Kul had never seen</span></div>
+              <div className="stat"><b className="ok">{kul.wrong}</b><span>wrong among the {fmtN(kul.accepted)} it accepted</span></div>
+              <div className="stat"><b className="bad">{fmtN(pub.wrong)}</b><span>wrong for Patram alone on the same pages{best ? `; ${fmtN(best.wrong)} with its own confidence cut` : ""}</span></div>
+            </div>
+            <p className="cta"><a className="btn" href="#try">Try a sheet of your own</a><a className="link" href="#sheet">See a flagged row ↓</a></p>
+          </>
         )}
       </section>
 
@@ -71,7 +75,7 @@ export default function App() {
         <h2>Real sheets, read by Kul</h2>
         <div className="card-row">
           {cards.map(c => (
-            <button key={c.id} className={"card" + (sheet?.id === c.id ? " on" : "")} onClick={() => { open(c.id); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
+            <button key={c.id} className={"card" + (sheet?.id === c.id ? " on" : "")} onClick={() => { open(c.id); setTimeout(() => document.getElementById("sheet")?.scrollIntoView({ behavior: "smooth", block: "start" }), 120); }}>
               <img src={c.thumb} alt="" loading="lazy" />
               <span className="card-title">{c.place}</span>
               <span className="card-sub">{c.election}</span>
@@ -82,7 +86,7 @@ export default function App() {
         </div>
       </section>
 
-      <Upload onResult={s => { setSheet(s); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
+      <Upload onResult={s => { setSheet(s); setTimeout(() => document.getElementById("sheet")?.scrollIntoView({ behavior: "smooth", block: "start" }), 120); }} />
       <Evidence nums={nums} />
 
       <footer className="foot">
@@ -91,6 +95,16 @@ export default function App() {
       </footer>
     </div>
   );
+}
+
+function rowShort(r: Row) {
+  const n = r.note;
+  if (n && n.sums.length) {
+    const e = n.sums[0];
+    return <><span className="num">sum {e.sum.toLocaleString("en-IN")}</span> · <span className="num bad">sheet {e.printed.toLocaleString("en-IN")}</span></>;
+  }
+  if (n && n.differ.length) return <>reads differ in {n.differ.length === 1 ? "1 number" : n.differ.length + " numbers"}</>;
+  return <>{r.cells.find(x => x.status === "review")?.why || "needs a look"}</>;
 }
 
 function rowReason(r: Row, headers?: string[] | null): string {
@@ -106,17 +120,19 @@ function rowReason(r: Row, headers?: string[] | null): string {
 
 function SheetView({ sheet }: { sheet: Sheet }) {
   const [sel, setSel] = useState<{ row: Row; cell: Cell } | null>(null);
+  const [all, setAll] = useState(false);
   const scanRef = useRef<HTMLDivElement>(null);
   const flaggedRows = useMemo(() => sheet.rows.filter(r => r.cells.some(c => c.status === "review")), [sheet]);
   const flagged = useMemo(() => flaggedRows.map(r => ({ row: r, cell: r.cells.find(c => c.status === "review")! })), [flaggedRows]);
-  useEffect(() => { setSel(flagged[0] ?? null); }, [sheet, flagged]);
+  useEffect(() => { setSel(flagged[0] ?? null); setAll(false); }, [sheet, flagged]);
+  const shown = all ? flagged : flagged.slice(0, 5);
   const s = sheet.stats;
   const bandOf = sel && sel.row.band != null ? sheet.bands[sel.row.band] : null;
   const band = sel ? (sel.row.y ?? bandOf) : null;
   const cols = Array.from({ length: sheet.ncols - 1 }, (_, i) => i + 1);
 
   return (
-    <section className="sheet" aria-label={sheet.title}>
+    <section className="sheet" id="sheet" aria-label={sheet.title}>
       <div className="sheet-head">
         <div>
           <h2 className="sheet-title">{sheet.place}</h2>
@@ -142,26 +158,25 @@ function SheetView({ sheet }: { sheet: Sheet }) {
         </div>
 
         <div className="read">
+          {sel && <Detail sheet={sheet} sel={sel} rowY={sel.row.y ?? null} band={bandOf ?? band} />}
           {flagged.length > 0 ? (
             <div className="flags">
               <h3>{flaggedRows.length === 1 ? "One row" : `${flaggedRows.length} rows`} for a person to check</h3>
               <ul>
-                {flagged.slice(0, 8).map((f, i) => (
+                {shown.map((f, i) => (
                   <li key={i}>
-                    <button className={"flag" + (sel?.row === f.row ? " on" : "")} onClick={() => setSel(f)}>
-                      <span>Row {f.row.key}</span>
-                      <span className="flag-why">{rowReason(f.row)}</span>
+                    <button className={"flag" + (sel?.row === f.row ? " on" : "")} onClick={() => setSel(f)} aria-label={`Row ${f.row.key}: ${rowReason(f.row)}`}>
+                      <span className="flag-row">Row {f.row.key}</span>
+                      <span className="flag-why">{rowShort(f.row)}</span>
                     </button>
                   </li>
                 ))}
-                {flagged.length > 8 && <li className="more">and {flagged.length - 8} more rows, marked in the table</li>}
+                {!all && flagged.length > 5 && <li><button className="more" onClick={() => setAll(true)}>Show {flagged.length - 5} more</button></li>}
               </ul>
             </div>
           ) : (
             <p className="clean">Every number on this page agrees with the sheet's own sums.</p>
           )}
-
-          {sel && <Detail sheet={sheet} sel={sel} band={bandOf ?? band} />}
 
           <div className="table-wrap" tabIndex={0} aria-label="Numbers as read, with their status">
             <table className="grid">
@@ -188,8 +203,8 @@ function SheetView({ sheet }: { sheet: Sheet }) {
             </table>
           </div>
           <ul className="legend" aria-label="Legend">
-            <li><i className="c-accept" />Checked: both reads agree and the sums close</li>
-            <li><i className="c-resolved" />Settled: the reads differed and only one made the sum close</li>
+            <li title="Both reads agree and the row's sums close"><i className="c-accept" />Checked</li>
+            <li title="The two reads differed and only one of them made the row add up"><i className="c-resolved" />Settled by the sum</li>
             <li><i className="c-review" />Needs a person</li>
             <li><i className="c-abstain" />Not readable</li>
           </ul>
@@ -199,17 +214,33 @@ function SheetView({ sheet }: { sheet: Sheet }) {
   );
 }
 
-function Detail({ sheet, sel, band }: { sheet: Sheet; sel: { row: Row; cell: Cell }; band: [number, number] | null }) {
+function Detail({ sheet, sel, band, rowY }: { sheet: Sheet; sel: { row: Row; cell: Cell }; band: [number, number] | null; rowY: [number, number] | null }) {
   const { row, cell } = sel;
+  const zoomRef = useRef<HTMLDivElement>(null);
+  // the row itself, one row of context above and below, enlarged so its digits can be read; scroll sideways for the rest
+  const r = rowY ?? band;
+  const pad = rowY ? (rowY[1] - rowY[0]) * 1.1 : 0;
+  const y0 = r ? Math.max(0, r[0] - pad) : 0, y1 = r ? Math.min(sheet.height, r[1] + pad) : 0;
+  const scale = 2.4;
+  useEffect(() => {
+    const el = zoomRef.current; if (!el) return;
+    const frac = (cell.col + 0.5) / Math.max(1, sheet.ncols);
+    el.scrollLeft = Math.max(0, frac * (el.scrollWidth - el.clientWidth) * 1.05 - 40);
+  }, [sel, sheet]);
   return (
     <div className={"detail d-" + cell.status} aria-live="polite">
-      {band && (
-        <div className="crop" style={{
-          backgroundImage: `url(${sheet.image})`,
-          backgroundSize: "100% auto",
-          backgroundPosition: `0 ${(band[0] / (sheet.height - (band[1] - band[0]))) * 100}%`,
-          aspectRatio: `${sheet.width} / ${band[1] - band[0]}`,
-        }} role="img" aria-label={`The part of the scan that holds row ${row.key}`} />
+      {r && (
+        <div className="zoom" ref={zoomRef} tabIndex={0} aria-label={`Row ${row.key} on the scan, enlarged; scroll sideways`}>
+          <div className="zoom-inner" style={{
+            width: `${scale * 100}%`,
+            aspectRatio: `${sheet.width} / ${y1 - y0}`,
+            backgroundImage: `url(${sheet.image})`,
+            backgroundSize: "100% auto",
+            backgroundPosition: `0 ${(y0 / Math.max(1, sheet.height - (y1 - y0))) * 100}%`,
+          }}>
+            {rowY && <div className="zoom-row" style={{ top: `${((rowY[0] - y0) / (y1 - y0)) * 100}%`, height: `${((rowY[1] - rowY[0]) / (y1 - y0)) * 100}%` }} />}
+          </div>
+        </div>
       )}
       <p className="detail-line">
         <b>Row {row.key}</b>{cell.status === "review" ? <> — {rowReason(row)}.</> : <>, column {cell.col}: <b>{fmt(cell.value)}</b> — {STATUS_LABEL[cell.status]}.</>}

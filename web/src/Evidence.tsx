@@ -52,7 +52,7 @@ export function Evidence({ nums }: { nums: Numbers | null }) {
         <>
           <h3 className="ev-h3">Public benchmark: CORD receipts (the total)</h3>
           <ul className="ev-notes">
-            {Object.entries(nums.cord).map(([k, v]) => <li key={k}>{k}: {v.accepted} of {v.receipts} accepted, {v.wrong} wrong.</li>)}
+            {Object.entries(nums.cord).map(([k, v]) => <li key={k}>{k.replace(/>=/g, "≥")}: {v.accepted} of {v.receipts} accepted, {v.wrong} wrong.</li>)}
           </ul>
         </>
       )}
