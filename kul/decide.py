@@ -73,7 +73,14 @@ def decide_row(a, b, eqs, ncols, tau=TAU, use_second=True, tau_unchecked=TAU_UNC
     numeric_cols = [j for j in range(1, ncols) if (ia or ib)[j] is not None]
     understood = len(checked & set(numeric_cols)) >= 0.5 * max(len(numeric_cols), 1)
     if not understood:
-        tau_unchecked = 1.0  # never reached: unchecked cells go to review
+        # The page's own sums could not be found for most of its columns (for example a sideways or very poor scan
+        # where rows slide into each other). Then nothing on the row can be confirmed: every number goes to a person.
+        out = []
+        for j in range(1, ncols):
+            v = _value(ia, ta, j) if ia is not None else _value(ib, tb, j)
+            out.append({"col": j, "value": v, "status": "abstain" if v is None else "review",
+                        "why": "Kul could not find this page's printed sums, so it cannot check these numbers"})
+        return out
     if ib is None or not use_second:
         if ia is None:
             ia, ta, la = ib, tb, lb
