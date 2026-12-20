@@ -28,7 +28,7 @@ def load(path):
 base = sys.argv[1]
 idx = {p["id"]: p for p in json.load(open(os.path.join(base, "index_unlabelled.json")))}
 pages = json.load(open(os.path.join(base, "index_test_pages.json")))
-out, report = [], []
+out, report, inconsistent = [], [], []
 for pid in pages:
     fa, fb = (os.path.join(base, "labels", x, pid + ".csv") for x in "AB")
     if not (os.path.exists(fa) and os.path.exists(fb)):
@@ -47,10 +47,14 @@ for pid in pages:
     for k, ra, n in agreed:
         if eqs and not row_failures(n, eqs):
             keep.append({"serial": k, "cells": [x for x in ra[1:]]})
+        elif eqs and all(x is not None for x in n[1:] if x is not None):
+            inconsistent.append({"page": pid, "serial": k, "cells": ra[1:], "fails": row_failures(n, eqs)})
     p = dict(idx[pid]); p["truth_rows"] = keep; p["label_equations"] = eqs
     p["rows_A"], p["rows_B"], p["rows_agreed"] = len(A), len(B), len(agreed)
     out.append(p)
     report.append((pid, len(A), len(B), len(agreed), len(keep), eqs))
 json.dump(out, open(os.path.join(base, "index.json"), "w"), indent=1, ensure_ascii=False)
+json.dump(inconsistent, open(os.path.join(base, "sheet_inconsistencies.json"), "w"), indent=1, ensure_ascii=False)
+print("rows both transcriptions read the same way but whose printed sums do not close:", [(i["page"], i["serial"]) for i in inconsistent])
 for r in report: print(*r)
 print("pages", len(out), "rows kept", sum(len(p["truth_rows"]) for p in out))
