@@ -23,6 +23,8 @@ def main(raw, out, per_doc=2, seed=2026):
             continue
         pfx, url = SRC[key]
         n = int(re.findall(r"(\d+)(?:Form20)?\.pdf$", f)[0])
+        if os.path.getsize(os.path.join(raw, f)) < 2000:
+            continue  # download failed
         doc = pymupdf.open(os.path.join(raw, f))
         if len(doc[0].get_text().strip()) > 200:   # skip documents with a text layer (not scans)
             continue
