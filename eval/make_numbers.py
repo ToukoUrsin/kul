@@ -92,6 +92,15 @@ for key, label, fm, fa, fq in SETS:
         t = tot(main, pol)
         if t["accepted"]: curve["kul"].append({"cut": cut, "accepted_share": t["accepted"] / t["cells"], "wrong_share": t["wrong"] / t["accepted"], "wrong": t["wrong"]})
     label = label.replace("{n}", str(len(main)))
+    # at matched coverage: the straightened-page confidence cut accepting about as many numbers as Kul, paired bootstrap over pages
+    kul_t = tot(main, "kul")
+    if kul_t["cells"] and curve["patram"]:
+        ks = kul_t["accepted"] / kul_t["cells"]
+        best = min(curve["patram"], key=lambda p: abs(p["accepted_share"] - ks))
+        cmp["matched_coverage"] = {"cut": best["cut"], "patram_accepted_share": best["accepted_share"], "patram_wrong": best["wrong"],
+                                   "kul_accepted_share": ks, "kul_wrong": kul_t["wrong"],
+                                   **paired(main, "kul", main, "logprob@" + str(best["cut"]))}
+    label = label.replace("{n}", str(len(main)))
     sets[key] = {"label": label, "pages": len(main), "rows": rows, "compare": cmp, "curve": curve}
 
 cord = None
@@ -159,6 +168,11 @@ for key in ("heldout3", "heldout2", "heldout1", "heldout2_v3", "heldout1_v3", "d
     lines.append(f"| {st['label']} | {pct(k['accepted_share'])}, {k['wrong']:,} ({pct(k['wrong_share'], 2)}) | "
                  + (f"{p['wrong']:,} ({pct(p['wrong_share'], 2)})" if p else "-") + " | "
                  + (f"{pct(c['accepted_share'])}, {c['wrong']:,} ({pct(c['wrong_share'], 2)})" if c else "-") + " |")
+lines.append("\n**At matched coverage** (Patram on the straightened page with the confidence cut that accepts about as many numbers as Kul; difference in wrong share with a 95% paired bootstrap interval over pages)\n\n| Set | Kul: accepted, wrong | Patram + cut: accepted, wrong | Difference (Kul - Patram) |\n|---|---|---|---|")
+for key in ("heldout3", "heldout2", "heldout1", "heldout2_v3", "heldout1_v3", "dev", "kerala26", "forwarded"):
+    m = sets.get(key, {}).get("compare", {}).get("matched_coverage")
+    if not m: continue
+    lines.append(f"| {sets[key]['label']} | {pct(m['kul_accepted_share'])}, {m['kul_wrong']:,} | {pct(m['patram_accepted_share'])} (cut {m['cut']}), {m['patram_wrong']:,} | {100 * m['diff']:+.2f} points [{100 * m['ci95'][0]:+.2f}, {100 * m['ci95'][1]:+.2f}] |")
 if cord:
     lines.append("\n**Public benchmark: CORD v2 receipts (test split), the receipt's TOTAL**\n\n| Way of reading | Receipts accepted | Wrong among accepted |\n|---|---|---|")
     for k, v in cord.items():
@@ -171,6 +185,13 @@ open(rp, "w").write(md)
 wp = os.path.join(ROOT, "docs", "writeup.md")
 if os.path.exists(wp):
     w = open(wp).read()
-    w = re.sub(r"<!-- RESULTS -->.*<!-- /RESULTS -->", "<!-- RESULTS -->\n" + table.replace("\\", "\\\\") + "<!-- /RESULTS -->", w, flags=re.S)
+    short = "\n".join(l for l in lines if not l.startswith("\n**Every set") and "|" not in l or l.startswith("|"))
+    # the 2-page write-up keeps held-out set 3 and the matched-coverage table; the README has every table
+    keep, cur = [], None
+    for l in lines:
+        if l.startswith("\n**"): cur = l
+        if cur and ("Held-out set 3" in cur or "matched coverage" in cur): keep.append(l)
+    wt = "\n".join(keep) + f"\n\nEvery set, CORD and the rest: README and numbers.json (commit {commit}).\n"
+    w = re.sub(r"<!-- RESULTS -->.*<!-- /RESULTS -->", "<!-- RESULTS -->\n" + wt.replace("\\", "\\\\") + "<!-- /RESULTS -->", w, flags=re.S)
     open(wp, "w").write(w)
 print(json.dumps({k: [(r["id"], r["accepted"], r["wrong"]) for r in v["rows"]] for k, v in sets.items()}, indent=0)[:3000])

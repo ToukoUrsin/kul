@@ -190,3 +190,4 @@ button.link { background: none; border: 0; font: inherit; font-weight: 600; colo
 .flags-h .link { font-size: 15px; }
 
 .c-text { color: var(--ink-2); font-style: italic; }
+.case { font-size: 15px; color: var(--ink-2); border-left: 3px solid var(--saffron-line); padding: 2px 0 2px 12px; margin: 0 0 14px; max-width: 68ch; }

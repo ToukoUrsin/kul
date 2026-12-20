@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-20 18:38 UTC",
- "commit": "bbe31e7",
+ "generated": "2026-12-20 18:59 UTC",
+ "commit": "ad143d4",
  "sets": {
   "heldout3": {
    "label": "Held-out set 3: 42 scanned pages never seen, Kul v3 frozen before the run",
@@ -178,6 +178,19 @@
      "ci95": [
       -0.008201778204873823,
       -0.0005100536404867564
+     ]
+    },
+    "matched_coverage": {
+     "cut": -0.001,
+     "patram_accepted_share": 0.7632934005884826,
+     "patram_wrong": 30,
+     "kul_accepted_share": 0.732884635608371,
+     "kul_wrong": 2,
+     "pages": 42,
+     "diff": -0.0019216275110231357,
+     "ci95": [
+      -0.004679511804472611,
+      0.0
      ]
     }
    },
@@ -403,6 +416,19 @@
      ]
     },
     "kul_vs_straight_conf01": {
+     "pages": 42,
+     "diff": -0.0018418329356621379,
+     "ci95": [
+      -0.007264346137262893,
+      0.0015223575552240597
+     ]
+    },
+    "matched_coverage": {
+     "cut": -0.01,
+     "patram_accepted_share": 0.8727427494375875,
+     "patram_wrong": 161,
+     "kul_accepted_share": 0.8492767716056886,
+     "kul_wrong": 131,
      "pages": 42,
      "diff": -0.0018418329356621379,
      "ci95": [
@@ -639,6 +665,19 @@
       -0.02290321317159026,
       0.0008313947157158434
      ]
+    },
+    "matched_coverage": {
+     "cut": -0.001,
+     "patram_accepted_share": 0.6667124699416008,
+     "patram_wrong": 60,
+     "kul_accepted_share": 0.6773349852020097,
+     "kul_wrong": 55,
+     "pages": 34,
+     "diff": -0.00059415439201356,
+     "ci95": [
+      -0.008488529804615499,
+      0.008921554477987441
+     ]
     }
    },
    "curve": {
@@ -825,6 +864,19 @@
       -0.02582512449065179,
       -0.0013803337263052903
      ]
+    },
+    "matched_coverage": {
+     "cut": -0.001,
+     "patram_accepted_share": 0.633521165475536,
+     "patram_wrong": 40,
+     "kul_accepted_share": 0.6348245010323469,
+     "kul_wrong": 1,
+     "pages": 34,
+     "diff": -0.004230452550621586,
+     "ci95": [
+      -0.01011871231743035,
+      -0.00012417422533068484
+     ]
     }
    },
    "curve": {
@@ -1005,6 +1057,19 @@
      ]
     },
     "kul_vs_straight_conf01": {
+     "pages": 42,
+     "diff": -0.0023700951348102567,
+     "ci95": [
+      -0.008831207480370811,
+      0.002327639159490062
+     ]
+    },
+    "matched_coverage": {
+     "cut": -0.01,
+     "patram_accepted_share": 0.8250778721065168,
+     "patram_wrong": 91,
+     "kul_accepted_share": 0.8106920541926035,
+     "kul_wrong": 58,
      "pages": 42,
      "diff": -0.0023700951348102567,
      "ci95": [
@@ -1197,6 +1262,19 @@
       -0.0026458710486004736,
       0.0
      ]
+    },
+    "matched_coverage": {
+     "cut": -0.01,
+     "patram_accepted_share": 0.700609153770168,
+     "patram_wrong": 7,
+     "kul_accepted_share": 0.7062649213797646,
+     "kul_wrong": 0,
+     "pages": 27,
+     "diff": -0.0008224650452355775,
+     "ci95": [
+      -0.0026458710486004736,
+      0.0
+     ]
     }
    },
    "curve": {
@@ -1377,6 +1455,19 @@
      ]
     },
     "kul_vs_straight_conf01": {
+     "pages": 40,
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "matched_coverage": {
+     "cut": -0.01,
+     "patram_accepted_share": 0.9903404295226484,
+     "patram_wrong": 0,
+     "kul_accepted_share": 0.9882772202944762,
+     "kul_wrong": 0,
      "pages": 40,
      "diff": 0.0,
      "ci95": [
@@ -1568,6 +1659,19 @@
      "ci95": [
       -0.05518647249475706,
       -0.001365632019603839
+     ]
+    },
+    "matched_coverage": {
+     "cut": -0.03,
+     "patram_accepted_share": 0.4612106537530266,
+     "patram_wrong": 109,
+     "kul_accepted_share": 0.43089351761728634,
+     "kul_wrong": 4,
+     "pages": 30,
+     "diff": -0.021985995789458503,
+     "ci95": [
+      -0.05644001741410935,
+      -0.003670582412416715
      ]
     }
    },

@@ -2,6 +2,9 @@
 Touko Ursin · Patram Innovision Hackathon by BharatGen · Track 3, Zero silent errors · https://hk-bharatgen-hackathon-20.fly.dev
 
 ## Problem
+On 18 June 2020 a PhD student asked India's DataMeet list for booth-level election returns: the official Form 20 sheets
+exist, but as PDFs "of varying quality" that "will probably require a decent amount of work" to digitise
+(mail-archive.com/datameet@googlegroups.com/msg06789.html).
 After every Indian election, each constituency's booth-by-booth result is published as Form 20: one row per polling
 station, one column per candidate, then valid votes, rejected, NOTA, total. Many states publish these as scanned PDFs —
 tilted, sideways, stamped, with Hindi headings. Researchers, newsrooms and civic groups type them in by hand; one wrong
@@ -50,31 +53,20 @@ calls and 94 s of GPU request time on one L40S (the band reads run in parallel).
 | Qwen2.5-VL-7B in Kul's place of Patram (same gate) | 59.6% of 19,026 | 0.69% (78) |
 | Qwen2.5-VL-7B on the straightened page, accept every number | 75.6% of 19,094 | 3.61% (521) |
 
-**Every set** (Kul against Patram alone and against Patram's best confidence cut, same reads)
+**At matched coverage** (Patram on the straightened page with the confidence cut that accepts about as many numbers as Kul; difference in wrong share with a 95% paired bootstrap interval over pages)
 
-| Set | Kul: accepted, wrong | Patram alone, every number accepted: wrong | Patram straightened + confidence -0.001: accepted, wrong |
+| Set | Kul: accepted, wrong | Patram + cut: accepted, wrong | Difference (Kul - Patram) |
 |---|---|---|---|
-| Held-out set 3: 42 scanned pages never seen, Kul v3 frozen before the run | 73.3%, 2 (0.01%) | 976 (6.03%) | 76.3%, 30 (0.21%) |
-| Held-out set 2: 42 scanned pages, Kul v2 frozen before the run | 84.9%, 131 (0.94%) | 354 (2.62%) | 81.9%, 87 (0.65%) |
-| Held-out set 1: 34 scanned pages, Kul v1 frozen before the run | 67.7%, 55 (0.56%) | 694 (6.28%) | 66.7%, 60 (0.62%) |
-| Held-out set 2 re-run with Kul v3 (after the fact) | 81.1%, 58 (0.44%) | 216 (1.54%) | 78.4%, 43 (0.34%) |
-| Held-out set 1 re-run with Kul v3 (after the fact) | 63.5%, 1 (0.01%) | 347 (3.01%) | 63.4%, 40 (0.43%) |
-| Development set: 27 scanned pages used to build Kul | 70.6%, 0 (0.00%) | 128 (1.38%) | 63.9%, 0 (0.00%) |
-| Born-digital sheets: Kerala 2026, 40 pages, text layer as answer key | 98.8%, 0 (0.00%) | 0 (0.00%) | 98.2%, 0 (0.00%) |
-| Kerala 2021 pages with synthetic photo damage, 30 pages | 43.1%, 4 (0.09%) | 746 (9.99%) | 12.1%, 19 (1.52%) |
+| Held-out set 3: 42 scanned pages never seen, Kul v3 frozen before the run | 73.3%, 2 | 76.3% (cut -0.001), 30 | -0.19 points [-0.47, +0.00] |
+| Held-out set 2: 42 scanned pages, Kul v2 frozen before the run | 84.9%, 131 | 87.3% (cut -0.01), 161 | -0.18 points [-0.73, +0.15] |
+| Held-out set 1: 34 scanned pages, Kul v1 frozen before the run | 67.7%, 55 | 66.7% (cut -0.001), 60 | -0.06 points [-0.85, +0.89] |
+| Held-out set 2 re-run with Kul v3 (after the fact) | 81.1%, 58 | 82.5% (cut -0.01), 91 | -0.24 points [-0.88, +0.23] |
+| Held-out set 1 re-run with Kul v3 (after the fact) | 63.5%, 1 | 63.4% (cut -0.001), 40 | -0.42 points [-1.01, -0.01] |
+| Development set: 27 scanned pages used to build Kul | 70.6%, 0 | 70.1% (cut -0.01), 7 | -0.08 points [-0.26, +0.00] |
+| Born-digital sheets: Kerala 2026, 40 pages, text layer as answer key | 98.8%, 0 | 99.0% (cut -0.01), 0 | +0.00 points [+0.00, +0.00] |
+| Kerala 2021 pages with synthetic photo damage, 30 pages | 43.1%, 4 | 46.1% (cut -0.03), 109 | -2.20 points [-5.64, -0.37] |
 
-**Public benchmark: CORD v2 receipts (test split), the receipt's TOTAL**
-
-| Way of reading | Receipts accepted | Wrong among accepted |
-|---|---|---|
-| Patram once, accept the total | 92 of 95 | 3 |
-| Patram once + own confidence >= -0.001 | 41 of 95 | 0 |
-| Patram once + own confidence >= -0.01 | 64 of 95 | 0 |
-| Patram once + own confidence >= -0.1 | 77 of 95 | 0 |
-| Kul: two reads agree + the receipt's sum closes | 61 of 95 | 0 |
-| Kul, or Patram's confidence >= -0.001 | 73 of 95 | 0 |
-
-All numbers: numbers.json (commit bbe31e7). Reproduce: `python eval/reproduce.py`.
+Every set, CORD and the rest: README and numbers.json (commit ad143d4).
 <!-- /RESULTS -->
 
 ![Trade-off on held-out set 3](tradeoff.png)
@@ -96,8 +88,8 @@ All numbers: numbers.json (commit bbe31e7). Reproduce: `python eval/reproduce.py
   names are read only as context and not scored. On receipts (CORD) the sums do not beat a confidence cut: totals there are short and clear.
 - **What does the work.** The sheet's sums, not the second read: one read plus the sums gives the same 2 wrong on held-out
   set 3 at 72.7% accepted (Kul 73.3%); the second read mainly settles disagreements. And it does not win every round: on
-  held-out set 2 a plain confidence cut let through fewer wrong numbers than Kul v2 (87 against 131), and still fewer than
-  Kul v3 on the same pages (43 against 58).
+  held-out set 2 a strict confidence cut let through fewer wrong numbers than Kul v2 (87 against 131), at lower coverage
+  (81.9% against 84.9%); at matched coverage Kul is ahead in every set, but most intervals still include zero.
 - **Coverage is the price:** on held-out set 3 about a quarter of numbers go to a person, mostly whole pages whose sums could not be found.
 
 ## Next

@@ -90,6 +90,10 @@ export default function App() {
 
       <section className="intro">
         <h1>Every number on India's election result sheets, checked against the sheet's own totals.</h1>
+        <p className="case">
+          18 June 2020, on India's DataMeet list, a PhD student asks for booth-level election results: the Form 20 sheets exist, but as PDFs
+          “of varying quality” that “will probably require a decent amount of work”. <a href="https://www.mail-archive.com/datameet@googlegroups.com/msg06789.html" rel="noopener">The post</a>
+        </p>
         <p className="lede">
           Each booth's votes in Form 20 must add up to the printed total. Kul has BharatGen's Patram 1.5 read the page twice,
           lets that arithmetic referee, and sends only the numbers that do not add up to a person.

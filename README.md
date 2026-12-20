@@ -2,6 +2,9 @@
 
 **Live:** https://hk-bharatgen-hackathon-20.fly.dev · **Track 3: Zero silent errors** · Patram Innovision Hackathon by BharatGen
 
+On 18 June 2020 a PhD student asked India's DataMeet list for booth-level election returns: the official sheets exist, but as
+PDFs "of varying quality" that "will probably require a decent amount of work" ([the post](https://www.mail-archive.com/datameet@googlegroups.com/msg06789.html)).
+
 After every Indian election, the result of each polling booth is published as Form 20, a "final result sheet" per
 constituency: one row per booth, one column per candidate, then valid votes, rejected, NOTA, total. Many states publish
 these as scanned PDFs — tilted, sideways, stamped, in Hindi or English. Researchers and newsrooms type them in by hand.
@@ -39,6 +42,19 @@ votes must add up to its printed total of valid votes; valid + rejected + NOTA m
 | Born-digital sheets: Kerala 2026, 40 pages, text layer as answer key | 98.8%, 0 (0.00%) | 0 (0.00%) | 98.2%, 0 (0.00%) |
 | Kerala 2021 pages with synthetic photo damage, 30 pages | 43.1%, 4 (0.09%) | 746 (9.99%) | 12.1%, 19 (1.52%) |
 
+**At matched coverage** (Patram on the straightened page with the confidence cut that accepts about as many numbers as Kul; difference in wrong share with a 95% paired bootstrap interval over pages)
+
+| Set | Kul: accepted, wrong | Patram + cut: accepted, wrong | Difference (Kul - Patram) |
+|---|---|---|---|
+| Held-out set 3: 42 scanned pages never seen, Kul v3 frozen before the run | 73.3%, 2 | 76.3% (cut -0.001), 30 | -0.19 points [-0.47, +0.00] |
+| Held-out set 2: 42 scanned pages, Kul v2 frozen before the run | 84.9%, 131 | 87.3% (cut -0.01), 161 | -0.18 points [-0.73, +0.15] |
+| Held-out set 1: 34 scanned pages, Kul v1 frozen before the run | 67.7%, 55 | 66.7% (cut -0.001), 60 | -0.06 points [-0.85, +0.89] |
+| Held-out set 2 re-run with Kul v3 (after the fact) | 81.1%, 58 | 82.5% (cut -0.01), 91 | -0.24 points [-0.88, +0.23] |
+| Held-out set 1 re-run with Kul v3 (after the fact) | 63.5%, 1 | 63.4% (cut -0.001), 40 | -0.42 points [-1.01, -0.01] |
+| Development set: 27 scanned pages used to build Kul | 70.6%, 0 | 70.1% (cut -0.01), 7 | -0.08 points [-0.26, +0.00] |
+| Born-digital sheets: Kerala 2026, 40 pages, text layer as answer key | 98.8%, 0 | 99.0% (cut -0.01), 0 | +0.00 points [+0.00, +0.00] |
+| Kerala 2021 pages with synthetic photo damage, 30 pages | 43.1%, 4 | 46.1% (cut -0.03), 109 | -2.20 points [-5.64, -0.37] |
+
 **Public benchmark: CORD v2 receipts (test split), the receipt's TOTAL**
 
 | Way of reading | Receipts accepted | Wrong among accepted |
@@ -50,7 +66,7 @@ votes must add up to its printed total of valid votes; valid + rejected + NOTA m
 | Kul: two reads agree + the receipt's sum closes | 61 of 95 | 0 |
 | Kul, or Patram's confidence >= -0.001 | 73 of 95 | 0 |
 
-All numbers: numbers.json (commit bbe31e7). Reproduce: `python eval/reproduce.py`.
+All numbers: numbers.json (commit ad143d4). Reproduce: `python eval/reproduce.py`.
 <!-- /RESULTS -->
 
 ## How it works (one page through Kul)
