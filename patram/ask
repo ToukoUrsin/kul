@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Patram 1.5 on our Modal vLLM server. Usage: ask "prompt" page.png [...] [--max-tokens N] [--logprobs K]
+HERE=$(cd "$(dirname "$0")" && pwd)
+exec bash -c 'PATRAM_URL=https://touko-ursin--patram-serve-serve.us-east.modal.run PATRAM_API_KEY=$PATRAM_API_KEY exec python3 "$0" "$@"' "$HERE/ask.py" "$@"

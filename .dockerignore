@@ -1,0 +1,8 @@
+eval/cache
+eval/out
+web/node_modules
+web/dist
+serving/.hf.env
+serving/.api.env
+**/__pycache__
+.git

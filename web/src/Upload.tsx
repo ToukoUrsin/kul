@@ -1,0 +1,65 @@
+import { useRef, useState } from "react";
+import type { Sheet } from "./types";
+
+type Phase = "idle" | "sending" | "waking" | "reading" | "done" | "error";
+
+export function Upload({ onResult }: { onResult: (s: Sheet) => void }) {
+  const [phase, setPhase] = useState<Phase>("idle");
+  const [msg, setMsg] = useState("");
+  const [secs, setSecs] = useState(0);
+  const input = useRef<HTMLInputElement>(null);
+
+  async function send(f: File) {
+    if (f.size > 8 * 1024 * 1024) { setPhase("error"); setMsg("That file is over 8 MB. Send one page as a PDF, PNG or JPG."); return; }
+    setPhase("sending"); setMsg(""); setSecs(0);
+    const warm = await fetch("/api/gpu").then(r => r.json()).then(j => j.warm).catch(() => false);
+    const fd = new FormData(); fd.append("file", f);
+    const r = await fetch("/api/run", { method: "POST", body: fd });
+    if (!r.ok) { const j = await r.json().catch(() => ({})); setPhase("error"); setMsg(j.detail || "The page could not be sent. Try again."); return; }
+    const { id } = await r.json();
+    setPhase(warm ? "reading" : "waking");
+    const t0 = Date.now();
+    const tick = setInterval(async () => {
+      setSecs(Math.round((Date.now() - t0) / 1000));
+      const j = await fetch(`/api/job/${id}`).then(x => x.json()).catch(() => null);
+      if (!j) return;
+      if (j.stage === "reading") setPhase("reading");
+      if (j.stage === "error") { clearInterval(tick); setPhase("error"); setMsg("Kul could not read that page: " + j.error); }
+      if (j.stage === "done") {
+        clearInterval(tick); setPhase("done");
+        const res = j.result;
+        const cells = res.rows.flatMap((x: any) => x.cells);
+        const count = (s: string) => cells.filter((c: any) => c.status === s).length;
+        onResult({
+          id: res.id, title: f.name, place: f.name, election: "Your page", page: 1, source_url: "#", source_name: "your upload",
+          image: res.image, width: res.width, height: res.height, ncols: res.ncols, rows: res.rows, bands: res.bands, equations: res.equations,
+          stats: { numbers: cells.length, accept: count("accept"), resolved: count("resolved"), review: count("review"), abstain: count("abstain") },
+          note: res.equations.length ? undefined : "Kul found no printed sums on this page, so nothing could be checked against a total; every number needs a person.",
+        });
+      }
+    }, 2500);
+  }
+
+  return (
+    <section id="try" className="try">
+      <h2>Try a sheet of your own</h2>
+      <p>Any page of a Form 20 result sheet, or any table that prints its own totals. One page, PDF or image, up to 8 MB. Pages are read live by Patram 1.5 on a GPU and are not stored after the result is shown.</p>
+      <div className={"drop" + (phase === "sending" || phase === "waking" || phase === "reading" ? " busy" : "")}
+        onDragOver={e => e.preventDefault()}
+        onDrop={e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) send(f); }}>
+        <input ref={input} type="file" accept=".pdf,image/*" hidden onChange={e => { const f = e.target.files?.[0]; if (f) send(f); e.target.value = ""; }} />
+        <button className="btn" onClick={() => input.current?.click()} disabled={phase === "sending" || phase === "waking" || phase === "reading"}>
+          Choose a page
+        </button>
+        <span className="drop-hint">or drop it here</span>
+      </div>
+      <p className="status" aria-live="polite">
+        {phase === "sending" && "Sending the page…"}
+        {phase === "waking" && `Starting the GPU, which sleeps when nobody uses it. This takes about two minutes. (${secs} s)`}
+        {phase === "reading" && `Patram is reading the page, then each band of rows again. (${secs} s)`}
+        {phase === "done" && "Done. The result is shown at the top of the page."}
+        {phase === "error" && <span className="err">{msg}</span>}
+      </p>
+    </section>
+  );
+}

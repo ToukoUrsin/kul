@@ -1,0 +1,7 @@
+.hf.env
+.api.env
+*.env
+node_modules/
+__pycache__/
+.venv/
+dist/

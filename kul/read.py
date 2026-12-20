@@ -1,0 +1,67 @@
+"""Patram 1.5 reads: whole-page CSV and row-band CSV, each cell with Patram's own token confidence."""
+import re
+from .patram_client import ask
+
+PAGE_PROMPT = (
+    "Read the table on this page. Output only CSV, one line per data row, no header, "
+    "columns in the order they appear left to right. Copy each number exactly as printed. "
+    "If a cell is unclear, write ? for it."
+)
+BAND_PROMPT = (
+    "This image is a horizontal slice of a table: the column headings may be on top, then a few rows. "
+    "Read only the data rows (not the headings). Output only CSV, one line per data row, no header, "
+    "columns in the order they appear left to right. Copy each number exactly as printed. "
+    "If a cell is unclear, write ? for it."
+)
+HEADER_PROMPT = (
+    "List the column headings of the table on this page, left to right, one per line. "
+    "For columns grouped under a common heading, write the sub-heading. Only the headings."
+)
+
+
+def _cells_from_tokens(text, logprobs):
+    """Split CSV output into rows of (text, min_logprob over the cell's tokens)."""
+    toks = [(t[0], t[1]) for t in logprobs] if logprobs else [(ch, 0.0) for ch in text]
+    rows, cur, cur_lp = [[]], "", 0.0
+    for tok, lp in toks:
+        if tok.startswith("<|") and tok.endswith("|>"):
+            continue
+        for ch in tok:
+            if ch == ",":
+                rows[-1].append((cur.strip(), cur_lp)); cur, cur_lp = "", 0.0
+            elif ch == "\n":
+                rows[-1].append((cur.strip(), cur_lp)); cur, cur_lp = "", 0.0; rows.append([])
+            else:
+                cur += ch
+                if ch.strip():
+                    cur_lp = min(cur_lp, lp)
+    if cur.strip() or rows[-1]:
+        rows[-1].append((cur.strip(), cur_lp))
+    rows = [[c for c in r] for r in rows]
+    # drop markdown fences / empty lines
+    return [r for r in rows if len(r) >= 3 and not r[0][0].startswith("```")]
+
+
+def read_csv(image, prompt=PAGE_PROMPT, max_tokens=6000):
+    from . import cache
+    k = cache.key(image, prompt, max_tokens=max_tokens, logprobs=1)
+    r = cache.get(k)
+    if r is None:
+        r = ask(prompt, [image], max_tokens=max_tokens, logprobs=1)
+        r["logprobs"] = [[t[0], t[1]] for t in (r["logprobs"] or [])]
+        cache.put(k, r)
+    return {"text": r["text"], "finish": r["finish"], "seconds": r["seconds"], "usage": r["usage"],
+            "rows": _cells_from_tokens(r["text"], r["logprobs"])}
+
+
+def read_header(image):
+    r = ask(HEADER_PROMPT, [image], max_tokens=600)
+    return [l.strip(" -*\t") for l in r["text"].splitlines() if l.strip()]
+
+
+NUM = re.compile(r"^-?\d+$")
+
+
+def to_int(s):
+    s = s.replace(" ", "")
+    return int(s) if NUM.match(s) else None
