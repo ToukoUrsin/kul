@@ -12,7 +12,7 @@ os.makedirs(OUT, exist_ok=True)
 items = json.load(open(sys.argv[1]))
 cards = []
 for it in items:
-    img = Image.open(it["image"]).convert("RGB")
+    img = Image.open(os.path.join(os.environ.get("KUL_DATA", os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), it["image"])).convert("RGB")
     if it.get("forwarded"):
         img = forwarded_photo(img, seed=sum(map(ord, it["id"])))
     res = run_page(img)

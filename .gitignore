@@ -5,3 +5,8 @@ node_modules/
 __pycache__/
 .venv/
 dist/
+# page images fetched by data/scans.py and data/kerala.py (public PDFs; not stored here)
+data/scans
+data/k26s
+data/k21s
+data/heldout*

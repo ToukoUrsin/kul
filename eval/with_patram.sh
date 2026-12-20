@@ -1,3 +1,5 @@
 #!/usr/bin/env bash
-# Run a command with our Patram server's URL and key in the environment (key from the environment).
-exec bash -c 'export PATRAM_URL=${PATRAM_URL:-https://touko-ursin--patram-serve-serve.us-east.modal.run} PATRAM_API_KEY=$PATRAM_API_KEY; exec nice -n 10 "$@"' run "$@"
+# Run a command against a Patram 1.5 server. Set PATRAM_URL (and PATRAM_API_KEY if your server has one) first;
+# serving/modal_app.py deploys one (vLLM with BharatGen's patch on one L40S) and prints its URL.
+: "${PATRAM_URL:?set PATRAM_URL to your Patram 1.5 server}"
+exec nice -n 10 "$@"
