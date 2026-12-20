@@ -106,8 +106,30 @@ if os.path.isdir(rd):
     cost = {"pages": len(gs), "median_patram_calls": statistics.median(r.get("calls", 0) for r in gs),
             "median_gpu_request_seconds": round(statistics.median(r.get("gpu_seconds_serial", 0) for r in gs), 1),
             "gpu": "one NVIDIA L40S (vLLM 0.30, BharatGen's patch)"}
+# what kind of numbers were accepted wrong (from the stored reads): a 0 written where the page is blank, or anything else
+import sys
+sys.path.insert(0, ROOT)
+from eval.score import policies, score_page
+from kul.decide import TAU
+wrong_kinds = {}
+for key, folder in (("heldout3", "heldout3"), ("heldout2_v3", "heldout2_v3"), ("heldout1_v3", "heldout1_v3"), ("heldout2", "heldout2"), ("heldout1", "heldout1")):
+    d = os.path.join(ROOT, "eval", "reads", folder)
+    if not os.path.isdir(d): continue
+    k = {"zero_in_blank": 0, "other": 0, "pages_with_wrong": 0, "worst_page_wrong": 0}
+    for f in sorted(os.listdir(d)):
+        j = json.load(open(os.path.join(d, f))); w = []
+        score_page(j["truth_rows"], policies(j["res"], TAU), j["res"]["ncols"], w)
+        if w: k["pages_with_wrong"] += 1; k["worst_page_wrong"] = max(k["worst_page_wrong"], len(w))
+        for x in w:
+            k["zero_in_blank" if x.get("truth") is None and x.get("got") == 0 else "other"] += 1
+    wrong_kinds[key] = k
+user_test = None
+ut = os.path.join(ROOT, "eval", "user_test", "inputs.jsonl")
+if os.path.exists(ut):
+    L = [json.loads(l) for l in open(ut) if l.strip()]
+    user_test = {"files": len(L), "ok": sum(1 for x in L if x.get("verdict") == "OK"), "fail": [x.get("file") for x in L if x.get("verdict") != "OK"]}
 commit = subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-out = {"generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "commit": commit, "sets": sets, "cord": cord, "cost": cost,
+out = {"generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "commit": commit, "sets": sets, "cord": cord, "cost": cost, "wrong_kinds": wrong_kinds, "user_test": user_test,
        "notes": ["Wrong among accepted = accepted numbers that differ from the answer key. Brackets: 95% bootstrap intervals over pages.",
                  "Scanned pages: two independent transcriptions, committed before each frozen run (eval/labels). Kerala: the PDF text layer.",
                  "The forwarded-photo set is real pages with synthetic damage."]}

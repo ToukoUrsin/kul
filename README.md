@@ -50,7 +50,7 @@ votes must add up to its printed total of valid votes; valid + rejected + NOTA m
 | Kul: two reads agree + the receipt's sum closes | 61 of 95 | 0 |
 | Kul, or Patram's confidence >= -0.001 | 73 of 95 | 0 |
 
-All numbers: numbers.json (commit b2f410a). Reproduce: `python eval/reproduce.py`.
+All numbers: numbers.json (commit 0968e7c). Reproduce: `python eval/reproduce.py`.
 <!-- /RESULTS -->
 
 ## How it works (one page through Kul)
@@ -92,14 +92,24 @@ Reproduce: `python eval/reproduce.py` re-scores every number from the stored Pat
 - The answer keys for scanned pages were transcribed by AI agents (Claude) reading the images; they are test labels only.
 
 ## Limits (where it fails)
-See the write-up. In short: curved pages where rows slide without breaking any sum; blank printed cells read as 0; pages
-whose sums cannot be found (these go entirely to a person); Patram reads English and code-mixed pages, so Hindi headings
-and village names are not scored.
+Full account in the write-up (docs/writeup.pdf). In short:
+- **A value that moves inside one sum is invisible to the sum.** A block of rows that slides by one on a curved page, or two
+  neighbouring candidates' votes swapped, still add up. Curved pages caused most wrong numbers in round 2.
+- **Columns no printed total covers** (tendered votes; blank columns after the total) rely only on the two reads agreeing:
+  33 of the 58 wrong numbers when round 2 was re-run with v3 were zeros written into such blank cells.
+- **Pages whose sums cannot be found go to a person whole** (a sideways photocopy, for example): about a quarter of numbers
+  on new pages go to a person.
+- **Out of scope, refused in plain words:** tables whose rows do not start with a serial number (bills, marksheets), images
+  under 1,000 pixels, password PDFs. In a test of 30 files a user might send, 27 gave right answers or clear refusals;
+  2 had wrong accepted numbers (the two kinds above) and 1 took 7 minutes before refusing.
+- Hindi headings and village names are not scored.
 
 ## Run it
-- Patram 1.5 server: `serving/modal_app.py` (vLLM 0.30.0 with BharatGen's patch, one L40S, scales to zero), or
-  BharatGen's own `vllm_patch/launch_vllm.sh` on any 24 GB+ GPU.
-- `pip install -r server/requirements.txt`, then `PATRAM_URL=... python -m kul.try_page page.png out.json`.
-- Web app: `server/app.py` (FastAPI) + `web/` (React); `fly deploy`.
+- A Patram 1.5 server: `modal deploy serving/modal_app.py` (vLLM 0.30 with BharatGen's patch, one L40S, scales to zero),
+  or BharatGen's own `vllm_patch/launch_vllm.sh` on any 24 GB+ GPU. Set `PATRAM_URL` (and `PATRAM_API_KEY` if you set one).
+- `pip install -r server/requirements.txt`, then `python -m kul.try_page page.png out.json`.
+- Every number in this README: `python eval/reproduce.py` (no GPU, from eval/reads). Everything again from the public PDFs:
+  `python eval/reproduce.py --rerun` (needs the server; some state election sites answer only Indian IP addresses).
+- Web app: `server/app.py` (FastAPI) + `web/` (React), `fly deploy`.
 
 Built by AI agents (Claude) run by Touko Ursin. MIT licence. Patram 1.5 is © BharatGen, Apache 2.0.

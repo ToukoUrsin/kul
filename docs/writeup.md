@@ -72,7 +72,7 @@ calls and 94 s of GPU request time on one L40S (the band reads run in parallel).
 | Kul: two reads agree + the receipt's sum closes | 61 of 95 | 0 |
 | Kul, or Patram's confidence >= -0.001 | 73 of 95 | 0 |
 
-All numbers: numbers.json (commit b2f410a). Reproduce: `python eval/reproduce.py`.
+All numbers: numbers.json (commit 0968e7c). Reproduce: `python eval/reproduce.py`.
 <!-- /RESULTS -->
 
 ![Trade-off on held-out set 3](tradeoff.png)
@@ -82,12 +82,12 @@ All numbers: numbers.json (commit b2f410a). Reproduce: `python eval/reproduce.py
   the right-hand sums still closed. Fix in v2: a page whose sums cannot be found for most columns goes entirely to a person.
 - **Round 2 (v2):** most wrong numbers were zeros Patram wrote into blank printed columns (no sum can see a 0), and rows on a
   curved page that slid as a block. Fix in v3: the prompt keeps empty cells empty. Re-running round 2 with v3 still leaves
-  58 wrong: 43 zeros in blank columns that no printed sum covers (fewer than with v2, not gone), and 15 on one sideways,
-  curved page where a block of values slid one row and **still added up**. Curved pages remain the main limit.
+  58 wrong: 33 zeros in blank cells that no printed sum covers (101 with v2), and most of the rest on one sideways, curved
+  page where a block of values slid one row and **still added up**. Curved pages remain the main limit.
 - **What the sums cannot see.** A number that moves to the next column inside the same sum (the total does not change), and
   columns that no printed total covers (tendered votes). There Kul relies on the two reads agreeing. In a test of 30 files a
-  user might send, two had wrong accepted numbers this way: one tendered-votes cell on a sideways Kerala scan, and two
-  neighbouring candidates' votes swapped in one row of a 600-dpi Haryana page (521 accepted, 2 wrong).
+  user might send, two had wrong accepted numbers this way: a tendered-votes cell on a sideways Kerala scan, and two
+  neighbouring candidates' votes swapped in one row of a 600-dpi Haryana page.
 - **Out of scope, refused in plain words:** tables whose rows do not start with a serial number (a bill, a marksheet, a cash
   book), images under 1,000 pixels, password PDFs, non-document files.
 - Patram's own "unclear" marks never fired inside these tables; its token confidence does the work. Hindi headings and village

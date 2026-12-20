@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-20 17:30 UTC",
- "commit": "b2f410a",
+ "generated": "2026-12-20 17:34 UTC",
+ "commit": "0968e7c",
  "sets": {
   "heldout3": {
    "label": "Held-out set 3: 42 scanned pages never seen, Kul v3 frozen before the run",
@@ -1688,6 +1688,47 @@
   "median_patram_calls": 5.0,
   "median_gpu_request_seconds": 94.1,
   "gpu": "one NVIDIA L40S (vLLM 0.30, BharatGen's patch)"
+ },
+ "wrong_kinds": {
+  "heldout3": {
+   "zero_in_blank": 0,
+   "other": 2,
+   "pages_with_wrong": 2,
+   "worst_page_wrong": 1
+  },
+  "heldout2_v3": {
+   "zero_in_blank": 33,
+   "other": 25,
+   "pages_with_wrong": 3,
+   "worst_page_wrong": 35
+  },
+  "heldout1_v3": {
+   "zero_in_blank": 1,
+   "other": 0,
+   "pages_with_wrong": 1,
+   "worst_page_wrong": 1
+  },
+  "heldout2": {
+   "zero_in_blank": 101,
+   "other": 30,
+   "pages_with_wrong": 4,
+   "worst_page_wrong": 111
+  },
+  "heldout1": {
+   "zero_in_blank": 0,
+   "other": 55,
+   "pages_with_wrong": 3,
+   "worst_page_wrong": 50
+  }
+ },
+ "user_test": {
+  "files": 30,
+  "ok": 27,
+  "fail": [
+   "files/05_kerala_2026_changanassery_sideways.png",
+   "files/24_haryana_julana_p3_huge_600dpi.png",
+   "files/30_kerala_chathannoor_p2_partial_crop_photo.jpg"
+  ]
  },
  "notes": [
   "Wrong among accepted = accepted numbers that differ from the answer key. Brackets: 95% bootstrap intervals over pages.",
