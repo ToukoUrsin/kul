@@ -6,14 +6,14 @@ OUT = os.path.join(ROOT, "eval", "out")
 
 # (key, label, main file, as-published file, qwen file)
 SETS = [
-    ("heldout3", "Held-out set 3: 42 scanned pages never seen, Kul v3 frozen before the run", "heldout3.json", "heldout3_asgiven.json", "heldout3_qwen.json"),
-    ("heldout2", "Held-out set 2: 42 scanned pages, Kul v2 frozen before the run", "heldout2.json", "heldout2_asgiven.json", None),
-    ("heldout1", "Held-out set 1: 34 scanned pages, Kul v1 frozen before the run", "heldout_v1.json", "heldout_v1_asgiven.json", None),
+    ("heldout3", "Held-out set 3: {n} scanned pages never seen, Kul v3 frozen before the run", "heldout3.json", "heldout3_asgiven.json", "heldout3_qwen.json"),
+    ("heldout2", "Held-out set 2: {n} scanned pages, Kul v2 frozen before the run", "heldout2.json", "heldout2_asgiven.json", None),
+    ("heldout1", "Held-out set 1: {n} scanned pages, Kul v1 frozen before the run", "heldout_v1.json", "heldout_v1_asgiven.json", None),
     ("heldout1_v3", "Held-out set 1 re-run with Kul v3 (after the fact)", "heldout1_v3prompt.json", None, None),
     ("heldout2_v3", "Held-out set 2 re-run with Kul v3 (after the fact)", "heldout2_v3prompt.json", None, None),
-    ("dev", "Development set: 28 scanned pages used to build Kul", "scans_v6_blanks.json", "scans_v4_asgiven.json", None),
-    ("kerala26", "Born-digital sheets: Kerala 2026, 40 pages, text layer as answer key", "kerala26_clean.json", None, None),
-    ("forwarded", "Kerala 2021 pages with synthetic photo damage, 30 pages", "kerala21_forwarded.json", None, None),
+    ("dev", "Development set: {n} scanned pages used to build Kul", "scans_v6_blanks.json", None, None),
+    ("kerala26", "Born-digital sheets: Kerala 2026, {n} pages, text layer as answer key", "kerala26_clean.json", None, None),
+    ("forwarded", "Kerala 2021 pages with synthetic photo damage, {n} pages", "kerala21_forwarded.json", None, None),
 ]
 SYSTEMS = [  # (id, name, which file, policy)
     ("published_raw", "Patram 1.5 on the page as published, accept every number", "asgiven", "raw_patram"),
@@ -91,14 +91,23 @@ for key, label, fm, fa, fq in SETS:
     for pol, cut in (("kul", -0.5), ("kul@-0.1", -0.1), ("kul@-0.03", -0.03), ("kul@-0.01", -0.01), ("kul@-0.001", -0.001)):
         t = tot(main, pol)
         if t["accepted"]: curve["kul"].append({"cut": cut, "accepted_share": t["accepted"] / t["cells"], "wrong_share": t["wrong"] / t["accepted"], "wrong": t["wrong"]})
+    label = label.replace("{n}", str(len(main)))
     sets[key] = {"label": label, "pages": len(main), "rows": rows, "compare": cmp, "curve": curve}
 
 cord = None
 cp = os.path.join(OUT, "cord_scores.json")
 if os.path.exists(cp):
     cord = json.load(open(cp))
+cost = None
+rd = os.path.join(ROOT, "eval", "reads", "heldout3")
+if os.path.isdir(rd):
+    import statistics
+    gs = [json.load(open(os.path.join(rd, f)))["res"] for f in sorted(os.listdir(rd))]
+    cost = {"pages": len(gs), "median_patram_calls": statistics.median(r.get("calls", 0) for r in gs),
+            "median_gpu_request_seconds": round(statistics.median(r.get("gpu_seconds_serial", 0) for r in gs), 1),
+            "gpu": "one NVIDIA L40S (vLLM 0.30, BharatGen's patch)"}
 commit = subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-out = {"generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "commit": commit, "sets": sets, "cord": cord,
+out = {"generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "commit": commit, "sets": sets, "cord": cord, "cost": cost,
        "notes": ["Wrong among accepted = accepted numbers that differ from the answer key. Brackets: 95% bootstrap intervals over pages.",
                  "Scanned pages: two independent transcriptions, committed before each frozen run (eval/labels). Kerala: the PDF text layer.",
                  "The forwarded-photo set is real pages with synthetic damage."]}
@@ -118,7 +127,7 @@ if "heldout3" in sets:
     for r in st["rows"]:
         if r["id"] in ("straight_selfflag",): continue
         lines.append(f"| {r['system']} | {pct(r['accepted_share'])} of {r['cells']:,} | {pct(r['wrong_share'], 2)} ({r['wrong']:,}) |")
-lines.append("\n**Every set** (Kul against Patram alone and against Patram's best confidence cut, same reads)\n\n| Set | Kul: accepted, wrong | Patram as published: wrong | Patram straightened + confidence -0.001: accepted, wrong |\n|---|---|---|---|")
+lines.append("\n**Every set** (Kul against Patram alone and against Patram's best confidence cut, same reads)\n\n| Set | Kul: accepted, wrong | Patram alone, every number accepted: wrong | Patram straightened + confidence -0.001: accepted, wrong |\n|---|---|---|---|")
 for key in ("heldout3", "heldout2", "heldout1", "heldout2_v3", "heldout1_v3", "dev", "kerala26", "forwarded"):
     if key not in sets: continue
     st = sets[key]; R_ = {r["id"]: r for r in st["rows"]}
@@ -136,4 +145,9 @@ rp = os.path.join(ROOT, "README.md")
 md = open(rp).read()
 md = re.sub(r"<!-- RESULTS -->.*<!-- /RESULTS -->", "<!-- RESULTS -->\n" + table.replace("\\", "\\\\") + "<!-- /RESULTS -->", md, flags=re.S)
 open(rp, "w").write(md)
+wp = os.path.join(ROOT, "docs", "writeup.md")
+if os.path.exists(wp):
+    w = open(wp).read()
+    w = re.sub(r"<!-- RESULTS -->.*<!-- /RESULTS -->", "<!-- RESULTS -->\n" + table.replace("\\", "\\\\") + "<!-- /RESULTS -->", w, flags=re.S)
+    open(wp, "w").write(w)
 print(json.dumps({k: [(r["id"], r["accepted"], r["wrong"]) for r in v["rows"]] for k, v in sets.items()}, indent=0)[:3000])

@@ -1,0 +1,32 @@
+{
+ "Patram once, accept the total": {
+  "receipts": 95,
+  "accepted": 92,
+  "wrong": 3
+ },
+ "Patram once + own confidence >= -0.001": {
+  "receipts": 95,
+  "accepted": 41,
+  "wrong": 0
+ },
+ "Patram once + own confidence >= -0.01": {
+  "receipts": 95,
+  "accepted": 64,
+  "wrong": 0
+ },
+ "Patram once + own confidence >= -0.1": {
+  "receipts": 95,
+  "accepted": 77,
+  "wrong": 0
+ },
+ "Kul: two reads agree + the receipt's sum closes": {
+  "receipts": 95,
+  "accepted": 61,
+  "wrong": 0
+ },
+ "Kul, or Patram's confidence >= -0.001": {
+  "receipts": 95,
+  "accepted": 73,
+  "wrong": 0
+ }
+}

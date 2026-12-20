@@ -23,42 +23,21 @@ votes must add up to its printed total of valid votes; valid + rejected + NOTA m
 | ... + its own confidence (cut -0.001) | 76.3% of 19,032 | 0.21% (30) |
 | ... + the sheet's sums (one read) | 72.7% of 19,018 | 0.01% (2) |
 | Kul: two Patram reads + the sheet's sums | 73.3% of 19,018 | 0.01% (2) |
+| Qwen2.5-VL-7B in Kul's place of Patram (same gate) | 59.6% of 19,026 | 0.69% (78) |
+| Qwen2.5-VL-7B on the straightened page, accept every number | 75.6% of 19,094 | 3.61% (521) |
 
-**Held-out set 2: 42 scanned pages, Kul v2 frozen before the run**
+**Every set** (Kul against Patram alone and against Patram's best confidence cut, same reads)
 
-| Way of reading | Numbers accepted | Wrong among accepted |
-|---|---|---|
-| Patram 1.5 on the page as published, accept every number | 82.6% of 16,366 | 2.62% (354) |
-| Patram 1.5 as published + its own confidence (cut -0.01) | 81.2% of 16,361 | 2.09% (277) |
-| Patram 1.5 on the straightened page, accept every number | 91.1% of 16,484 | 1.94% (292) |
-| ... + its own confidence (cut -0.01) | 87.3% of 16,447 | 1.12% (161) |
-| ... + its own confidence (cut -0.001) | 81.9% of 16,411 | 0.65% (87) |
-| ... + the sheet's sums (one read) | 84.6% of 16,454 | 0.94% (131) |
-| Kul: two Patram reads + the sheet's sums | 84.9% of 16,454 | 0.94% (131) |
-
-**Held-out set 1: 34 scanned pages, Kul v1 frozen before the run**
-
-| Way of reading | Numbers accepted | Wrong among accepted |
-|---|---|---|
-| Patram 1.5 on the page as published, accept every number | 75.5% of 14,641 | 6.28% (694) |
-| Patram 1.5 as published + its own confidence (cut -0.01) | 68.1% of 14,592 | 3.96% (393) |
-| Patram 1.5 on the straightened page, accept every number | 81.8% of 14,614 | 3.52% (421) |
-| ... + its own confidence (cut -0.01) | 74.8% of 14,579 | 1.43% (156) |
-| ... + its own confidence (cut -0.001) | 66.7% of 14,555 | 0.62% (60) |
-| ... + the sheet's sums (one read) | 66.8% of 14,530 | 0.71% (69) |
-| Kul: two Patram reads + the sheet's sums | 67.7% of 14,529 | 0.56% (55) |
-
-**Development set: 28 scanned pages used to build Kul**
-
-| Way of reading | Numbers accepted | Wrong among accepted |
-|---|---|---|
-| Patram 1.5 on the page as published, accept every number | 71.3% of 12,179 | 2.07% (180) |
-| Patram 1.5 as published + its own confidence (cut -0.01) | 68.3% of 12,177 | 1.40% (116) |
-| Patram 1.5 on the straightened page, accept every number | 76.1% of 12,154 | 1.38% (128) |
-| ... + its own confidence (cut -0.01) | 70.1% of 12,148 | 0.08% (7) |
-| ... + its own confidence (cut -0.001) | 63.9% of 12,147 | 0.00% (0) |
-| ... + the sheet's sums (one read) | 64.5% of 12,148 | 0.01% (1) |
-| Kul: two Patram reads + the sheet's sums | 70.6% of 12,147 | 0.00% (0) |
+| Set | Kul: accepted, wrong | Patram alone, every number accepted: wrong | Patram straightened + confidence -0.001: accepted, wrong |
+|---|---|---|---|
+| Held-out set 3: 42 scanned pages never seen, Kul v3 frozen before the run | 73.3%, 2 (0.01%) | 976 (6.03%) | 76.3%, 30 (0.21%) |
+| Held-out set 2: 42 scanned pages, Kul v2 frozen before the run | 84.9%, 131 (0.94%) | 354 (2.62%) | 81.9%, 87 (0.65%) |
+| Held-out set 1: 34 scanned pages, Kul v1 frozen before the run | 67.7%, 55 (0.56%) | 694 (6.28%) | 66.7%, 60 (0.62%) |
+| Held-out set 2 re-run with Kul v3 (after the fact) | 81.1%, 58 (0.44%) | 216 (1.54%) | 78.4%, 43 (0.34%) |
+| Held-out set 1 re-run with Kul v3 (after the fact) | 63.5%, 1 (0.01%) | 347 (3.01%) | 63.4%, 40 (0.43%) |
+| Development set: 27 scanned pages used to build Kul | 70.6%, 0 (0.00%) | 128 (1.38%) | 63.9%, 0 (0.00%) |
+| Born-digital sheets: Kerala 2026, 40 pages, text layer as answer key | 98.8%, 0 (0.00%) | 0 (0.00%) | 98.2%, 0 (0.00%) |
+| Kerala 2021 pages with synthetic photo damage, 30 pages | 43.1%, 4 (0.09%) | 746 (9.99%) | 12.1%, 19 (1.52%) |
 
 **Public benchmark: CORD v2 receipts (test split), the receipt's TOTAL**
 
@@ -71,7 +50,7 @@ votes must add up to its printed total of valid votes; valid + rejected + NOTA m
 | Kul: two reads agree + the receipt's sum closes | 61 of 95 | 0 |
 | Kul, or Patram's confidence >= -0.001 | 73 of 95 | 0 |
 
-All numbers: numbers.json (commit 3bbbcfc). Reproduce: `python eval/reproduce.py`.
+All numbers: numbers.json (commit b2f410a). Reproduce: `python eval/reproduce.py`.
 <!-- /RESULTS -->
 
 ## How it works (one page through Kul)

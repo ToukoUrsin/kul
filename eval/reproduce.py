@@ -16,7 +16,7 @@ from kul.decide import TAU
 SETS = {"heldout3.json": "heldout3", "heldout3_asgiven.json": "heldout3_asgiven", "heldout3_qwen.json": "heldout3_qwen",
         "heldout2.json": "heldout2", "heldout2_asgiven.json": "heldout2_asgiven", "heldout_v1.json": "heldout1",
         "heldout_v1_asgiven.json": "heldout1_asgiven", "heldout1_v3prompt.json": "heldout1_v3", "heldout2_v3prompt.json": "heldout2_v3",
-        "scans_v6_blanks.json": "dev", "scans_v4_asgiven.json": "dev_asgiven", "kerala26_clean.json": "kerala26",
+        "scans_v6_blanks.json": "dev", "kerala26_clean.json": "kerala26",
         "kerala21_forwarded.json": "forwarded"}
 
 
@@ -43,7 +43,7 @@ def rescore():
 RERUN = [("heldout3", [], "heldout3.json"), ("heldout3", ["--as-given"], "heldout3_asgiven.json"),
          ("heldout2", [], "heldout2_v3prompt.json"), ("heldout2", ["--as-given"], "heldout2_asgiven.json"),
          ("heldout1", [], "heldout1_v3prompt.json"), ("heldout1", ["--as-given"], "heldout_v1_asgiven.json"),
-         ("dev", [], "scans_v6_blanks.json"), ("dev", ["--as-given"], "scans_v4_asgiven.json"),
+         ("dev", [], "scans_v6_blanks.json"),
          ("kerala26", [], "kerala26_clean.json"), ("kerala21", ["--forwarded"], "kerala21_forwarded.json")]
 
 

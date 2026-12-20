@@ -21,7 +21,9 @@ export function Upload({ onResult }: { onResult: (s: Sheet) => void }) {
     const t0 = Date.now();
     const tick = setInterval(async () => {
       setSecs(Math.round((Date.now() - t0) / 1000));
-      const j = await fetch(`/api/job/${id}`).then(x => x.json()).catch(() => null);
+      const resp = await fetch(`/api/job/${id}`).catch(() => null);
+      if (resp && resp.status === 404) { clearInterval(tick); setPhase("error"); setMsg("The server restarted while reading your page, so the read was lost. Please send the page again."); return; }
+      const j = resp && resp.ok ? await resp.json().catch(() => null) : null;
       if (!j) return;
       if (j.stage === "reading") setPhase("reading");
       if (j.stage === "error") { clearInterval(tick); setPhase("error"); setMsg(j.error); }

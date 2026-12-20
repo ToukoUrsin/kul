@@ -1,4 +1,5 @@
 """Run Kul on one page image: two Patram reads, discovered arithmetic, a status for every cell."""
+import os
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from .read import read_csv, BAND_PROMPT, PAGE_PROMPT, to_int
@@ -11,6 +12,15 @@ from .decide import align, decide_row, TAU, key_of
 def _mode_len(rows):
     c = Counter(len(r) for r in rows if r and to_int(r[0][0]) is not None)
     return c.most_common(1)[0][0] if c else 0
+
+
+def _runaway(read):
+    """Patram ran into the token limit repeating one short pattern (e.g. ',0,0,0...')."""
+    t = read.get("text", "")
+    if read.get("finish") != "length" or len(t) < 2000:
+        return False
+    tail = t[-1200:]
+    return len(set(tail[i:i + 8] for i in range(0, len(tail) - 8, 4))) < 30
 
 
 def run_page(img, second_read=True, tau=TAU, header_px=None, workers=6, equations=None, third_read=False, orient=True, straighten=True):
@@ -26,6 +36,10 @@ def run_page(img, second_read=True, tau=TAU, header_px=None, workers=6, equation
         vals = [[to_int(c[0]) for c in r] for r in rows if len(r) == n]
         eq = discover_row_equations(vals, min_share=0.35)
         return sum(1 for v in vals if eq and not row_failures(v, eq)), len(vals)
+    if os.environ.get("KUL_STOP_RUNAWAY") and _runaway(page):
+        # live app only: Patram repeated itself to the token limit on this page; reading it three more ways up takes
+        # minutes and on our test pages never helped, so go straight to the band reads (the evaluation never sets this)
+        orient = False
     good, total = _closing(page["rows"])
     rotated = 0
     if orient and good < max(3, 0.6 * max(total, 1)):
