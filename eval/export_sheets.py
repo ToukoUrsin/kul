@@ -16,6 +16,7 @@ for it in items:
     if it.get("forwarded"):
         img = forwarded_photo(img, seed=sum(map(ord, it["id"])))
     res = run_page(img)
+    img = res.pop("image", img)
     try:
         hdr = read_header(img)
     except Exception:
@@ -24,7 +25,7 @@ for it in items:
     # web copy of the page image (the bands are in this image's pixel units)
     img.save(os.path.join(OUT, it["id"] + ".jpg"), quality=82)
     th = img.copy(); th.thumbnail((640, 640)); th.save(os.path.join(OUT, it["id"] + "_t.jpg"), quality=78)
-    cells = [c for r in res["rows"] for c in r["cells"]]
+    cells = [c for r in res["rows"] for c in r["cells"] if isinstance(c.get("value"), int) or c["status"] == "abstain"]
     cnt = lambda s: sum(1 for c in cells if c["status"] == s)
     stats = {"numbers": len(cells), "accept": cnt("accept"), "resolved": cnt("resolved"), "review": cnt("review"), "abstain": cnt("abstain")}
     sheet = {"id": it["id"], "title": it["place"], "place": it["place"], "election": it["election"], "page": it["page"],

@@ -68,6 +68,12 @@ def decide_row(a, b, eqs, ncols, tau=TAU, use_second=True, tau_unchecked=TAU_UNC
     if ia is None and ib is None:
         return [{"col": j, "value": None, "status": "abstain", "why": "row not read"} for j in range(1, ncols)]
     checked = set().union(*[cols_in(e) for e in eqs]) if eqs else set()
+    # Cells no printed sum covers are only trusted when the page's sums cover most of its number columns
+    # (the page's structure is understood). Otherwise they go to a person.
+    numeric_cols = [j for j in range(1, ncols) if (ia or ib)[j] is not None]
+    understood = len(checked & set(numeric_cols)) >= 0.5 * max(len(numeric_cols), 1)
+    if not understood:
+        tau_unchecked = 1.0  # never reached: unchecked cells go to review
     if ib is None or not use_second:
         if ia is None:
             ia, ta, la = ib, tb, lb

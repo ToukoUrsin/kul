@@ -51,4 +51,4 @@ def main(raw, out, per_doc=2, seed=2026):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], per_doc=int(sys.argv[3]) if len(sys.argv) > 3 else 2, seed=int(sys.argv[4]) if len(sys.argv) > 4 else 2026)

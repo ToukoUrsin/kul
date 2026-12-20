@@ -15,6 +15,7 @@ ap.add_argument("--index", required=True); ap.add_argument("--degrade", type=int
 ap.add_argument("--out", required=True); ap.add_argument("--limit", type=int, default=0)
 ap.add_argument("--tau", type=float, default=TAU); ap.add_argument("--pages", default="")
 ap.add_argument("--workers", type=int, default=3)
+ap.add_argument("--as-given", action="store_true", help="no straightening or turning: the page exactly as published")
 a = ap.parse_args()
 idx = json.load(open(a.index))
 if a.pages:
@@ -30,7 +31,8 @@ def one(p):
     if a.forwarded:
         img = forwarded_photo(img, seed=sum(map(ord, p["id"])))
     try:
-        res = run_page(img, tau=a.tau)
+        res = run_page(img, tau=a.tau, straighten=not a.as_given, orient=not a.as_given)
+        res.pop("image", None)
     except Exception as e:
         return {"id": p["id"], "error": str(e)[:300]}
     pol = policies(res, a.tau)

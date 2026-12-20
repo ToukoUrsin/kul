@@ -47,7 +47,14 @@ def read_csv(image, prompt=PAGE_PROMPT, max_tokens=6000):
     k = cache.key(image, prompt, max_tokens=max_tokens, logprobs=1)
     r = cache.get(k)
     if r is None:
-        r = ask(prompt, [image], max_tokens=max_tokens, logprobs=1)
+        for attempt in range(3):
+            try:
+                r = ask(prompt, [image], max_tokens=max_tokens if attempt < 2 else max_tokens // 2, logprobs=1)
+                break
+            except Exception:
+                if attempt == 2:
+                    raise
+                import time; time.sleep(5)
         r["logprobs"] = [[t[0], t[1]] for t in (r["logprobs"] or [])]
         cache.put(k, r)
     return {"text": r["text"], "finish": r["finish"], "seconds": r["seconds"], "usage": r["usage"],

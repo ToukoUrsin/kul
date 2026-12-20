@@ -62,6 +62,7 @@ def _work(jid, data, name):
         jobs[jid]["stage"] = "reading"
         t = time.time()
         res = run_page(img)
+        img = res.pop("image", img)
         buf = io.BytesIO(); img.save(buf, "JPEG", quality=85)
         os.makedirs("/tmp/kul_jobs", exist_ok=True)
         open(f"/tmp/kul_jobs/{jid}.jpg", "wb").write(buf.getvalue())

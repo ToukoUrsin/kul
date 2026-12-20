@@ -20,14 +20,18 @@ def discover_row_equations(rows, min_rows=4, min_share=0.6):
     for t in range(2, n):
         best = None
         for s in range(0, t - 1):
-            ok = tot = 0
+            ok = tot = trivial = 0
             for r in rows:
                 vals = r[s:t + 1]
                 if any(v is None for v in vals):
                     continue
                 tot += 1
-                ok += int(sum(r[s:t]) == r[t] and r[t] != 0)
-            if tot >= min_rows and ok / tot >= min_share:
+                hit = sum(r[s:t]) == r[t] and r[t] != 0
+                ok += int(hit)
+                trivial += int(hit and sum(1 for v in r[s:t] if v) <= 1)
+            # an equation that only "holds" because one summand carries the whole total (other columns zero or a
+            # copy of the target column) checks nothing: skip it
+            if tot >= min_rows and ok / tot >= min_share and trivial <= 0.5 * ok:
                 if best is None or ok > best[0] or (ok == best[0] and s < best[1]):
                     best = (ok, s)
         if best:

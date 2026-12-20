@@ -1,0 +1,34 @@
+[
+ {
+  "id": "br25_100-15",
+  "image": "data/scans/png/br25_100-15.png",
+  "place": "Bihar, constituency 100",
+  "election": "Assembly election 2025 · scanned Form 20",
+  "page": 15,
+  "source_url": "https://ceoelection.bihar.gov.in/PDF/Year_2025/Form20/Bihar_Assembly2025_ACWISE/form_20_100.pdf"
+ },
+ {
+  "id": "cg23_015-04",
+  "image": "data/scans/png/cg23_015-04.png",
+  "place": "Chhattisgarh, constituency 15",
+  "election": "Assembly election 2023 · scanned Form 20",
+  "page": 4,
+  "source_url": "https://ceochhattisgarh.nic.in/assets/pdf%20for%20website/2023Form20Hin/AC15Form20.pdf"
+ },
+ {
+  "id": "od24_120-03",
+  "image": "data/scans/png/od24_120-03.png",
+  "place": "Odisha, constituency 120",
+  "election": "Assembly election 2024 · scanned Form 20",
+  "page": 3,
+  "source_url": "https://ceoodisha.nic.in/repo/docs/form20_2024/vidhansabha/120.pdf"
+ },
+ {
+  "id": "k26_004-02",
+  "image": "data/k26s/png/k26_004-02.png",
+  "place": "Kerala, constituency 4",
+  "election": "Assembly election 2026 · digital Form 20",
+  "page": 2,
+  "source_url": "https://www.ceo.kerala.gov.in/ceokerala/pdf/govt_orders/legislative-assembly-2026/form-20/AC004.pdf"
+ }
+]

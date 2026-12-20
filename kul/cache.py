@@ -9,6 +9,9 @@ def key(image, prompt, **kw):
     h = hashlib.sha256()
     buf = io.BytesIO(); image.save(buf, format="PNG"); h.update(buf.getvalue())
     h.update(prompt.encode()); h.update(json.dumps(kw, sort_keys=True).encode())
+    model = os.environ.get("KUL_MODEL_TAG", "patram")  # which reader answered (patram, or a baseline model)
+    if model != "patram":
+        h.update(model.encode())
     return h.hexdigest()[:32]
 
 

@@ -34,7 +34,8 @@ def download():
 def serve():
     cmd = ["vllm", "serve", MODEL_DIR, "--served-model-name", "patram", "--port", "8000", "--dtype", "bfloat16",
            "--max-model-len", "16384", "--gpu-memory-utilization", "0.92", "--max-num-batched-tokens", "8192",
-           "--limit-mm-per-prompt", '{"image": 3, "video": 0}', "--max-logprobs", "20"]
+           "--limit-mm-per-prompt", '{"image": 3, "video": 0}', "--max-logprobs", "20",
+           "--mm-processor-kwargs", '{"max_pixels": 3211264}']
     if os.environ.get("VLLM_API_KEY"):
         cmd += ["--api-key", os.environ["VLLM_API_KEY"]]
     subprocess.Popen(cmd)

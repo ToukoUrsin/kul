@@ -1,0 +1,1 @@
+{"text": "? 194030", "finish": "stop", "logprobs": [["?", -0.5099117755889893], [" ", -0.5544187426567078], ["194", -0.03788154199719429], ["030", -0.0009637002367526293], ["<|im_end|>", -0.030249949544668198]], "seconds": 2.3, "usage": {"prompt_tokens": 2089, "total_tokens": 2094, "completion_tokens": 5, "prompt_tokens_details": null, "completion_tokens_details": null}}

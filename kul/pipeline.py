@@ -3,7 +3,8 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from .read import read_csv, BAND_PROMPT, PAGE_PROMPT, to_int
 from .render import row_bands, band_image
-from .check import discover_row_equations
+from .deskew import deskew
+from .check import discover_row_equations, row_failures
 from .decide import align, decide_row, TAU, key_of
 
 
@@ -12,9 +13,30 @@ def _mode_len(rows):
     return c.most_common(1)[0][0] if c else 0
 
 
-def run_page(img, second_read=True, tau=TAU, header_px=None, workers=6, equations=None, third_read=False):
+def run_page(img, second_read=True, tau=TAU, header_px=None, workers=6, equations=None, third_read=False, orient=True, straighten=True):
     """Returns dict with reads, equations, rows [{key, cells:[...]}] and timing."""
+    skew = 0.0
+    if straighten:
+        img, skew = deskew(img)
     page = read_csv(img, PAGE_PROMPT)
+    # Which way is up? Scans are often filed sideways. If the page read does not produce rows whose own sums close,
+    # read the page turned a quarter each way and keep the orientation whose rows add up best (the sums decide).
+    def _closing(rows):
+        n = _mode_len(rows)
+        vals = [[to_int(c[0]) for c in r] for r in rows if len(r) == n]
+        eq = discover_row_equations(vals, min_share=0.35)
+        return sum(1 for v in vals if eq and not row_failures(v, eq)), len(vals)
+    good, total = _closing(page["rows"])
+    rotated = 0
+    if orient and good < max(3, 0.6 * max(total, 1)):
+        for ang in (90, 270, 180):
+            im2 = img.rotate(ang, expand=True, fillcolor="white")
+            pg2 = read_csv(im2, PAGE_PROMPT)
+            g2, _ = _closing(pg2["rows"])
+            if g2 > good:
+                good, page, img, rotated = g2, pg2, im2, ang
+            if good >= 3:
+                break
     band_reads = []
     bands = []
     if second_read:
@@ -30,6 +52,9 @@ def run_page(img, second_read=True, tau=TAU, header_px=None, workers=6, equation
             if r:
                 row_band.setdefault(key_of(r), bi)
     ncols = _mode_len(page["rows"]) or _mode_len(band_rows)
+    if ncols > 64:  # a runaway read (the model looped); nothing on this page can be trusted
+        page["rows"] = []; band_rows = []
+        ncols = _mode_len(band_rows)
     # the sheet's arithmetic, discovered from every row either read produced (or given for the document)
     pairs = align(page["rows"], band_rows)
     pool = [[to_int(c[0]) for c in r] for r in page["rows"] + band_rows if len(r) == ncols]
@@ -47,5 +72,5 @@ def run_page(img, second_read=True, tau=TAU, header_px=None, workers=6, equation
     for row in rows:
         row.pop("a", None); row.pop("b", None)
     secs = page["seconds"] + sum(b["seconds"] for b in band_reads) + sum(t["seconds"] for t in third)
-    return {"ncols": ncols, "equations": eqs, "rows": rows, "bands": bands if second_read else [], "page_read": page, "band_reads": band_reads,
+    return {"image": img, "skew": skew, "rotated": rotated, "image_size": list(img.size), "ncols": ncols, "equations": eqs, "rows": rows, "bands": bands if second_read else [], "page_read": page, "band_reads": band_reads,
             "calls": 1 + len(band_reads) + len(third), "third_reads": third, "gpu_seconds_serial": round(secs, 1)}
