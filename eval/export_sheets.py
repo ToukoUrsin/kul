@@ -17,6 +17,7 @@ for it in items:
         img = forwarded_photo(img, seed=sum(map(ord, it["id"])))
     res = run_page(img)
     img = res.pop("image", img)
+    res["rows"] = [r for r in res["rows"] if any(isinstance(c.get("value"), int) for c in r["cells"])]   # a row nothing was read in is not a row
     try:
         hdr = read_header(img)
     except Exception:

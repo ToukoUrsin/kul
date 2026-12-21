@@ -6,11 +6,11 @@
   "election": "Assembly election 2023 · scanned Form 20",
   "thumb": "/sheets/cg23_005-09_t.jpg",
   "stats": {
-   "numbers": 672,
+   "numbers": 630,
    "accept": 513,
    "resolved": 5,
    "review": 112,
-   "abstain": 42
+   "abstain": 0
   }
  },
  {
@@ -48,11 +48,11 @@
   "election": "Assembly election 2023 · scanned Form 20",
   "thumb": "/sheets/cg23_025-04_t.jpg",
   "stats": {
-   "numbers": 817,
+   "numbers": 551,
    "accept": 0,
    "resolved": 0,
    "review": 551,
-   "abstain": 266
+   "abstain": 0
   }
  },
  {

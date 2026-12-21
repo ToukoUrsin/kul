@@ -41,6 +41,7 @@ export function Upload({ onResult }: { onResult: (s: Sheet) => void }) {
       if (j.stage === "error") { clearInterval(tick); setPhase("error"); setMsg(j.error); }
       if (j.stage === "done") {
         clearInterval(tick); setPhase("done");
+        try { localStorage.setItem("kul_job_" + id, JSON.stringify({ name: f.name, result: j.result })); } catch {}
         onResult(toSheet(j.result, f.name));
       }
     }, 2500);
@@ -49,7 +50,7 @@ export function Upload({ onResult }: { onResult: (s: Sheet) => void }) {
   return (
     <section id="try" className="try">
       <h2>Try a sheet of your own</h2>
-      <p>Any page of a Form 20 result sheet, or any table that prints its own totals. One page, PDF or image, up to 8 MB. Pages are read live by Patram 1.5 on a GPU. A result is kept only until the server restarts (at most a day), so you can reload it, and is used for nothing else.</p>
+      <p>Any page of a Form 20 result sheet, or any table that prints its own totals. One page, PDF or image, up to 8 MB. Pages are read live by Patram 1.5 on a GPU. The result stays in this browser so you can reload it; the server keeps nothing once it goes idle, and uses pages for nothing else.</p>
       <div className={"drop" + (phase === "sending" || phase === "waking" || phase === "reading" ? " busy" : "")}
         onDragOver={e => e.preventDefault()}
         onDrop={e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) send(f); }}>

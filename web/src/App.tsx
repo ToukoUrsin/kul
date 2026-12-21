@@ -62,9 +62,10 @@ export default function App() {
     const load = () => {
       const m = location.hash.match(/^#job=([0-9a-f]{12})$/);
       if (!m) return;
+      try { const c = localStorage.getItem("kul_job_" + m[1]); if (c) { const j = JSON.parse(c); setLoadErr(""); setSheet(toSheet(j.result, j.name || "Your page")); return; } } catch {}
       fetch(`/api/job/${m[1]}`).then(r => r.ok ? r.json() : Promise.reject(r.status))
         .then(j => { if (j?.stage === "done") { setLoadErr(""); setSheet(toSheet(j.result, "Your page")); } })
-        .catch(() => setLoadErr("That read is no longer here: results are kept only until the server restarts. Send the page again below."));
+        .catch(() => setLoadErr("That read is not in this browser and the server no longer has it. Send the page again below."));
     };
     load();
     window.addEventListener("hashchange", load);
@@ -182,6 +183,14 @@ function SheetView({ sheet, onReview }: { sheet: Sheet; onReview: () => void }) 
   const bandOf = sel && sel.row.band != null ? sheet.bands[sel.row.band] : null;
   const band = sel?.row.y ?? null;   // only where the ruled lines place the row; a band from a turned page would point at the wrong place
   const cols = Array.from({ length: sheet.ncols - 1 }, (_, i) => i + 1);
+  const unchecked = useMemo(() => sheet.rows.reduce((n, r) => n + r.cells.filter(c => c.status === "accept" && /no sum covers/.test(c.why ?? "")).length, 0), [sheet]);
+  function downloadCsv() {
+    const q = (v: unknown) => { const t = v == null ? "" : String(v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+    const head = ["row", ...cols.flatMap(c => [`col${c}`, `col${c}_status`])];
+    const lines = [head.join(",")].concat(sheet.rows.map(r => [r.key, ...cols.flatMap(c => { const cell = r.cells.find(x => x.col === c); return [cell?.value ?? "", cell?.status ?? ""]; })].map(q).join(",")));
+    const blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${sheet.id}.csv`; a.click(); URL.revokeObjectURL(a.href);
+  }
 
   return (
     <section className="sheet" id="sheet" aria-label={sheet.title}>
@@ -192,7 +201,8 @@ function SheetView({ sheet, onReview }: { sheet: Sheet; onReview: () => void }) 
         </div>
         <p className="tally">
           <span><b>{s.numbers.toLocaleString("en-IN")}</b> numbers read</span>
-          <span className="ok"><b>{(s.accept + s.resolved).toLocaleString("en-IN")}</b> agree with the sheet's sums</span>
+          <span className="ok"><b>{(s.accept + s.resolved - unchecked).toLocaleString("en-IN")}</b> agree with the sheet's sums</span>
+          {unchecked > 0 && <span><b>{unchecked.toLocaleString("en-IN")}</b> no sum covers (both reads agree)</span>}
           <span className="look"><b>{s.review}</b> {s.review === 1 ? "needs" : "need"} a person</span>
           {s.abstain > 0 && <span className="na"><b>{s.abstain}</b> not readable</span>}
         </p>
@@ -254,6 +264,7 @@ function SheetView({ sheet, onReview }: { sheet: Sheet; onReview: () => void }) 
               </tbody>
             </table>
           </div>
+          <p className="export"><button className="btn ghost" onClick={downloadCsv}>Download as CSV</button> <span className="muted">every number with its status, so only the flagged ones need typing</span></p>
           <ul className="legend" aria-label="Legend">
             <li title="Both reads agree and the row's sums close"><i className="c-accept" />Checked</li>
             <li title="The two reads differed and only one of them made the row add up"><i className="c-resolved" />Settled by the sum</li>
