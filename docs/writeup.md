@@ -85,7 +85,9 @@ Every set, CORD and the rest: README and numbers.json (commit 580c288).
   neighbouring candidates' votes swapped in one row of a 600-dpi Haryana page.
 - **Out of scope, refused in plain words:** tables whose rows do not start with a serial number (a bill, a marksheet, a cash
   book), images under 1,000 pixels, password PDFs, non-document files.
-- Patram's own "unclear" marks never fired inside these tables; its token confidence does the work. Hindi headings and village
+- Patram 1.5's own abstention markup (`<illegible_partial>`, `<illegible_complete>`) did not mark a single cell inside these
+  tables, under four prompt styles on three of the hardest held-out pages (eval/abstention_probe.py); it appeared only
+  where a read stopped mid-row. Its token confidence does that work instead. Hindi headings and village
   names are read only as context and not scored. On receipts (CORD) the sums do not beat a confidence cut: totals there are short and clear.
 - **A set with a key nobody wrote** (added after round 3, Kul unchanged and tagged frozen-copyset first): 50 unused Kerala
   2021 pages, photocopied three times and turned up to 3 degrees, with the PDF's own text as the key. Here Kul only ties
