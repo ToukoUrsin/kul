@@ -12,6 +12,7 @@ from eval.score import policies, score_page
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--index", required=True); ap.add_argument("--degrade", type=int, default=0); ap.add_argument("--forwarded", action="store_true")
+ap.add_argument("--tilt", type=float, default=0.0, help="after the photocopy chain, turn the page by a seeded angle in [-tilt, +tilt] degrees (a crooked copy)")
 ap.add_argument("--out", required=True); ap.add_argument("--limit", type=int, default=0)
 ap.add_argument("--tau", type=float, default=TAU); ap.add_argument("--pages", default="")
 ap.add_argument("--workers", type=int, default=3)
@@ -29,6 +30,9 @@ def one(p):
     img = Image.open(p["image"]).convert("RGB")
     if a.degrade:
         img = photocopy(img, a.degrade, seed=sum(map(ord, p["id"])))
+    if a.tilt:
+        rnd = random.Random(sum(map(ord, p["id"])) + 1)
+        img = img.rotate(rnd.uniform(-a.tilt, a.tilt), resample=Image.BICUBIC, expand=True, fillcolor="white")
     if a.forwarded:
         img = forwarded_photo(img, seed=sum(map(ord, p["id"])))
     try:
