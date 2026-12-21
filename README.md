@@ -41,6 +41,7 @@ votes must add up to its printed total of valid votes; valid + rejected + NOTA m
 | Development set: 27 scanned pages used to build Kul | 70.6%, 0 (0.00%) | 128 (1.38%) | 63.9%, 0 (0.00%) |
 | Born-digital sheets: Kerala 2026, 40 pages, text layer as answer key | 98.8%, 0 (0.00%) | 0 (0.00%) | 98.2%, 0 (0.00%) |
 | Kerala 2021 pages with synthetic photo damage, 30 pages | 43.1%, 4 (0.09%) | 746 (9.99%) | 12.1%, 19 (1.52%) |
+| Crooked photocopies, key nobody wrote: 50 unused Kerala 2021 pages, PDF text as the key, frozen before the run | 97.2%, 11 (0.07%) | 45 (0.29%) | 90.9%, 0 (0.00%) |
 
 **At matched coverage** (Patram on the straightened page with the confidence cut that accepts about as many numbers as Kul; difference in wrong share with a 95% paired bootstrap interval over pages)
 
@@ -54,6 +55,7 @@ votes must add up to its printed total of valid votes; valid + rejected + NOTA m
 | Development set: 27 scanned pages used to build Kul | 70.6%, 0 | 70.1% (cut -0.01), 7 | -0.08 points [-0.26, +0.00] |
 | Born-digital sheets: Kerala 2026, 40 pages, text layer as answer key | 98.8%, 0 | 99.0% (cut -0.01), 0 | +0.00 points [+0.00, +0.00] |
 | Kerala 2021 pages with synthetic photo damage, 30 pages | 43.1%, 4 | 46.1% (cut -0.03), 109 | -2.20 points [-5.64, -0.37] |
+| Crooked photocopies, key nobody wrote: 50 unused Kerala 2021 pages, PDF text as the key, frozen before the run | 97.2%, 11 | 97.6% (cut -0.03), 10 | +0.01 points [-0.10, +0.14] |
 
 **Public benchmark: CORD v2 receipts (test split), the receipt's TOTAL**
 
@@ -66,7 +68,7 @@ votes must add up to its printed total of valid votes; valid + rejected + NOTA m
 | Kul: two reads agree + the receipt's sum closes | 61 of 95 | 0 |
 | Kul, or Patram's confidence >= -0.001 | 73 of 95 | 0 |
 
-All numbers: numbers.json (commit 291f6cc). Reproduce: `python eval/reproduce.py`.
+All numbers: numbers.json (commit 580c288). Reproduce: `python eval/reproduce.py`.
 <!-- /RESULTS -->
 
 ## How it works (one page through Kul)
@@ -118,6 +120,8 @@ Full account in the write-up (docs/writeup.pdf). In short:
 - **Out of scope, refused in plain words:** tables whose rows do not start with a serial number (bills, marksheets), images
   under 1,000 pixels, password PDFs. In a test of 30 files a user might send, 27 gave right answers or clear refusals;
   2 had wrong accepted numbers (the two kinds above) and 1 took 7 minutes before refusing.
+- On clean born-digital pages made into crooked photocopies (50 pages, key = the PDF's text), Kul ties Patram's own
+  confidence cut (11 wrong against 10 at about 97% accepted); all 11 are two rows on one page read under the wrong serial.
 - Hindi headings and village names are not scored.
 - The live app has two guards the frozen evaluation runs do not use: it splits a first cell like "80-पंडरीतराई" (booth
   number joined to the village name) into two cells, and it skips the three extra page turns when Patram's page read runs

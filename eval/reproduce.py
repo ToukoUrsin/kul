@@ -17,7 +17,7 @@ SETS = {"heldout3.json": "heldout3", "heldout3_asgiven.json": "heldout3_asgiven"
         "heldout2.json": "heldout2", "heldout2_asgiven.json": "heldout2_asgiven", "heldout_v1.json": "heldout1",
         "heldout_v1_asgiven.json": "heldout1_asgiven", "heldout1_v3prompt.json": "heldout1_v3", "heldout2_v3prompt.json": "heldout2_v3",
         "scans_v6_blanks.json": "dev", "kerala26_clean.json": "kerala26",
-        "kerala21_forwarded.json": "forwarded"}
+        "kerala21_forwarded.json": "forwarded", "kerala21_copy.json": "copyset"}
 
 
 def rescore():
@@ -44,7 +44,7 @@ RERUN = [("heldout3", [], "heldout3.json"), ("heldout3", ["--as-given"], "heldou
          ("heldout2", [], "heldout2_v3prompt.json"), ("heldout2", ["--as-given"], "heldout2_asgiven.json"),
          ("heldout1", [], "heldout1_v3prompt.json"), ("heldout1", ["--as-given"], "heldout_v1_asgiven.json"),
          ("dev", [], "scans_v6_blanks.json"),
-         ("kerala26", [], "kerala26_clean.json"), ("kerala21", ["--forwarded"], "kerala21_forwarded.json")]
+         ("kerala26", [], "kerala26_clean.json"), ("kerala21", ["--forwarded"], "kerala21_forwarded.json"), ("copyset", ["--degrade", "3", "--tilt", "3"], "kerala21_copy.json")]
 
 
 def rerun():

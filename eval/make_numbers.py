@@ -14,6 +14,7 @@ SETS = [
     ("dev", "Development set: {n} scanned pages used to build Kul", "scans_v6_blanks.json", None, None),
     ("kerala26", "Born-digital sheets: Kerala 2026, {n} pages, text layer as answer key", "kerala26_clean.json", None, None),
     ("forwarded", "Kerala 2021 pages with synthetic photo damage, {n} pages", "kerala21_forwarded.json", None, None),
+    ("copyset", "Crooked photocopies, key nobody wrote: {n} unused Kerala 2021 pages, PDF text as the key, frozen before the run", "kerala21_copy.json", None, None),
 ]
 SYSTEMS = [  # (id, name, which file, policy)
     ("published_raw", "Patram 1.5 on the page as published, accept every number", "asgiven", "raw_patram"),
@@ -160,7 +161,7 @@ if "heldout3" in sets:
         if r["id"] in ("straight_selfflag",): continue
         lines.append(f"| {r['system']} | {pct(r['accepted_share'])} of {r['cells']:,} | {pct(r['wrong_share'], 2)} ({r['wrong']:,}) |")
 lines.append("\n**Every set** (Kul against Patram alone and against Patram's best confidence cut, same reads)\n\n| Set | Kul: accepted, wrong | Patram alone, every number accepted: wrong | Patram straightened + confidence -0.001: accepted, wrong |\n|---|---|---|---|")
-for key in ("heldout3", "heldout2", "heldout1", "heldout2_v3", "heldout1_v3", "dev", "kerala26", "forwarded"):
+for key in ("heldout3", "heldout2", "heldout1", "heldout2_v3", "heldout1_v3", "dev", "kerala26", "forwarded", "copyset"):
     if key not in sets: continue
     st = sets[key]; R_ = {r["id"]: r for r in st["rows"]}
     k = R_.get("kul"); p = R_.get("published_raw") or R_.get("straight_raw"); c = R_.get("straight_conf001")
@@ -169,7 +170,7 @@ for key in ("heldout3", "heldout2", "heldout1", "heldout2_v3", "heldout1_v3", "d
                  + (f"{p['wrong']:,} ({pct(p['wrong_share'], 2)})" if p else "-") + " | "
                  + (f"{pct(c['accepted_share'])}, {c['wrong']:,} ({pct(c['wrong_share'], 2)})" if c else "-") + " |")
 lines.append("\n**At matched coverage** (Patram on the straightened page with the confidence cut that accepts about as many numbers as Kul; difference in wrong share with a 95% paired bootstrap interval over pages)\n\n| Set | Kul: accepted, wrong | Patram + cut: accepted, wrong | Difference (Kul - Patram) |\n|---|---|---|---|")
-for key in ("heldout3", "heldout2", "heldout1", "heldout2_v3", "heldout1_v3", "dev", "kerala26", "forwarded"):
+for key in ("heldout3", "heldout2", "heldout1", "heldout2_v3", "heldout1_v3", "dev", "kerala26", "forwarded", "copyset"):
     m = sets.get(key, {}).get("compare", {}).get("matched_coverage")
     if not m: continue
     lines.append(f"| {sets[key]['label']} | {pct(m['kul_accepted_share'])}, {m['kul_wrong']:,} | {pct(m['patram_accepted_share'])} (cut {m['cut']}), {m['patram_wrong']:,} | {100 * m['diff']:+.2f} points [{100 * m['ci95'][0]:+.2f}, {100 * m['ci95'][1]:+.2f}] |")

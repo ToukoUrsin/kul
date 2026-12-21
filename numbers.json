@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-21 02:57 UTC",
- "commit": "291f6cc",
+ "generated": "2026-12-21 04:12 UTC",
+ "commit": "580c288",
  "sets": {
   "heldout3": {
    "label": "Held-out set 3: 42 scanned pages never seen, Kul v3 frozen before the run",
@@ -1748,6 +1748,205 @@
      {
       "cut": -0.001,
       "accepted_share": 0.07173447537473233,
+      "wrong_share": 0.0,
+      "wrong": 0
+     }
+    ]
+   }
+  },
+  "copyset": {
+   "label": "Crooked photocopies, key nobody wrote: 50 unused Kerala 2021 pages, PDF text as the key, frozen before the run",
+   "pages": 50,
+   "rows": [
+    {
+     "id": "straight_raw",
+     "system": "Patram 1.5 on the straightened page, accept every number",
+     "cells": 15760,
+     "accepted": 15596,
+     "wrong": 45,
+     "review": 0,
+     "accepted_share": 0.9895939086294416,
+     "wrong_share": 0.0028853552192869966,
+     "wrong_share_ci95": [
+      0.0007099247479767144,
+      0.0056821616393640815
+     ]
+    },
+    {
+     "id": "straight_selfflag",
+     "system": "... + Patram's own 'unclear' marks",
+     "cells": 15760,
+     "accepted": 15596,
+     "wrong": 45,
+     "review": 0,
+     "accepted_share": 0.9895939086294416,
+     "wrong_share": 0.0028853552192869966,
+     "wrong_share_ci95": [
+      0.0007099247479767144,
+      0.0056821616393640815
+     ]
+    },
+    {
+     "id": "straight_conf01",
+     "system": "... + its own confidence (cut -0.01)",
+     "cells": 15760,
+     "accepted": 15223,
+     "wrong": 5,
+     "review": 373,
+     "accepted_share": 0.9659263959390862,
+     "wrong_share": 0.0003284503711489194,
+     "wrong_share_ci95": [
+      0.0,
+      0.0007903055848261328
+     ]
+    },
+    {
+     "id": "straight_conf001",
+     "system": "... + its own confidence (cut -0.001)",
+     "cells": 15759,
+     "accepted": 14330,
+     "wrong": 0,
+     "review": 1265,
+     "accepted_share": 0.9093216574655753,
+     "wrong_share": 0.0,
+     "wrong_share_ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "sums_once",
+     "system": "... + the sheet's sums (one read)",
+     "cells": 15759,
+     "accepted": 15177,
+     "wrong": 0,
+     "review": 418,
+     "accepted_share": 0.9630687226346849,
+     "wrong_share": 0.0,
+     "wrong_share_ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "kul",
+     "system": "Kul: two Patram reads + the sheet's sums",
+     "cells": 15760,
+     "accepted": 15314,
+     "wrong": 11,
+     "review": 347,
+     "accepted_share": 0.9717005076142132,
+     "wrong_share": 0.0007182969831526707,
+     "wrong_share_ci95": [
+      0.0,
+      0.002160675702219603
+     ]
+    }
+   ],
+   "compare": {
+    "kul_vs_straight_conf001": {
+     "pages": 50,
+     "diff": 0.0007182969831526707,
+     "ci95": [
+      0.0,
+      0.002181529715078998
+     ]
+    },
+    "kul_vs_straight_conf01": {
+     "pages": 50,
+     "diff": 0.0003898466120037513,
+     "ci95": [
+      -0.0006138735420503376,
+      0.001908677804911435
+     ]
+    },
+    "matched_coverage": {
+     "cut": -0.03,
+     "patram_accepted_share": 0.9755710659898477,
+     "patram_wrong": 10,
+     "kul_accepted_share": 0.9717005076142132,
+     "kul_wrong": 11,
+     "pages": 50,
+     "diff": 6.789047908763006e-05,
+     "ci95": [
+      -0.0010390285083446977,
+      0.0014375826807640944
+     ]
+    }
+   },
+   "curve": {
+    "patram": [
+     {
+      "cut": -3.0,
+      "accepted_share": 0.9895304568527918,
+      "wrong_share": 0.002821417120872074,
+      "wrong": 44
+     },
+     {
+      "cut": -1.0,
+      "accepted_share": 0.9893401015228427,
+      "wrong_share": 0.002693689071318625,
+      "wrong": 42
+     },
+     {
+      "cut": -0.3,
+      "accepted_share": 0.9859771573604061,
+      "wrong_share": 0.001608855138683313,
+      "wrong": 25
+     },
+     {
+      "cut": -0.1,
+      "accepted_share": 0.9823604060913705,
+      "wrong_share": 0.001033458209533652,
+      "wrong": 16
+     },
+     {
+      "cut": -0.03,
+      "accepted_share": 0.9755710659898477,
+      "wrong_share": 0.0006504065040650406,
+      "wrong": 10
+     },
+     {
+      "cut": -0.01,
+      "accepted_share": 0.9659263959390862,
+      "wrong_share": 0.0003284503711489194,
+      "wrong": 5
+     },
+     {
+      "cut": -0.001,
+      "accepted_share": 0.9093216574655753,
+      "wrong_share": 0.0,
+      "wrong": 0
+     }
+    ],
+    "kul": [
+     {
+      "cut": -0.5,
+      "accepted_share": 0.9717005076142132,
+      "wrong_share": 0.0007182969831526707,
+      "wrong": 11
+     },
+     {
+      "cut": -0.1,
+      "accepted_share": 0.9629441624365482,
+      "wrong_share": 0.0006589351607801792,
+      "wrong": 10
+     },
+     {
+      "cut": -0.03,
+      "accepted_share": 0.9489213197969543,
+      "wrong_share": 0.00040120361083249747,
+      "wrong": 6
+     },
+     {
+      "cut": -0.01,
+      "accepted_share": 0.9240434037692747,
+      "wrong_share": 6.867188572998215e-05,
+      "wrong": 1
+     },
+     {
+      "cut": -0.001,
+      "accepted_share": 0.7424328954882924,
       "wrong_share": 0.0,
       "wrong": 0
      }

@@ -65,8 +65,9 @@ calls and 94 s of GPU request time on one L40S (the band reads run in parallel).
 | Development set: 27 scanned pages used to build Kul | 70.6%, 0 | 70.1% (cut -0.01), 7 | -0.08 points [-0.26, +0.00] |
 | Born-digital sheets: Kerala 2026, 40 pages, text layer as answer key | 98.8%, 0 | 99.0% (cut -0.01), 0 | +0.00 points [+0.00, +0.00] |
 | Kerala 2021 pages with synthetic photo damage, 30 pages | 43.1%, 4 | 46.1% (cut -0.03), 109 | -2.20 points [-5.64, -0.37] |
+| Crooked photocopies, key nobody wrote: 50 unused Kerala 2021 pages, PDF text as the key, frozen before the run | 97.2%, 11 | 97.6% (cut -0.03), 10 | +0.01 points [-0.10, +0.14] |
 
-Every set, CORD and the rest: README and numbers.json (commit 291f6cc).
+Every set, CORD and the rest: README and numbers.json (commit 580c288).
 <!-- /RESULTS -->
 
 ![Trade-off on held-out set 3](tradeoff.png)
@@ -86,10 +87,14 @@ Every set, CORD and the rest: README and numbers.json (commit 291f6cc).
   book), images under 1,000 pixels, password PDFs, non-document files.
 - Patram's own "unclear" marks never fired inside these tables; its token confidence does the work. Hindi headings and village
   names are read only as context and not scored. On receipts (CORD) the sums do not beat a confidence cut: totals there are short and clear.
+- **A set with a key nobody wrote** (added after round 3, Kul unchanged and tagged frozen-copyset first): 50 unused Kerala
+  2021 pages, photocopied three times and turned up to 3 degrees, with the PDF's own text as the key. Here Kul only ties
+  Patram's confidence cut (97.2% accepted, 11 wrong, against 97.6% and 10), and all 11 come from two rows on one page that
+  both reads attached to the wrong serial number while every sum still closed. One read plus the sums made no error at 96.3%.
 - **What does the work.** The sheet's sums, not the second read: one read plus the sums gives the same 2 wrong on held-out
   set 3 at 72.7% accepted (Kul 73.3%); the second read mainly settles disagreements. And it does not win every round: on
   held-out set 2 a strict confidence cut let through fewer wrong numbers than Kul v2 (87 against 131), at lower coverage
-  (81.9% against 84.9%); at matched coverage Kul is ahead in every set, but most intervals still include zero.
+  (81.9% against 84.9%); at matched coverage Kul is ahead in seven of nine sets, level on one and one wrong number behind on the photocopy set, and most intervals include zero.
 - **Coverage is the price:** on held-out set 3 about a quarter of numbers go to a person, mostly whole pages whose sums could not be found.
 
 ## Next
