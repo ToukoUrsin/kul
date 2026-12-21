@@ -2,9 +2,9 @@
 Touko Ursin · Patram Innovision Hackathon by BharatGen · Track 3, Zero silent errors · https://hk-bharatgen-hackathon-20.fly.dev
 
 ## Problem
-On 18 June 2020 a PhD student asked India's DataMeet list for booth-level election returns: the official Form 20 sheets
-exist, but as PDFs "of varying quality" that "will probably require a decent amount of work" to digitise
-(mail-archive.com/datameet@googlegroups.com/msg06789.html).
+In September 2026 the author of a public archive of India's booth-level results, built from the official PDFs, audited it:
+in one Uttar Pradesh table "about a third of booth rows fail basic vote accounting" (github.com/raphael-susewind/
+india-religion-politics, KNOWN-ISSUES.md). Nothing in the table says which numbers are wrong.
 After every Indian election, each constituency's booth-by-booth result is published as Form 20: one row per polling
 station, one column per candidate, then valid votes, rejected, NOTA, total. Many states publish these as scanned PDFs —
 tilted, sideways, stamped, with Hindi headings. Researchers, newsrooms and civic groups type them in by hand; one wrong

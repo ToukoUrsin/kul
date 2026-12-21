@@ -2,6 +2,11 @@
 
 **Live:** https://hk-bharatgen-hackathon-20.fly.dev · **Track 3: Zero silent errors** · Patram Innovision Hackathon by BharatGen
 
+In September 2026 the author of a public archive of India's booth-level election results, built from the Election
+Commission's PDFs ("garbled, scanned PDFs", in its README), audited it. In one Uttar Pradesh table "about a third of booth
+rows fail basic vote accounting"; in another "191 of 288 party vote columns hold another party's votes"
+([KNOWN-ISSUES.md](https://github.com/raphael-susewind/india-religion-politics/blob/master/KNOWN-ISSUES.md)). Errors like these are silent: nothing in the table says which numbers are wrong.
+
 On 18 June 2020 a PhD student asked India's DataMeet list for booth-level election returns: the official sheets exist, but as
 PDFs "of varying quality" that "will probably require a decent amount of work" ([the post](https://www.mail-archive.com/datameet@googlegroups.com/msg06789.html)).
 
