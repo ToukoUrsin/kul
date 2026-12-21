@@ -66,7 +66,7 @@ calls and 94 s of GPU request time on one L40S (the band reads run in parallel).
 | Born-digital sheets: Kerala 2026, 40 pages, text layer as answer key | 98.8%, 0 | 99.0% (cut -0.01), 0 | +0.00 points [+0.00, +0.00] |
 | Kerala 2021 pages with synthetic photo damage, 30 pages | 43.1%, 4 | 46.1% (cut -0.03), 109 | -2.20 points [-5.64, -0.37] |
 
-Every set, CORD and the rest: README and numbers.json (commit ad143d4).
+Every set, CORD and the rest: README and numbers.json (commit 291f6cc).
 <!-- /RESULTS -->
 
 ![Trade-off on held-out set 3](tradeoff.png)

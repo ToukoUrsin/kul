@@ -13,6 +13,6 @@ RUN pip install --no-cache-dir -r server/requirements.txt
 COPY kul/ kul/
 COPY server/ server/
 COPY --from=web /web/dist web/dist
-ENV KUL_CACHE=/tmp/kul_cache PYTHONUNBUFFERED=1 KUL_STOP_RUNAWAY=1
+ENV KUL_CACHE=/tmp/kul_cache PYTHONUNBUFFERED=1 KUL_STOP_RUNAWAY=1 KUL_SPLIT_SERIAL=1
 EXPOSE 8080
 CMD ["uvicorn", "server.app:app", "--host", "0.0.0.0", "--port", "8080", "--workers", "1"]

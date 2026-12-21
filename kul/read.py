@@ -1,4 +1,5 @@
 """Patram 1.5 reads: whole-page CSV and row-band CSV, each cell with Patram's own token confidence."""
+import os
 import re
 from .patram_client import ask
 
@@ -40,6 +41,13 @@ def _cells_from_tokens(text, logprobs):
     if cur.strip() or rows[-1]:
         rows[-1].append((cur.strip(), cur_lp))
     rows = [[c for c in r] for r in rows]
+    if os.environ.get("KUL_SPLIT_SERIAL"):
+        # live app: a first cell like "80-पंडरीतराई" (serial joined to the village name) becomes two cells, as the
+        # answer keys split it (data/reconcile_labels.py); the frozen evaluation runs never set this
+        for r in rows:
+            m = SERIAL_NAME.match(r[0][0]) if r else None
+            if m:
+                r[0:1] = [(m.group(1), r[0][1]), (m.group(2), r[0][1])]
     # drop markdown fences / empty lines
     return [r for r in rows if len(r) >= 3 and not r[0][0].startswith("```")]
 
@@ -69,6 +77,7 @@ def read_header(image):
 
 
 NUM = re.compile(r"^-?\d+$")
+SERIAL_NAME = re.compile(r"^(\d+)\s*[-–—.]\s*(\D.*)$")
 
 
 def to_int(s):

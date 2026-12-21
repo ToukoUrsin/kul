@@ -118,6 +118,15 @@ def _work(jid, data, name):
         for r, sp in zip(placed, spans or []):
             r["y"] = [int(sp[0]), int(sp[1])]
         res["rows"] = rows
+        for r in rows:   # the reason in plain numbers, as the sample sheets show it
+            if any(c["status"] == "review" for c in r["cells"]):
+                vals = {c["col"]: c.get("value") for c in r["cells"]}
+                sums = []
+                for t, s in res["equations"]:
+                    run = [vals.get(j) for j in range(s, t)]
+                    if all(isinstance(v, int) for v in run) and isinstance(vals.get(t), int) and sum(run) != vals[t]:
+                        sums.append({"target": t, "from": s, "to": t - 1, "sum": sum(run), "printed": vals[t]})
+                r["note"] = {"sums": sums, "differ": [{"col": c["col"], "reads": c.get("reads")} for c in r["cells"] if c.get("reads") and c["status"] == "review"]}
         buf = io.BytesIO(); img.save(buf, "JPEG", quality=85)
         os.makedirs("/tmp/kul_jobs", exist_ok=True)
         open(f"/tmp/kul_jobs/{jid}.jpg", "wb").write(buf.getvalue())

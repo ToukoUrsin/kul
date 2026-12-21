@@ -66,7 +66,7 @@ votes must add up to its printed total of valid votes; valid + rejected + NOTA m
 | Kul: two reads agree + the receipt's sum closes | 61 of 95 | 0 |
 | Kul, or Patram's confidence >= -0.001 | 73 of 95 | 0 |
 
-All numbers: numbers.json (commit ad143d4). Reproduce: `python eval/reproduce.py`.
+All numbers: numbers.json (commit 291f6cc). Reproduce: `python eval/reproduce.py`.
 <!-- /RESULTS -->
 
 ## How it works (one page through Kul)
@@ -119,6 +119,9 @@ Full account in the write-up (docs/writeup.pdf). In short:
   under 1,000 pixels, password PDFs. In a test of 30 files a user might send, 27 gave right answers or clear refusals;
   2 had wrong accepted numbers (the two kinds above) and 1 took 7 minutes before refusing.
 - Hindi headings and village names are not scored.
+- The live app has two guards the frozen evaluation runs do not use: it splits a first cell like "80-पंडरीतराई" (booth
+  number joined to the village name) into two cells, and it skips the three extra page turns when Patram's page read runs
+  away into repeated text.
 
 ## Run it
 - A Patram 1.5 server: `modal deploy serving/modal_app.py` (vLLM 0.30 with BharatGen's patch, one L40S, scales to zero),

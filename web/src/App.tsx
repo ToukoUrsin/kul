@@ -59,19 +59,27 @@ export default function App() {
   const best = h3?.rows.find(r => r.id === "straight_conf001");
 
   useEffect(() => {
-    const m = location.hash.match(/^#job=([0-9a-f]{12})$/);
-    if (m) fetch(`/api/job/${m[1]}`).then(r => r.ok ? r.json() : null).then(j => { if (j?.stage === "done") setSheet(toSheet(j.result, "Your page")); }).catch(() => {});
+    const load = () => {
+      const m = location.hash.match(/^#job=([0-9a-f]{12})$/);
+      if (!m) return;
+      fetch(`/api/job/${m[1]}`).then(r => r.ok ? r.json() : Promise.reject(r.status))
+        .then(j => { if (j?.stage === "done") { setLoadErr(""); setSheet(toSheet(j.result, "Your page")); } })
+        .catch(() => setLoadErr("That read is no longer here: results are kept only until the server restarts. Send the page again below."));
+    };
+    load();
+    window.addEventListener("hashchange", load);
+    return () => window.removeEventListener("hashchange", load);
   }, []);
 
   useEffect(() => {
     fetch("/sheets/index.json").then(r => r.json()).then((c: SheetCard[]) => {
       setCards(c);
-      if (c.length && !location.hash.startsWith("#job=")) open(c[0].id);
+      if (c.length) open(c[0].id, true);
     }).catch(() => setLoadErr("The sheets could not be loaded. Reload the page."));
   }, []);
 
-  function open(id: string) {
-    fetch(`/sheets/${id}.json`).then(r => r.json()).then(setSheet).catch(() => setLoadErr("That sheet could not be loaded."));
+  function open(id: string, initial = false) {
+    fetch(`/sheets/${id}.json`).then(r => r.json()).then(s => { if (!(initial && location.hash.startsWith("#job="))) setSheet(s); else setSheet(cur => cur ?? s); }).catch(() => setLoadErr("That sheet could not be loaded."));
   }
 
   return (
