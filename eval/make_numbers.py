@@ -139,11 +139,14 @@ if os.path.exists(ut):
     L = [json.loads(l) for l in open(ut) if l.strip()]
     user_test = {"files": len(L), "ok": sum(1 for x in L if x.get("verdict") == "OK"), "fail": [x.get("file") for x in L if x.get("verdict") != "OK"]}
 label_check = json.loads(subprocess.run([sys.executable, os.path.join(ROOT, "eval", "label_check.py")], capture_output=True, text=True).stdout or "null")
+from eval.parliament import numbers as parliament_numbers
+parliament = parliament_numbers()
 commit = subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-out = {"generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "commit": commit, "sets": sets, "cord": cord, "cost": cost, "wrong_kinds": wrong_kinds, "label_check": label_check, "user_test": user_test,
+out = {"generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "commit": commit, "sets": sets, "cord": cord, "cost": cost, "wrong_kinds": wrong_kinds, "label_check": label_check, "user_test": user_test, "parliament": parliament,
        "notes": ["Wrong among accepted = accepted numbers that differ from the answer key. Brackets: 95% bootstrap intervals over pages.",
                  "Scanned pages: two independent transcriptions, committed before each frozen run (eval/labels). Kerala: the PDF text layer.",
-                 "The forwarded-photo set is real pages with synthetic damage."]}
+                 "The forwarded-photo sets are real pages with synthetic damage.",
+                 "Parliament set: the key is the PDF's own text; no arithmetic filters it."]}
 json.dump(out, open(os.path.join(ROOT, "numbers.json"), "w"), indent=1)
 os.makedirs(os.path.join(ROOT, "web", "public"), exist_ok=True)
 json.dump(out, open(os.path.join(ROOT, "web", "public", "numbers.json"), "w"))
@@ -174,6 +177,15 @@ for key in ("heldout3", "heldout2", "heldout1", "heldout2_v3", "heldout1_v3", "d
     m = sets.get(key, {}).get("compare", {}).get("matched_coverage")
     if not m: continue
     lines.append(f"| {sets[key]['label']} | {pct(m['kul_accepted_share'])}, {m['kul_wrong']:,} | {pct(m['patram_accepted_share'])} (cut {m['cut']}), {m['patram_wrong']:,} | {100 * m['diff']:+.2f} points [{100 * m['ci95'][0]:+.2f}, {100 * m['ci95'][1]:+.2f}] |")
+plines = []
+for key, title in (("published", "**Tables tabled in the Lok Sabha on 21 December 2026: {n} pages as published** (Kul v4 frozen before any was fetched; key = the PDF's own text)"),
+                   ("photo", "**The same {n} pages as a photo forwarded on a phone** (synthetic damage: half resolution, blur, noise, JPEG quality 20)")):
+    b = (parliament or {}).get(key)
+    if not b: continue
+    plines.append("\n" + title.replace("{n}", str(b["pages"])) + "\n\n| Way of reading | Numbers accepted | Wrong among accepted |\n|---|---|---|")
+    for r in b["rows"]:
+        plines.append(f"| {r['system']} | {pct(r['accepted_share'])} of {r['cells']:,} | {pct(r['wrong_share'], 2)} ({r['wrong']:,}) |")
+lines += plines
 if cord:
     lines.append("\n**Public benchmark: CORD v2 receipts (test split), the receipt's TOTAL**\n\n| Way of reading | Receipts accepted | Wrong among accepted |\n|---|---|---|")
     for k, v in cord.items():
@@ -191,7 +203,7 @@ if os.path.exists(wp):
     keep, cur = [], None
     for l in lines:
         if l.startswith("\n**"): cur = l
-        if cur and ("Held-out set 3" in cur or "matched coverage" in cur): keep.append(l)
+        if cur and ("Held-out set 3" in cur and "Every set" not in cur or "same " in cur and "forwarded" in cur): keep.append(l)
     wt = "\n".join(keep) + f"\n\nEvery set, CORD and the rest: README and numbers.json (commit {commit}).\n"
     w = re.sub(r"<!-- RESULTS -->.*<!-- /RESULTS -->", "<!-- RESULTS -->\n" + wt.replace("\\", "\\\\") + "<!-- /RESULTS -->", w, flags=re.S)
     open(wp, "w").write(w)

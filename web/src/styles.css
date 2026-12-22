@@ -192,3 +192,15 @@ button.link { background: none; border: 0; font: inherit; font-weight: 600; colo
 .c-text { color: var(--ink-2); font-style: italic; }
 .case { font-size: 15px; color: var(--ink-2); border-left: 3px solid var(--saffron-line); padding: 2px 0 2px 12px; margin: 0 0 14px; max-width: 68ch; }
 .export { margin: 10px 0 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+.findings { margin: 0 0 14px; padding: 14px 16px; border: 1px solid var(--saffron-line); border-radius: 10px; background: #fff6ea; }
+.findings h3 { font: 600 19px/1.25 var(--serif); margin: 0 0 8px; }
+.findings ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.findings li { display: grid; gap: 2px; }
+.f-name { font-weight: 600; }
+.f-nums { font-size: 18px; font-variant-numeric: tabular-nums lining-nums; }
+.f-nums .bad { color: var(--saffron); }
+.f-why { color: var(--ink-2); font-size: 14px; }
+.th-long { display: block; max-width: 150px; min-width: 70px; white-space: normal; line-height: 1.2; font-size: 13px; }
+.flag-row { flex: none; max-width: 45%; }
+.flag-why { text-align: right; }

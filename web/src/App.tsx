@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { Cell, Row, Sheet, SheetCard } from "./types";
+import type { Cell, Finding, Row, Sheet, SheetCard } from "./types";
 import { Upload, toSheet } from "./Upload";
 import { Evidence, useNumbers, pct, n as fmtN } from "./Evidence";
 
@@ -14,6 +14,27 @@ const STATUS_LABEL: Record<string, string> = {
 function fmt(v: number | string | null | undefined) {
   if (v === null || v === undefined) return "·";
   return typeof v === "number" ? v.toLocaleString("en-IN") : v;
+}
+
+const rowName = (sheet: Sheet, r: Row) => (sheet.mode === "table" ? r.key : `Row ${r.key}`);
+
+function Findings({ list }: { list: Finding[] }) {
+  // the page's own totals that its own rows do not reach: said in the page's numbers, nothing corrected
+  return (
+    <div className="findings" role="note">
+      <h3>{list.length === 1 ? "One printed total does" : `${list.length} printed totals do`} not match the rows</h3>
+      <ul>
+        {list.slice(0, 4).map((f, i) => (
+          <li key={i}>
+            <span className="f-name">{f.kind === "col" ? (f.name || `Column ${f.col + 1}`) : f.row}</span>
+            <span className="f-nums">rows add up to <b>{f.sum}</b> · page prints <b className="bad">{f.printed}</b> · off by <b>{f.off}</b></span>
+            <span className="f-why">{f.same_twice ? "Patram read every number here the same way twice, so look at the page itself." : "The two reads differ somewhere here, so it may be the reading."}{f.suspects.length > 0 && f.suspects.length < 3 && <> One changed digit would close the gap in: {f.suspects.join(", ")}.</>}</span>
+          </li>
+        ))}
+        {list.length > 4 && <li className="muted">and {list.length - 4} more</li>}
+      </ul>
+    </div>
+  );
 }
 
 function ReviewMode({ sheet, onClose }: { sheet: Sheet; onClose: () => void }) {
@@ -35,7 +56,7 @@ function ReviewMode({ sheet, onClose }: { sheet: Sheet; onClose: () => void }) {
             backgroundSize: `${100 / 0.55}% auto`, backgroundPosition: `22% ${(y0 / Math.max(1, sheet.height - (y1 - y0))) * 100}%` }} />
         </div>
       )}
-      <h2 className="review-row">Row {r.key}</h2>
+      <h2 className="review-row">{rowName(sheet, r)}</h2>
       {n ? <p className="review-why">These add up to <b>{n.sum.toLocaleString("en-IN")}</b>. The sheet says <b className="bad">{n.printed.toLocaleString("en-IN")}</b>.</p>
          : <p className="review-why">{rowReason(r)}.</p>}
       <p className="review-nav">
@@ -98,15 +119,16 @@ export default function App() {
       </header>
 
       <section className="intro">
-        <h1>Every number on India's election result sheets, checked against the sheet's own totals.</h1>
+        <h1>Every number in India's public tables, checked against the table's own total.</h1>
         <p className="case">
-          September 2026: the author of a public archive of India's booth-level results, built from the official PDFs, audits it.
-          In one Uttar Pradesh table “about a third of booth rows fail basic vote accounting”; in another “191 of 288 party vote
-          columns hold another party's votes”. <a href="https://github.com/raphael-susewind/india-religion-politics/blob/master/KNOWN-ISSUES.md" rel="noopener">The audit</a>
+          July 2026: a table given to Parliament says 9,238 pedestrians were killed in Uttarakhand in 2025. The year before it
+          was 303. Nothing on the page marks it, but its own rows miss its own printed total by 922.{" "}
+          <a href="https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1939_spQtse.pdf?source=lsapps" rel="noopener">The answer, page 7</a>
         </p>
         <p className="lede">
-          Each booth's votes in Form 20 must add up to the printed total. Kul has BharatGen's Patram 1.5 read the page twice,
-          lets that arithmetic referee, and sends only the numbers that do not add up to a person.
+          Official tables print their own totals. Kul has BharatGen's Patram 1.5 read the page twice, adds the numbers up, and
+          sends only what does not add up to a person. It reads election result sheets (Form 20), answers tabled in Parliament
+          and other tables that print a total.
         </p>
         {kul && pub && (
           <>
@@ -126,14 +148,14 @@ export default function App() {
         : !loadErr && <div className="skeleton" aria-busy="true" />}
 
       <section id="sheets" className="cards">
-        <h2>Real sheets, read by Kul</h2>
+        <h2>Real pages, read by Kul</h2>
         <div className="card-row">
           {cards.map(c => (
             <button key={c.id} className={"card" + (sheet?.id === c.id ? " on" : "")} onClick={() => { open(c.id); setTimeout(() => document.getElementById("sheet")?.scrollIntoView({ behavior: "smooth", block: "start" }), 120); }}>
               <img src={c.thumb} alt="" loading="lazy" />
               <span className="card-title">{c.place}</span>
               <span className="card-sub">{c.election}</span>
-              <span className="card-stat"><b>{c.stats.review}</b> of {c.stats.numbers.toLocaleString("en-IN")} need a person</span>
+              <span className="card-stat">{c.off ? <><b>{c.off}</b> printed {c.off === 1 ? "total does" : "totals do"} not match the rows</> : <><b>{c.stats.review}</b> of {c.stats.numbers.toLocaleString("en-IN")} need a person</>}</span>
               {c.synthetic && <span className="tag">{c.synthetic}</span>}
             </button>
           ))}
@@ -144,7 +166,7 @@ export default function App() {
       <Evidence nums={nums} />
 
       <footer className="foot">
-        <p>Patram 1.5 (BharatGen, Apache 2.0) does all the reading. Form 20 sheets are public records from the Chief Electoral Officers' websites; each sheet links to its source.</p>
+        <p>Patram 1.5 (BharatGen, Apache 2.0) does all the reading. Form 20 sheets are public records from the Chief Electoral Officers' websites, Parliament answers from sansad.in; each page links to its source.</p>
         <p>Built by AI agents (Claude) run by Touko Ursin.</p>
       </footer>
     </div>
@@ -153,6 +175,7 @@ export default function App() {
 
 function rowShort(r: Row) {
   const n = r.note;
+  if (n?.why) return <>{n.why}</>;
   if (n && n.sums.length) {
     const e = n.sums[0];
     return <><span className="num">sum {e.sum.toLocaleString("en-IN")}</span> · <span className="num bad">sheet {e.printed.toLocaleString("en-IN")}</span></>;
@@ -163,6 +186,7 @@ function rowShort(r: Row) {
 
 function rowReason(r: Row, headers?: string[] | null): string {
   const n = r.note;
+  if (n?.why) return n.why;
   if (n && n.sums.length) {
     const e = n.sums[0];
     return `these add up to ${e.sum.toLocaleString("en-IN")}, the sheet says ${e.printed.toLocaleString("en-IN")}`;
@@ -183,7 +207,10 @@ function SheetView({ sheet, onReview }: { sheet: Sheet; onReview: () => void }) 
   const s = sheet.stats;
   const bandOf = sel && sel.row.band != null ? sheet.bands[sel.row.band] : null;
   const band = sel?.row.y ?? null;   // only where the ruled lines place the row; a band from a turned page would point at the wrong place
-  const cols = Array.from({ length: sheet.ncols - 1 }, (_, i) => i + 1);
+  const table = sheet.mode === "table";
+  const cols = table
+    ? Array.from({ length: sheet.ncols }, (_, i) => i).filter(c => sheet.rows.some(r => r.cells.some(x => x.col === c && x.status !== "text")))
+    : Array.from({ length: sheet.ncols - 1 }, (_, i) => i + 1);
   const unchecked = useMemo(() => sheet.rows.reduce((n, r) => n + r.cells.filter(c => c.status === "accept" && /no sum covers/.test(c.why ?? "")).length, 0), [sheet]);
   function downloadCsv() {
     const q = (v: unknown) => { const t = v == null ? "" : String(v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
@@ -202,18 +229,19 @@ function SheetView({ sheet, onReview }: { sheet: Sheet; onReview: () => void }) 
         </div>
         <p className="tally">
           <span><b>{s.numbers.toLocaleString("en-IN")}</b> numbers read</span>
-          <span className="ok"><b>{(s.accept + s.resolved - unchecked).toLocaleString("en-IN")}</b> agree with the sheet's sums</span>
+          <span className="ok"><b>{(s.accept + s.resolved - unchecked).toLocaleString("en-IN")}</b> agree with the page's sums</span>
           {unchecked > 0 && <span><b>{unchecked.toLocaleString("en-IN")}</b> no sum covers (both reads agree)</span>}
           <span className="look"><b>{s.review}</b> {s.review === 1 ? "needs" : "need"} a person</span>
           {s.abstain > 0 && <span className="na"><b>{s.abstain}</b> not readable</span>}
         </p>
       </div>
       {sheet.note && <p className="note">{sheet.note}</p>}
+      {sheet.findings && sheet.findings.length > 0 && <Findings list={sheet.findings} />}
 
       <div className="split">
         <div className="scan" ref={scanRef}>
           <div className="scan-inner" style={{ aspectRatio: `${sheet.width} / ${sheet.height}` }}>
-            <img src={sheet.image} alt={`Scanned Form 20 page: ${sheet.place}`} />
+            <img src={sheet.image} alt={`The page as published: ${sheet.place}`} />
             {band && (
               <div className="band-mark" style={{ top: `${(band[0] / sheet.height) * 100}%`, height: `${((band[1] - band[0]) / sheet.height) * 100}%` }} />
             )}
@@ -228,8 +256,8 @@ function SheetView({ sheet, onReview }: { sheet: Sheet; onReview: () => void }) 
               <ul>
                 {shown.map((f, i) => (
                   <li key={i}>
-                    <button className={"flag" + (sel?.row === f.row ? " on" : "")} onClick={() => setSel(f)} aria-label={`Row ${f.row.key}: ${rowReason(f.row)}`}>
-                      <span className="flag-row">Row {f.row.key}</span>
+                    <button className={"flag" + (sel?.row === f.row ? " on" : "")} onClick={() => setSel(f)} aria-label={`${rowName(sheet, f.row)}: ${rowReason(f.row)}`}>
+                      <span className="flag-row">{rowName(sheet, f.row)}</span>
                       <span className="flag-why">{rowShort(f.row)}</span>
                     </button>
                   </li>
@@ -238,13 +266,13 @@ function SheetView({ sheet, onReview }: { sheet: Sheet; onReview: () => void }) 
               </ul>
             </div>
           ) : s.numbers > 0 && s.abstain === 0 ? (
-            <p className="clean">Every number on this page agrees with the sheet's own sums.</p>
+            <p className="clean">Every number on this page agrees with the page's own sums.</p>
           ) : null}
 
           <div className="table-wrap" tabIndex={0} aria-label="Numbers as read, with their status">
             <table className="grid">
               <thead>
-                <tr><th>Row</th>{cols.map(c => <th key={c} title={sheet.headers?.[c] ?? ""}>{sheet.headers?.[c] ? sheet.headers[c].slice(0, 10) : c}</th>)}</tr>
+                <tr><th>Row</th>{cols.map(c => <th key={c} title={sheet.headers?.[c] ?? ""}>{sheet.headers?.[c] ? (table ? <span className="th-long">{sheet.headers[c].slice(0, 40)}</span> : sheet.headers[c].slice(0, 10)) : c}</th>)}</tr>
               </thead>
               <tbody>
                 {sheet.rows.map(r => (
@@ -294,7 +322,7 @@ function Detail({ sheet, sel, band, rowY }: { sheet: Sheet; sel: { row: Row; cel
   return (
     <div className={"detail d-" + cell.status} aria-live="polite">
       {r && (
-        <div className="zoom" ref={zoomRef} tabIndex={0} aria-label={`Row ${row.key} on the scan, enlarged; scroll sideways`}>
+        <div className="zoom" ref={zoomRef} tabIndex={0} aria-label={`${rowName(sheet, row)} on the scan, enlarged; scroll sideways`}>
           <div className="zoom-inner" style={{
             width: `${scale * 100}%`,
             aspectRatio: `${sheet.width} / ${y1 - y0}`,
@@ -307,7 +335,7 @@ function Detail({ sheet, sel, band, rowY }: { sheet: Sheet; sel: { row: Row; cel
         </div>
       )}
       <p className="detail-line">
-        <b>Row {row.key}</b>{cell.status === "review" ? <> — {rowReason(row)}.</> : <>, column {cell.col}: <b>{fmt(cell.value)}</b> — {STATUS_LABEL[cell.status]}.</>}
+        <b>{rowName(sheet, row)}</b>{cell.status === "review" ? <> — {rowReason(row)}.</> : <>, column {cell.col}: <b>{fmt(cell.value)}</b> — {STATUS_LABEL[cell.status]}.</>}
       </p>
       {row.note?.differ?.slice(0, 3).map((d, i) => (
         <p key={i} className="detail-why">Column {d.col}: first read <b>{fmt(d.reads?.[0])}</b>, second read <b>{fmt(d.reads?.[1])}</b></p>

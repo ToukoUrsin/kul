@@ -7,7 +7,7 @@ export function toSheet(res: any, name: string): Sheet {
   const cells = res.rows.flatMap((x: any) => x.cells).filter((c: any) => c.status !== "text");
   const count = (s: string) => cells.filter((c: any) => c.status === s).length;
   return {
-    id: res.id, title: name, place: name, election: "Your page", page: 1, source_url: "#", source_name: "your upload",
+    id: res.id, title: name, place: name, election: "Your page", page: res.page ?? 1, mode: res.mode, findings: res.findings ?? undefined, headers: res.headers ?? null, source_url: "#", source_name: "your upload",
     image: res.image, width: res.width, height: res.height, ncols: res.ncols, rows: res.rows, bands: res.bands, equations: res.equations,
     stats: { numbers: cells.length, accept: count("accept"), resolved: count("resolved"), review: count("review"), abstain: count("abstain") },
     note: res.note ?? undefined,
@@ -49,8 +49,8 @@ export function Upload({ onResult }: { onResult: (s: Sheet) => void }) {
 
   return (
     <section id="try" className="try">
-      <h2>Try a sheet of your own</h2>
-      <p>Any page of a Form 20 result sheet, or any table that prints its own totals. One page, PDF or image, up to 8 MB. Pages are read live by Patram 1.5 on a GPU. The result stays in this browser so you can reload it; the server keeps nothing once it goes idle, and uses pages for nothing else.</p>
+      <h2>Try a page of your own</h2>
+      <p>A Form 20 result sheet, an answer from Parliament, or any other table that prints its own total. PDF or image, up to 8 MB; from a longer PDF Kul reads the page with the table. Pages are read live by Patram 1.5 on a GPU. The result stays in this browser so you can reload it; the server keeps nothing once it goes idle, and uses pages for nothing else.</p>
       <div className={"drop" + (phase === "sending" || phase === "waking" || phase === "reading" ? " busy" : "")}
         onDragOver={e => e.preventDefault()}
         onDrop={e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) send(f); }}>

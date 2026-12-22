@@ -1,5 +1,20 @@
 [
  {
+  "id": "ls_1939",
+  "title": "Pedestrians killed and injured, by state",
+  "place": "Pedestrians killed and injured, by state",
+  "election": "Lok Sabha question 1939 · answered 30 July 2026",
+  "thumb": "/sheets/ls_1939_t.jpg",
+  "stats": {
+   "numbers": 440,
+   "accept": 295,
+   "resolved": 0,
+   "review": 145,
+   "abstain": 0
+  },
+  "off": 4
+ },
+ {
   "id": "cg23_005-09",
   "title": "Bhatgaon (5), Chhattisgarh",
   "place": "Bhatgaon (5), Chhattisgarh",
@@ -14,6 +29,21 @@
   }
  },
  {
+  "id": "ls_3",
+  "title": "Trainees trained as instructors (CITS), by state",
+  "place": "Trainees trained as instructors (CITS), by state",
+  "election": "Lok Sabha question 3 · tabled 21 December 2026",
+  "thumb": "/sheets/ls_3_t.jpg",
+  "stats": {
+   "numbers": 158,
+   "accept": 111,
+   "resolved": 0,
+   "review": 47,
+   "abstain": 0
+  },
+  "off": 2
+ },
+ {
   "id": "br25_100-15",
   "title": "Barauli (100), Bihar",
   "place": "Barauli (100), Bihar",
@@ -26,6 +56,21 @@
    "review": 16,
    "abstain": 0
   }
+ },
+ {
+  "id": "ls_12",
+  "title": "Bank agents (business correspondents), by bank",
+  "place": "Bank agents (business correspondents), by bank",
+  "election": "Lok Sabha question 12 · tabled 21 December 2026",
+  "thumb": "/sheets/ls_12_t.jpg",
+  "stats": {
+   "numbers": 210,
+   "accept": 168,
+   "resolved": 0,
+   "review": 42,
+   "abstain": 0
+  },
+  "off": 1
  },
  {
   "id": "od24_120-03",

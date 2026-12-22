@@ -53,21 +53,17 @@ calls and 94 s of GPU request time on one L40S (the band reads run in parallel).
 | Qwen2.5-VL-7B in Kul's place of Patram (same gate) | 59.6% of 19,026 | 0.69% (78) |
 | Qwen2.5-VL-7B on the straightened page, accept every number | 75.6% of 19,094 | 3.61% (521) |
 
-**At matched coverage** (Patram on the straightened page with the confidence cut that accepts about as many numbers as Kul; difference in wrong share with a 95% paired bootstrap interval over pages)
+**The same 51 pages as a photo forwarded on a phone** (synthetic damage: half resolution, blur, noise, JPEG quality 20)
 
-| Set | Kul: accepted, wrong | Patram + cut: accepted, wrong | Difference (Kul - Patram) |
-|---|---|---|---|
-| Held-out set 3: 42 scanned pages never seen, Kul v3 frozen before the run | 73.3%, 2 | 76.3% (cut -0.001), 30 | -0.19 points [-0.47, +0.00] |
-| Held-out set 2: 42 scanned pages, Kul v2 frozen before the run | 84.9%, 131 | 87.3% (cut -0.01), 161 | -0.18 points [-0.73, +0.15] |
-| Held-out set 1: 34 scanned pages, Kul v1 frozen before the run | 67.7%, 55 | 66.7% (cut -0.001), 60 | -0.06 points [-0.85, +0.89] |
-| Held-out set 2 re-run with Kul v3 (after the fact) | 81.1%, 58 | 82.5% (cut -0.01), 91 | -0.24 points [-0.88, +0.23] |
-| Held-out set 1 re-run with Kul v3 (after the fact) | 63.5%, 1 | 63.4% (cut -0.001), 40 | -0.42 points [-1.01, -0.01] |
-| Development set: 27 scanned pages used to build Kul | 70.6%, 0 | 70.1% (cut -0.01), 7 | -0.08 points [-0.26, +0.00] |
-| Born-digital sheets: Kerala 2026, 40 pages, text layer as answer key | 98.8%, 0 | 99.0% (cut -0.01), 0 | +0.00 points [+0.00, +0.00] |
-| Kerala 2021 pages with synthetic photo damage, 30 pages | 43.1%, 4 | 46.1% (cut -0.03), 109 | -2.20 points [-5.64, -0.37] |
-| Crooked photocopies, key nobody wrote: 50 unused Kerala 2021 pages, PDF text as the key, frozen before the run | 97.2%, 11 | 97.6% (cut -0.03), 10 | +0.01 points [-0.10, +0.14] |
+| Way of reading | Numbers accepted | Wrong among accepted |
+|---|---|---|
+| Patram 1.5, accept every number | 97.6% of 5,926 | 16.24% (939) |
+| ... + its own confidence, at about Kul's coverage (cut -0.003) | 21.9% of 5,918 | 0.15% (2) |
+| ... + its own confidence, best cut for accuracy (cut -0.0001) | 2.8% of 5,918 | 0.00% (0) |
+| ... + the printed totals (one read) | 18.6% of 5,918 | 0.18% (2) |
+| Kul: two Patram reads + the printed totals | 18.4% of 5,918 | 0.09% (1) |
 
-Every set, CORD and the rest: README and numbers.json (commit 580c288).
+Every set, CORD and the rest: README and numbers.json (commit 04ddcf6).
 <!-- /RESULTS -->
 
 ![Trade-off on held-out set 3](tradeoff.png)

@@ -20,7 +20,17 @@ SETS = {"heldout3.json": "heldout3", "heldout3_asgiven.json": "heldout3_asgiven"
         "kerala21_forwarded.json": "forwarded", "kerala21_copy.json": "copyset"}
 
 
+def rescore_parliament():
+    """Kul v4 on the Parliament tables, from the stored Patram reads."""
+    for folder, out in (("parliament21", "parliament21.json"), ("parliament21_photo", "parliament21_photo.json"), ("parliament_dev", "parliament_dev.json"), ("parliament_dev_photo", "parliament_dev_photo.json")):
+        d = os.path.join(ROOT, "eval", "reads", folder)
+        if os.path.isdir(d):
+            print("==", folder, flush=True)
+            subprocess.run([sys.executable, os.path.join(ROOT, "eval", "run_table.py"), "--from-dump", d, "--out", os.path.join(ROOT, "eval", "out", out)], check=True)
+
+
 def rescore():
+    rescore_parliament()
     for out, folder in SETS.items():
         d = os.path.join(ROOT, "eval", "reads", folder)
         if not os.path.isdir(d):
@@ -44,7 +54,8 @@ RERUN = [("heldout3", [], "heldout3.json"), ("heldout3", ["--as-given"], "heldou
          ("heldout2", [], "heldout2_v3prompt.json"), ("heldout2", ["--as-given"], "heldout2_asgiven.json"),
          ("heldout1", [], "heldout1_v3prompt.json"), ("heldout1", ["--as-given"], "heldout_v1_asgiven.json"),
          ("dev", [], "scans_v6_blanks.json"),
-         ("kerala26", [], "kerala26_clean.json"), ("kerala21", ["--forwarded"], "kerala21_forwarded.json"), ("copyset", ["--degrade", "3", "--tilt", "3"], "kerala21_copy.json")]
+         ("kerala26", [], "kerala26_clean.json"), ("kerala21", ["--forwarded"], "kerala21_forwarded.json"), ("copyset", ["--degrade", "3", "--tilt", "3"], "kerala21_copy.json"),
+         ("parliament21", [], "parliament21.json"), ("parliament21", ["--forwarded"], "parliament21_photo.json")]
 
 
 def rerun():
@@ -62,9 +73,12 @@ def rerun():
                 open(pdf, "wb").write(urllib.request.urlopen(req, timeout=120).read())
             img = os.path.join(tmp, p["id"] + ".png")
             if not os.path.exists(img):
-                pymupdf.open(pdf)[p["page"] - 1].get_pixmap(dpi=p["dpi"]).save(img)
-            idx.append({"id": p["id"], "image": img, "truth_rows": p["truth_rows"]})
+                pymupdf.open(pdf)[p["page"] - 1].get_pixmap(dpi=p.get("dpi", 150)).save(img)
+            idx.append({**p, "image": img})
         ip = os.path.join(tmp, name + ".json"); json.dump(idx, open(ip, "w"))
+        if name.startswith("parliament"):
+            subprocess.run([sys.executable, os.path.join(ROOT, "eval", "run_table.py"), "--index", ip, "--out", os.path.join(ROOT, "eval", "out", out), *flags], check=True)
+            continue
         subprocess.run([sys.executable, os.path.join(ROOT, "eval", "run.py"), "--index", ip, "--out", os.path.join(ROOT, "eval", "out", out), *flags], check=True)
     subprocess.run([sys.executable, os.path.join(ROOT, "eval", "make_numbers.py")], check=True)
 

@@ -62,6 +62,26 @@ votes must add up to its printed total of valid votes; valid + rejected + NOTA m
 | Kerala 2021 pages with synthetic photo damage, 30 pages | 43.1%, 4 | 46.1% (cut -0.03), 109 | -2.20 points [-5.64, -0.37] |
 | Crooked photocopies, key nobody wrote: 50 unused Kerala 2021 pages, PDF text as the key, frozen before the run | 97.2%, 11 | 97.6% (cut -0.03), 10 | +0.01 points [-0.10, +0.14] |
 
+**Tables tabled in the Lok Sabha on 21 December 2026: 51 pages as published** (Kul v4 frozen before any was fetched; key = the PDF's own text)
+
+| Way of reading | Numbers accepted | Wrong among accepted |
+|---|---|---|
+| Patram 1.5, accept every number | 99.0% of 5,918 | 0.05% (3) |
+| ... + its own confidence, at about Kul's coverage (cut -0.0001) | 69.8% of 5,918 | 0.02% (1) |
+| ... + its own confidence, best cut for accuracy (cut -0.001) | 96.5% of 5,918 | 0.02% (1) |
+| ... + the printed totals (one read) | 66.8% of 5,918 | 0.05% (2) |
+| Kul: two Patram reads + the printed totals | 67.4% of 5,918 | 0.05% (2) |
+
+**The same 51 pages as a photo forwarded on a phone** (synthetic damage: half resolution, blur, noise, JPEG quality 20)
+
+| Way of reading | Numbers accepted | Wrong among accepted |
+|---|---|---|
+| Patram 1.5, accept every number | 97.6% of 5,926 | 16.24% (939) |
+| ... + its own confidence, at about Kul's coverage (cut -0.003) | 21.9% of 5,918 | 0.15% (2) |
+| ... + its own confidence, best cut for accuracy (cut -0.0001) | 2.8% of 5,918 | 0.00% (0) |
+| ... + the printed totals (one read) | 18.6% of 5,918 | 0.18% (2) |
+| Kul: two Patram reads + the printed totals | 18.4% of 5,918 | 0.09% (1) |
+
 **Public benchmark: CORD v2 receipts (test split), the receipt's TOTAL**
 
 | Way of reading | Receipts accepted | Wrong among accepted |
@@ -73,7 +93,7 @@ votes must add up to its printed total of valid votes; valid + rejected + NOTA m
 | Kul: two reads agree + the receipt's sum closes | 61 of 95 | 0 |
 | Kul, or Patram's confidence >= -0.001 | 73 of 95 | 0 |
 
-All numbers: numbers.json (commit 580c288). Reproduce: `python eval/reproduce.py`.
+All numbers: numbers.json (commit 04ddcf6). Reproduce: `python eval/reproduce.py`.
 <!-- /RESULTS -->
 
 ## How it works (one page through Kul)

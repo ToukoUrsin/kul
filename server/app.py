@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 STATIC = os.path.join(ROOT, "web", "dist")
 SHEETS = os.path.join(ROOT, "web", "public", "sheets")
-DAILY_CAP = int(os.environ.get("KUL_DAILY_CAP", "60"))
+DAILY_CAP = int(os.environ.get("KUL_DAILY_CAP", "40"))
 PER_IP = int(os.environ.get("KUL_PER_IP", "10"))
 LIMIT_S = int(os.environ.get("KUL_LIMIT_S", "300"))
 
@@ -55,7 +55,7 @@ class Refuse(Exception):
 
 
 def _open(data, name):
-    """The first page of an upload as an RGB image, and how many pages the file has."""
+    """The page of an upload that holds the table as an RGB image, how many pages the file has, and which one this is."""
     from PIL import Image
     if name.lower().endswith(".pdf") or data[:4] == b"%PDF":
         import pymupdf
@@ -67,8 +67,10 @@ def _open(data, name):
             raise Refuse("This PDF is password-protected. Send an unlocked copy of the page.")
         if doc.page_count == 0:
             raise Refuse("This PDF has no pages.")
-        pix = doc[0].get_pixmap(dpi=150)
-        return Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB"), doc.page_count
+        from kul.auto import pick_page
+        at = pick_page(doc) if doc.page_count > 1 else 0
+        pix = doc[at].get_pixmap(dpi=150)
+        return Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB"), doc.page_count, at + 1
     try:
         try:
             import pillow_heif; pillow_heif.register_heif_opener()
@@ -79,34 +81,52 @@ def _open(data, name):
     except Exception:
         raise Refuse("This file is not a PDF or an image Kul can open (PDF, PNG, JPG, WebP, TIFF or HEIC). Send one page as a PDF or image.")
     n = getattr(img, "n_frames", 1)
-    return img.convert("RGB"), n
+    return img.convert("RGB"), n, 1
 
 
-def _note(res, pages):
+def _note(res, pages, at=1):
     notes = []
-    numbers = [c for r in res["rows"] for c in r["cells"] if isinstance(c.get("value"), int)]
-    if not res["rows"] or not numbers:
-        notes.append("Kul found no numbered rows on this page (rows that start with a serial number, like a booth number), so it accepted nothing. It is built for tables such as Form 20 result sheets: one numbered row per booth, with printed totals to check against.")
-    elif not res["equations"]:
+    numbers = [c for r in res["rows"] for c in r["cells"] if c["status"] != "text" and c.get("value") is not None]
+    if res.get("mode") == "none":
+        notes.append("Patram sees no table on this page, so there is nothing to check. Kul is for tables that print their own totals.")
+    elif not res["rows"] or not numbers:
+        notes.append("Kul found no rows of numbers on this page, so it accepted nothing. It is built for tables that print their own totals: one row per booth, state or item, and a Total.")
+    elif res.get("mode") == "table" and not any(c["state"] in ("exact", "rounded") for c in res["checks"]):
+        notes.append("No printed total on this page equals the sum of its rows (the table may continue on another page), so nothing could be confirmed; every number needs a person.")
+    elif res.get("mode") != "table" and not res["equations"]:
         notes.append("Kul found no columns that add up to a printed total on this page, so nothing could be checked against a sum; every number needs a person.")
     if pages > 1:
-        notes.append(f"This file has {pages} pages; Kul read the first. Send other pages one at a time.")
+        notes.append(f"This file has {pages} pages; Kul read page {at}, where it found the table. Send other pages one at a time.")
     return " ".join(notes) or None
+
+
+def _finish(jid, img, out):
+    buf = io.BytesIO(); img.convert("RGB").save(buf, "JPEG", quality=85)
+    os.makedirs("/tmp/kul_jobs", exist_ok=True)
+    open(f"/tmp/kul_jobs/{jid}.jpg", "wb").write(buf.getvalue())
+    out = {"id": jid, "image": f"/api/job/{jid}/image", "width": img.width, "height": img.height, **out}
+    json.dump({"stage": "done", "result": out}, open(f"/tmp/kul_jobs/{jid}.json", "w"))
+    jobs[jid].update(stage="done", result=out)
 
 
 def _work(jid, data, name):
     from PIL import Image
-    from kul.pipeline import run_page
+    from kul.auto import read_any, web
     try:
-        img, pages = _open(data, name)
+        img, pages, at = _open(data, name)
         if min(img.size) < 300 or max(img.size) < 1000:
             raise Refuse(f"The image is too small to read ({img.width} x {img.height} pixels). Send the page at full size: at least 1000 pixels on its long side, such as a scan at 150 dpi.")
         if max(img.size) > 2400:
             s = 2400 / max(img.size); img = img.resize((int(img.width * s), int(img.height * s)))
         jobs[jid]["stage"] = "reading"
         t = time.time()
-        res = run_page(img, workers=3)
+        res = read_any(img, workers=6)
         img = res.pop("image", img)
+        if res["mode"] != "form20":
+            w = web(res, img) if res["rows"] else {"rows": [], "findings": [], "headers": None, "stats": None}
+            _finish(jid, img, {"mode": res["mode"], "ncols": res["ncols"], "equations": [], **w, "bands": res["bands"], "calls": res["calls"],
+                               "seconds": round(time.time() - t, 1), "pages": pages, "page": at, "note": _note(res, pages, at)})
+            return
         from kul.render import row_spans
         rows = [r for r in res["rows"] if any(c.get("value") not in (None, "") for c in r["cells"])]   # drop rows nothing was read in
         for r in rows:
@@ -127,15 +147,9 @@ def _work(jid, data, name):
                     if all(isinstance(v, int) for v in run) and isinstance(vals.get(t), int) and sum(run) != vals[t]:
                         sums.append({"target": t, "from": s, "to": t - 1, "sum": sum(run), "printed": vals[t]})
                 r["note"] = {"sums": sums, "differ": [{"col": c["col"], "reads": c.get("reads")} for c in r["cells"] if c.get("reads") and c["status"] == "review"]}
-        buf = io.BytesIO(); img.save(buf, "JPEG", quality=85)
-        os.makedirs("/tmp/kul_jobs", exist_ok=True)
-        open(f"/tmp/kul_jobs/{jid}.jpg", "wb").write(buf.getvalue())
-        out = {"id": jid, "image": f"/api/job/{jid}/image", "width": img.width, "height": img.height,
-               "ncols": res["ncols"], "equations": res["equations"], "rows": res["rows"],
-               "bands": [list(map(int, b)) for b in res.get("bands", [])], "calls": res["calls"],
-               "seconds": round(time.time() - t, 1), "pages": pages, "note": _note(res, pages)}
-        jobs[jid].update(stage="done", result=out)
-        json.dump({"stage": "done", "result": out}, open(f"/tmp/kul_jobs/{jid}.json", "w"))
+        _finish(jid, img, {"mode": "form20", "ncols": res["ncols"], "equations": res["equations"], "rows": res["rows"],
+                           "bands": [list(map(int, b)) for b in res.get("bands", [])], "calls": res["calls"],
+                           "seconds": round(time.time() - t, 1), "pages": pages, "page": at, "note": _note(res, pages, at)})
     except Refuse as e:
         jobs[jid].update(stage="error", error=str(e))
     except Exception as e:

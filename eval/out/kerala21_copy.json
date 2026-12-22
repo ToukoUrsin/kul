@@ -1,8 +1,4 @@
 {
- "index": "data/k21c/index.json",
- "degrade": 3,
- "forwarded": false,
- "tau": -0.5,
  "pages": [
   {
    "id": "k21_003-02",
@@ -17,8 +13,6 @@
      7
     ]
    ],
-   "calls": 5,
-   "gpu_seconds_serial": 179.7,
    "scores": {
     "raw_patram": {
      "cells": 269,
@@ -132,8 +126,7 @@
      "review": 39,
      "abstain": 23
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_011-02",
@@ -148,8 +141,6 @@
      10
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 203.8,
    "scores": {
     "raw_patram": {
      "cells": 393,
@@ -263,8 +254,7 @@
      "review": 10,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_012-02",
@@ -279,8 +269,6 @@
      10
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 203.5,
    "scores": {
     "raw_patram": {
      "cells": 366,
@@ -394,8 +382,7 @@
      "review": 2,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_013-02",
@@ -410,8 +397,6 @@
      8
     ]
    ],
-   "calls": 5,
-   "gpu_seconds_serial": 179.5,
    "scores": {
     "raw_patram": {
      "cells": 281,
@@ -525,8 +510,7 @@
      "review": 0,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_014-02",
@@ -541,8 +525,6 @@
      8
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 82.1,
    "scores": {
     "raw_patram": {
      "cells": 301,
@@ -656,8 +638,7 @@
      "review": 2,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_015-02",
@@ -672,8 +653,6 @@
      7
     ]
    ],
-   "calls": 5,
-   "gpu_seconds_serial": 68.4,
    "scores": {
     "raw_patram": {
      "cells": 255,
@@ -787,8 +766,7 @@
      "review": 0,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_018-02",
@@ -803,8 +781,6 @@
      6
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 64.7,
    "scores": {
     "raw_patram": {
      "cells": 245,
@@ -918,8 +894,7 @@
      "review": 1,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_021-02",
@@ -934,8 +909,6 @@
      9
     ]
    ],
-   "calls": 5,
-   "gpu_seconds_serial": 65.6,
    "scores": {
     "raw_patram": {
      "cells": 289,
@@ -1049,8 +1022,7 @@
      "review": 2,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_022-02",
@@ -1061,8 +1033,6 @@
      2
     ]
    ],
-   "calls": 3,
-   "gpu_seconds_serial": 54.9,
    "scores": {
     "raw_patram": {
      "cells": 277,
@@ -1176,8 +1146,7 @@
      "review": 37,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_026-02",
@@ -1192,8 +1161,6 @@
      7
     ]
    ],
-   "calls": 5,
-   "gpu_seconds_serial": 64.2,
    "scores": {
     "raw_patram": {
      "cells": 253,
@@ -1307,8 +1274,7 @@
      "review": 0,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_028-02",
@@ -1323,8 +1289,6 @@
      7
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 64.9,
    "scores": {
     "raw_patram": {
      "cells": 255,
@@ -1438,8 +1402,7 @@
      "review": 0,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_029-02",
@@ -1454,8 +1417,6 @@
      10
     ]
    ],
-   "calls": 5,
-   "gpu_seconds_serial": 63.3,
    "scores": {
     "raw_patram": {
      "cells": 297,
@@ -1569,8 +1530,7 @@
      "review": 2,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_031-02",
@@ -1585,8 +1545,6 @@
      13
     ]
    ],
-   "calls": 7,
-   "gpu_seconds_serial": 124.9,
    "scores": {
     "raw_patram": {
      "cells": 562,
@@ -1700,75 +1658,7 @@
      "review": 80,
      "abstain": 18
     }
-   },
-   "kul_wrong": [
-    {
-     "serial": "36",
-     "truth": 1,
-     "got": 2,
-     "status": "accept"
-    },
-    {
-     "serial": "36",
-     "truth": 433,
-     "got": 511,
-     "status": "accept"
-    },
-    {
-     "serial": "37",
-     "truth": 105,
-     "got": 222,
-     "status": "accept"
-    },
-    {
-     "serial": "37",
-     "truth": 18,
-     "got": 9,
-     "status": "accept"
-    },
-    {
-     "serial": "37",
-     "truth": null,
-     "got": 1,
-     "status": "accept"
-    },
-    {
-     "serial": "37",
-     "truth": 0,
-     "got": 1,
-     "status": "accept"
-    },
-    {
-     "serial": "37",
-     "truth": 1,
-     "got": 190,
-     "status": "accept"
-    },
-    {
-     "serial": "37",
-     "truth": 214,
-     "got": 3,
-     "status": "accept"
-    },
-    {
-     "serial": "37",
-     "truth": 421,
-     "got": 489,
-     "status": "accept"
-    },
-    {
-     "serial": "37",
-     "truth": 1,
-     "got": 0,
-     "status": "accept"
-    },
-    {
-     "serial": "37",
-     "truth": 422,
-     "got": 489,
-     "status": "accept"
-    }
-   ]
+   }
   },
   {
    "id": "k21_035-02",
@@ -1783,8 +1673,6 @@
      8
     ]
    ],
-   "calls": 5,
-   "gpu_seconds_serial": 60.6,
    "scores": {
     "raw_patram": {
      "cells": 281,
@@ -1898,8 +1786,7 @@
      "review": 0,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_036-02",
@@ -1914,8 +1801,6 @@
      6
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 60.9,
    "scores": {
     "raw_patram": {
      "cells": 238,
@@ -2029,8 +1914,7 @@
      "review": 0,
      "abstain": 9
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_039-02",
@@ -2045,8 +1929,6 @@
      9
     ]
    ],
-   "calls": 5,
-   "gpu_seconds_serial": 66.0,
    "scores": {
     "raw_patram": {
      "cells": 288,
@@ -2160,8 +2042,7 @@
      "review": 1,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_040-02",
@@ -2176,8 +2057,6 @@
      8
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 70.4,
    "scores": {
     "raw_patram": {
      "cells": 290,
@@ -2291,8 +2170,7 @@
      "review": 1,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_042-02",
@@ -2307,8 +2185,6 @@
      6
     ]
    ],
-   "calls": 5,
-   "gpu_seconds_serial": 55.0,
    "scores": {
     "raw_patram": {
      "cells": 228,
@@ -2422,8 +2298,7 @@
      "review": 0,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_044-02",
@@ -2438,8 +2313,6 @@
      12
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 121.1,
    "scores": {
     "raw_patram": {
      "cells": 590,
@@ -2553,8 +2426,7 @@
      "review": 197,
      "abstain": 17
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_046-02",
@@ -2569,8 +2441,6 @@
      9
     ]
    ],
-   "calls": 5,
-   "gpu_seconds_serial": 65.8,
    "scores": {
     "raw_patram": {
      "cells": 290,
@@ -2684,8 +2554,7 @@
      "review": 1,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_050-02",
@@ -2700,8 +2569,6 @@
      8
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 65.2,
    "scores": {
     "raw_patram": {
      "cells": 279,
@@ -2815,8 +2682,7 @@
      "review": 2,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_051-02",
@@ -2831,8 +2697,6 @@
      7
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 64.2,
    "scores": {
     "raw_patram": {
      "cells": 270,
@@ -2946,8 +2810,7 @@
      "review": 0,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_054-02",
@@ -2962,8 +2825,6 @@
      13
     ]
    ],
-   "calls": 7,
-   "gpu_seconds_serial": 118.3,
    "scores": {
     "raw_patram": {
      "cells": 528,
@@ -3077,8 +2938,7 @@
      "review": 16,
      "abstain": 17
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_057-02",
@@ -3093,8 +2953,6 @@
      6
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 59.0,
    "scores": {
     "raw_patram": {
      "cells": 238,
@@ -3208,8 +3066,7 @@
      "review": 0,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_060-02",
@@ -3224,8 +3081,6 @@
      7
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 71.3,
    "scores": {
     "raw_patram": {
      "cells": 264,
@@ -3339,8 +3194,7 @@
      "review": 0,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_062-02",
@@ -3355,8 +3209,6 @@
      9
     ]
    ],
-   "calls": 7,
-   "gpu_seconds_serial": 110.2,
    "scores": {
     "raw_patram": {
      "cells": 391,
@@ -3470,8 +3322,7 @@
      "review": 3,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_064-02",
@@ -3486,8 +3337,6 @@
      8
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 75.8,
    "scores": {
     "raw_patram": {
      "cells": 291,
@@ -3601,8 +3450,7 @@
      "review": 0,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_065-02",
@@ -3617,8 +3465,6 @@
      6
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 65.1,
    "scores": {
     "raw_patram": {
      "cells": 237,
@@ -3732,8 +3578,7 @@
      "review": 0,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_068-02",
@@ -3748,8 +3593,6 @@
      8
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 72.5,
    "scores": {
     "raw_patram": {
      "cells": 278,
@@ -3863,8 +3706,7 @@
      "review": 1,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_072-02",
@@ -3879,8 +3721,6 @@
      11
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 89.8,
    "scores": {
     "raw_patram": {
      "cells": 355,
@@ -3994,8 +3834,7 @@
      "review": 0,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_074-02",
@@ -4010,8 +3849,6 @@
      9
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 78.5,
    "scores": {
     "raw_patram": {
      "cells": 304,
@@ -4125,8 +3962,7 @@
      "review": 3,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_076-02",
@@ -4141,8 +3977,6 @@
      10
     ]
    ],
-   "calls": 5,
-   "gpu_seconds_serial": 75.6,
    "scores": {
     "raw_patram": {
      "cells": 327,
@@ -4256,8 +4090,7 @@
      "review": 2,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_080-02",
@@ -4272,8 +4105,6 @@
      8
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 73.4,
    "scores": {
     "raw_patram": {
      "cells": 289,
@@ -4387,8 +4218,7 @@
      "review": 0,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_093-02",
@@ -4403,8 +4233,6 @@
      13
     ]
    ],
-   "calls": 7,
-   "gpu_seconds_serial": 119.1,
    "scores": {
     "raw_patram": {
      "cells": 497,
@@ -4518,8 +4346,7 @@
      "review": 19,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_096-02",
@@ -4534,8 +4361,6 @@
      9
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 85.8,
    "scores": {
     "raw_patram": {
      "cells": 303,
@@ -4649,8 +4474,7 @@
      "review": 1,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_100-02",
@@ -4665,8 +4489,6 @@
      7
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 74.0,
    "scores": {
     "raw_patram": {
      "cells": 266,
@@ -4780,8 +4602,7 @@
      "review": 1,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_101-02",
@@ -4796,8 +4617,6 @@
      11
     ]
    ],
-   "calls": 5,
-   "gpu_seconds_serial": 78.8,
    "scores": {
     "raw_patram": {
      "cells": 351,
@@ -4911,8 +4730,7 @@
      "review": 0,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_104-02",
@@ -4927,8 +4745,6 @@
      8
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 74.8,
    "scores": {
     "raw_patram": {
      "cells": 295,
@@ -5042,8 +4858,7 @@
      "review": 3,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_105-02",
@@ -5058,8 +4873,6 @@
      8
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 73.9,
    "scores": {
     "raw_patram": {
      "cells": 295,
@@ -5173,8 +4986,7 @@
      "review": 0,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_109-02",
@@ -5189,8 +5001,6 @@
      8
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 61.5,
    "scores": {
     "raw_patram": {
      "cells": 294,
@@ -5304,8 +5114,7 @@
      "review": 2,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_110-02",
@@ -5320,8 +5129,6 @@
      9
     ]
    ],
-   "calls": 5,
-   "gpu_seconds_serial": 62.5,
    "scores": {
     "raw_patram": {
      "cells": 302,
@@ -5435,8 +5242,7 @@
      "review": 0,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_113-02",
@@ -5451,8 +5257,6 @@
      11
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 79.7,
    "scores": {
     "raw_patram": {
      "cells": 400,
@@ -5566,8 +5370,7 @@
      "review": 11,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_114-02",
@@ -5582,8 +5385,6 @@
      8
     ]
    ],
-   "calls": 5,
-   "gpu_seconds_serial": 55.6,
    "scores": {
     "raw_patram": {
      "cells": 282,
@@ -5697,8 +5498,7 @@
      "review": 1,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_124-02",
@@ -5713,8 +5513,6 @@
      7
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 59.1,
    "scores": {
     "raw_patram": {
      "cells": 263,
@@ -5828,8 +5626,7 @@
      "review": 0,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_127-02",
@@ -5844,8 +5641,6 @@
      9
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 69.3,
    "scores": {
     "raw_patram": {
      "cells": 316,
@@ -5959,8 +5754,7 @@
      "review": 0,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_128-02",
@@ -5975,8 +5769,6 @@
      8
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 62.3,
    "scores": {
     "raw_patram": {
      "cells": 293,
@@ -6090,8 +5882,7 @@
      "review": 1,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_129-02",
@@ -6106,8 +5897,6 @@
      8
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 62.4,
    "scores": {
     "raw_patram": {
      "cells": 279,
@@ -6221,8 +6010,7 @@
      "review": 0,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_133-02",
@@ -6237,8 +6025,6 @@
      7
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 62.6,
    "scores": {
     "raw_patram": {
      "cells": 264,
@@ -6352,8 +6138,7 @@
      "review": 0,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_134-02",
@@ -6368,8 +6153,6 @@
      12
     ]
    ],
-   "calls": 7,
-   "gpu_seconds_serial": 107.4,
    "scores": {
     "raw_patram": {
      "cells": 481,
@@ -6483,8 +6266,7 @@
      "review": 42,
      "abstain": 15
     }
-   },
-   "kul_wrong": []
+   }
   },
   {
    "id": "k21_138-02",
@@ -6499,8 +6281,6 @@
      8
     ]
    ],
-   "calls": 6,
-   "gpu_seconds_serial": 73.2,
    "scores": {
     "raw_patram": {
      "cells": 280,
@@ -6614,8 +6394,8 @@
      "review": 2,
      "abstain": 0
     }
-   },
-   "kul_wrong": []
+   }
   }
- ]
+ ],
+ "rescored_from": "eval/reads/copyset"
 }

@@ -255,7 +255,7 @@ def one_digit(v, gap):
     if len(a) == len(b):
         return sum(x != y for x, y in zip(a, b)) == 1
     a, b = sorted((a, b), key=len)
-    return len(b) == len(a) + 1 and (b[1:] == a or b[2:] == a[1:])
+    return len(a) >= 4 and len(b) == len(a) + 1 and (b[1:] == a or b[2:] == a[1:])
 
 
 def search(V, alts, s):

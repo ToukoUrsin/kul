@@ -69,7 +69,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--index"); ap.add_argument("--out", required=True); ap.add_argument("--copy", action="store_true"); ap.add_argument("--forwarded", action="store_true")
     ap.add_argument("--dump", default=""); ap.add_argument("--from-dump", default=""); ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--workers", type=int, default=14)
     a = ap.parse_args()
     wrong_all = {}
 

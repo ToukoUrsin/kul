@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-21 04:12 UTC",
- "commit": "580c288",
+ "generated": "2026-12-22 03:25 UTC",
+ "commit": "04ddcf6",
  "sets": {
   "heldout3": {
    "label": "Held-out set 3: 42 scanned pages never seen, Kul v3 frozen before the run",
@@ -2056,9 +2056,735 @@
    "files/30_kerala_chathannoor_p2_partial_crop_photo.jpg"
   ]
  },
+ "parliament": {
+  "published": {
+   "pages": 51,
+   "errors": 0,
+   "rows": [
+    {
+     "id": "patram",
+     "system": "Patram 1.5, accept every number",
+     "cells": 5918,
+     "accepted": 5861,
+     "wrong": 3,
+     "accepted_share": 0.9903683676917878,
+     "wrong_share": 0.0005118580447022692
+    },
+    {
+     "id": "conf@-0.0001",
+     "system": "... + its own confidence, at about Kul's coverage (cut -0.0001)",
+     "cells": 5918,
+     "accepted": 4131,
+     "wrong": 1,
+     "accepted_share": 0.6980398783372761,
+     "wrong_share": 0.0002420721374969741
+    },
+    {
+     "id": "conf@-0.001",
+     "system": "... + its own confidence, best cut for accuracy (cut -0.001)",
+     "cells": 5918,
+     "accepted": 5713,
+     "wrong": 1,
+     "accepted_share": 0.9653599188915174,
+     "wrong_share": 0.00017503938386136881
+    },
+    {
+     "id": "totals_one_read",
+     "system": "... + the printed totals (one read)",
+     "cells": 5918,
+     "accepted": 3956,
+     "wrong": 2,
+     "accepted_share": 0.6684690773910105,
+     "wrong_share": 0.0005055611729019212
+    },
+    {
+     "id": "kul",
+     "system": "Kul: two Patram reads + the printed totals",
+     "cells": 5918,
+     "accepted": 3986,
+     "wrong": 2,
+     "accepted_share": 0.6735383575532274,
+     "wrong_share": 0.0005017561465127947
+    }
+   ],
+   "matched": {
+    "cut": -0.0001,
+    "diff": 0.0002596840090158207,
+    "ci95": [
+     0.0,
+     0.0009325987519758862
+    ]
+   },
+   "curve": [
+    {
+     "cut": -0.0001,
+     "accepted_share": 0.6980398783372761,
+     "wrong_share": 0.0002420721374969741,
+     "wrong": 1
+    },
+    {
+     "cut": -0.001,
+     "accepted_share": 0.9653599188915174,
+     "wrong_share": 0.00017503938386136881,
+     "wrong": 1
+    },
+    {
+     "cut": -0.003,
+     "accepted_share": 0.9802298073673539,
+     "wrong_share": 0.0003447681434235477,
+     "wrong": 2
+    },
+    {
+     "cut": -0.01,
+     "accepted_share": 0.9858060155457925,
+     "wrong_share": 0.00034281796366129587,
+     "wrong": 2
+    },
+    {
+     "cut": -0.03,
+     "accepted_share": 0.9881716796214938,
+     "wrong_share": 0.0003419972640218878,
+     "wrong": 2
+    },
+    {
+     "cut": -0.1,
+     "accepted_share": 0.9888475836431226,
+     "wrong_share": 0.0003417634996582365,
+     "wrong": 2
+    },
+    {
+     "cut": -0.3,
+     "accepted_share": 0.9895234876647516,
+     "wrong_share": 0.00034153005464480874,
+     "wrong": 2
+    },
+    {
+     "cut": -1.0,
+     "accepted_share": 0.9901993916863805,
+     "wrong_share": 0.00034129692832764505,
+     "wrong": 2
+    }
+   ]
+  },
+  "photo": {
+   "pages": 51,
+   "errors": 0,
+   "rows": [
+    {
+     "id": "patram",
+     "system": "Patram 1.5, accept every number",
+     "cells": 5926,
+     "accepted": 5783,
+     "wrong": 939,
+     "accepted_share": 0.9758690516368546,
+     "wrong_share": 0.16237247103579458
+    },
+    {
+     "id": "conf@-0.003",
+     "system": "... + its own confidence, at about Kul's coverage (cut -0.003)",
+     "cells": 5918,
+     "accepted": 1297,
+     "wrong": 2,
+     "accepted_share": 0.21916187901318013,
+     "wrong_share": 0.0015420200462606013
+    },
+    {
+     "id": "conf@-0.0001",
+     "system": "... + its own confidence, best cut for accuracy (cut -0.0001)",
+     "cells": 5918,
+     "accepted": 167,
+     "wrong": 0,
+     "accepted_share": 0.028218992903007774,
+     "wrong_share": 0.0
+    },
+    {
+     "id": "totals_one_read",
+     "system": "... + the printed totals (one read)",
+     "cells": 5918,
+     "accepted": 1100,
+     "wrong": 2,
+     "accepted_share": 0.18587360594795538,
+     "wrong_share": 0.0018181818181818182
+    },
+    {
+     "id": "kul",
+     "system": "Kul: two Patram reads + the printed totals",
+     "cells": 5918,
+     "accepted": 1086,
+     "wrong": 1,
+     "accepted_share": 0.18350794187225414,
+     "wrong_share": 0.0009208103130755065
+    }
+   ],
+   "matched": {
+    "cut": -0.003,
+    "diff": -0.0006212097331850948,
+    "ci95": [
+     -0.00362844702467344,
+     0.0024820001497758717
+    ]
+   },
+   "curve": [
+    {
+     "cut": -0.0001,
+     "accepted_share": 0.028218992903007774,
+     "wrong_share": 0.0,
+     "wrong": 0
+    },
+    {
+     "cut": -0.001,
+     "accepted_share": 0.13247718823927002,
+     "wrong_share": 0.0,
+     "wrong": 0
+    },
+    {
+     "cut": -0.003,
+     "accepted_share": 0.21916187901318013,
+     "wrong_share": 0.0015420200462606013,
+     "wrong": 2
+    },
+    {
+     "cut": -0.01,
+     "accepted_share": 0.37219124852170976,
+     "wrong_share": 0.006808896958692692,
+     "wrong": 15
+    },
+    {
+     "cut": -0.03,
+     "accepted_share": 0.5220476431829701,
+     "wrong_share": 0.011650485436893204,
+     "wrong": 36
+    },
+    {
+     "cut": -0.1,
+     "accepted_share": 0.6628378378378378,
+     "wrong_share": 0.027777777777777776,
+     "wrong": 109
+    },
+    {
+     "cut": -0.3,
+     "accepted_share": 0.776558013849012,
+     "wrong_share": 0.05437146585471944,
+     "wrong": 250
+    },
+    {
+     "cut": -1.0,
+     "accepted_share": 0.9260759493670886,
+     "wrong_share": 0.12520503007107708,
+     "wrong": 687
+    }
+   ]
+  },
+  "dev_published": {
+   "pages": 45,
+   "errors": 0,
+   "rows": [
+    {
+     "id": "patram",
+     "system": "Patram 1.5, accept every number",
+     "cells": 6767,
+     "accepted": 5838,
+     "wrong": 0,
+     "accepted_share": 0.8627161223585045,
+     "wrong_share": 0.0
+    },
+    {
+     "id": "conf@-0.0001",
+     "system": "... + its own confidence, at about Kul's coverage (cut -0.0001)",
+     "cells": 6767,
+     "accepted": 4158,
+     "wrong": 0,
+     "accepted_share": 0.6144524900251219,
+     "wrong_share": 0.0
+    },
+    {
+     "id": "totals_one_read",
+     "system": "... + the printed totals (one read)",
+     "cells": 6767,
+     "accepted": 4919,
+     "wrong": 0,
+     "accepted_share": 0.7269100044332791,
+     "wrong_share": 0.0
+    },
+    {
+     "id": "kul",
+     "system": "Kul: two Patram reads + the printed totals",
+     "cells": 6767,
+     "accepted": 4850,
+     "wrong": 0,
+     "accepted_share": 0.7167134623910152,
+     "wrong_share": 0.0
+    }
+   ],
+   "matched": {
+    "cut": -0.0001,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "curve": [
+    {
+     "cut": -0.0001,
+     "accepted_share": 0.6144524900251219,
+     "wrong_share": 0.0,
+     "wrong": 0
+    },
+    {
+     "cut": -0.001,
+     "accepted_share": 0.8300576326289345,
+     "wrong_share": 0.0,
+     "wrong": 0
+    },
+    {
+     "cut": -0.003,
+     "accepted_share": 0.8471996453376681,
+     "wrong_share": 0.0,
+     "wrong": 0
+    },
+    {
+     "cut": -0.01,
+     "accepted_share": 0.8566573075217969,
+     "wrong_share": 0.0,
+     "wrong": 0
+    },
+    {
+     "cut": -0.03,
+     "accepted_share": 0.8603517068124723,
+     "wrong_share": 0.0,
+     "wrong": 0
+    },
+    {
+     "cut": -0.1,
+     "accepted_share": 0.8615339145854884,
+     "wrong_share": 0.0,
+     "wrong": 0
+    },
+    {
+     "cut": -0.3,
+     "accepted_share": 0.8621250184719964,
+     "wrong_share": 0.0,
+     "wrong": 0
+    },
+    {
+     "cut": -1.0,
+     "accepted_share": 0.8627161223585045,
+     "wrong_share": 0.0,
+     "wrong": 0
+    }
+   ]
+  },
+  "dev_photo": {
+   "pages": 45,
+   "errors": 0,
+   "rows": [
+    {
+     "id": "patram",
+     "system": "Patram 1.5, accept every number",
+     "cells": 6847,
+     "accepted": 5941,
+     "wrong": 1080,
+     "accepted_share": 0.8676792755951511,
+     "wrong_share": 0.181787577848847
+    },
+    {
+     "id": "conf@-0.001",
+     "system": "... + its own confidence, at about Kul's coverage (cut -0.001)",
+     "cells": 6797,
+     "accepted": 1109,
+     "wrong": 151,
+     "accepted_share": 0.16316021774312198,
+     "wrong_share": 0.13615870153291254
+    },
+    {
+     "id": "conf@-0.03",
+     "system": "... + its own confidence, best cut for accuracy (cut -0.03)",
+     "cells": 6817,
+     "accepted": 3665,
+     "wrong": 249,
+     "accepted_share": 0.5376265219304679,
+     "wrong_share": 0.0679399727148704
+    },
+    {
+     "id": "totals_one_read",
+     "system": "... + the printed totals (one read)",
+     "cells": 6767,
+     "accepted": 1240,
+     "wrong": 3,
+     "accepted_share": 0.18324220481749667,
+     "wrong_share": 0.0024193548387096775
+    },
+    {
+     "id": "kul",
+     "system": "Kul: two Patram reads + the printed totals",
+     "cells": 6767,
+     "accepted": 1422,
+     "wrong": 3,
+     "accepted_share": 0.21013743165361312,
+     "wrong_share": 0.002109704641350211
+    }
+   ],
+   "matched": {
+    "cut": -0.001,
+    "diff": -0.13404899689156233,
+    "ci95": [
+     -0.23616236162361623,
+     0.001963350785340314
+    ]
+   },
+   "curve": [
+    {
+     "cut": -0.0001,
+     "accepted_share": 0.05828537701047661,
+     "wrong_share": 0.1620253164556962,
+     "wrong": 64
+    },
+    {
+     "cut": -0.001,
+     "accepted_share": 0.16316021774312198,
+     "wrong_share": 0.13615870153291254,
+     "wrong": 151
+    },
+    {
+     "cut": -0.003,
+     "accepted_share": 0.26009693053311794,
+     "wrong_share": 0.10163749294184077,
+     "wrong": 180
+    },
+    {
+     "cut": -0.01,
+     "accepted_share": 0.40595657276995306,
+     "wrong_share": 0.07734007950849295,
+     "wrong": 214
+    },
+    {
+     "cut": -0.03,
+     "accepted_share": 0.5376265219304679,
+     "wrong_share": 0.0679399727148704,
+     "wrong": 249
+    },
+    {
+     "cut": -0.1,
+     "accepted_share": 0.6377236726312702,
+     "wrong_share": 0.07106715731370745,
+     "wrong": 309
+    },
+    {
+     "cut": -0.3,
+     "accepted_share": 0.7175953079178886,
+     "wrong_share": 0.08745402533714752,
+     "wrong": 428
+    },
+    {
+     "cut": -1.0,
+     "accepted_share": 0.8281615925058547,
+     "wrong_share": 0.14987628137150938,
+     "wrong": 848
+    }
+   ]
+  },
+  "totals": {
+   "august": {
+    "tables_with_a_closing_total": 37,
+    "tables_flagged": 7,
+    "totals_flagged": 12,
+    "totals_confirmed_by_text": 12,
+    "list": [
+     {
+      "id": "U1569-04",
+      "date": "28.07.2026",
+      "ministry": "FISHERIES, ANIMAL HUSBANDRY AND DAIRYING ",
+      "subject": "National Scheme of Welfare of Fishermen",
+      "page": 4,
+      "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1569_gHLFBp.pdf?source=lsapps",
+      "column": 3,
+      "heading": "",
+      "rows_add_up_to": "3,36,80,002",
+      "page_prints": "3,36,80,001",
+      "off": "1",
+      "text_layer_sum": "2,54,78,91,380",
+      "text_layer_numbers": 31,
+      "confirmed": true
+     },
+     {
+      "id": "U1569-04",
+      "date": "28.07.2026",
+      "ministry": "FISHERIES, ANIMAL HUSBANDRY AND DAIRYING ",
+      "subject": "National Scheme of Welfare of Fishermen",
+      "page": 4,
+      "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1569_gHLFBp.pdf?source=lsapps",
+      "column": 3,
+      "heading": "",
+      "rows_add_up_to": "1,29,86,03,098",
+      "page_prints": "1,30,68,73,953",
+      "off": "82,70,855",
+      "text_layer_sum": "2,52,39,77,570",
+      "text_layer_numbers": 31,
+      "confirmed": true
+     },
+     {
+      "id": "U1569-04",
+      "date": "28.07.2026",
+      "ministry": "FISHERIES, ANIMAL HUSBANDRY AND DAIRYING ",
+      "subject": "National Scheme of Welfare of Fishermen",
+      "page": 4,
+      "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1569_gHLFBp.pdf?source=lsapps",
+      "column": 4,
+      "heading": "",
+      "rows_add_up_to": "3,516",
+      "page_prints": "3,521",
+      "off": "5",
+      "text_layer_sum": "7,031",
+      "text_layer_numbers": 32,
+      "confirmed": true
+     },
+     {
+      "id": "U1939-07",
+      "date": "30.07.2026",
+      "ministry": "ROAD TRANSPORT AND HIGHWAYS",
+      "subject": "Road Accidents, Fatalities and Road Safety",
+      "page": 7,
+      "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1939_spQtse.pdf?source=lsapps",
+      "column": 6,
+      "heading": "2025",
+      "rows_add_up_to": "48,961",
+      "page_prints": "48,039",
+      "off": "922",
+      "text_layer_sum": "48,961",
+      "text_layer_numbers": 35,
+      "confirmed": true
+     },
+     {
+      "id": "U1939-07",
+      "date": "30.07.2026",
+      "ministry": "ROAD TRANSPORT AND HIGHWAYS",
+      "subject": "Road Accidents, Fatalities and Road Safety",
+      "page": 7,
+      "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1939_spQtse.pdf?source=lsapps",
+      "column": 7,
+      "heading": "2026",
+      "rows_add_up_to": "24,907",
+      "page_prints": "24,446",
+      "off": "461",
+      "text_layer_sum": "24,907",
+      "text_layer_numbers": 35,
+      "confirmed": true
+     },
+     {
+      "id": "U1939-07",
+      "date": "30.07.2026",
+      "ministry": "ROAD TRANSPORT AND HIGHWAYS",
+      "subject": "Road Accidents, Fatalities and Road Safety",
+      "page": 7,
+      "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1939_spQtse.pdf?source=lsapps",
+      "column": 12,
+      "heading": "2025",
+      "rows_add_up_to": "91,707",
+      "page_prints": "88,090",
+      "off": "3,617",
+      "text_layer_sum": "91,707",
+      "text_layer_numbers": 35,
+      "confirmed": true
+     },
+     {
+      "id": "U1939-07",
+      "date": "30.07.2026",
+      "ministry": "ROAD TRANSPORT AND HIGHWAYS",
+      "subject": "Road Accidents, Fatalities and Road Safety",
+      "page": 7,
+      "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1939_spQtse.pdf?source=lsapps",
+      "column": 13,
+      "heading": "2026",
+      "rows_add_up_to": "50,613",
+      "page_prints": "48,378",
+      "off": "2,235",
+      "text_layer_sum": "50,613",
+      "text_layer_numbers": 35,
+      "confirmed": true
+     },
+     {
+      "id": "U2331-03",
+      "date": "03.08.2026",
+      "ministry": "CULTURE",
+      "subject": "Conservation and Maintenance of Protected Monuments",
+      "page": 3,
+      "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU2331_JmA9TO.pdf?source=lsapps",
+      "column": 10,
+      "heading": "2024-25 Expenditure",
+      "rows_add_up_to": "312.95",
+      "page_prints": "313.04",
+      "off": "0.09",
+      "text_layer_sum": "312.95",
+      "text_layer_numbers": 39,
+      "confirmed": true
+     },
+     {
+      "id": "U2553-04",
+      "date": "04.08.2026",
+      "ministry": "PANCHAYATI RAJ",
+      "subject": "SVAMITVA Scheme",
+      "page": 4,
+      "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU2553_19L3xE.pdf?source=lsapps",
+      "column": 6,
+      "heading": "Number of property cards distributed",
+      "rows_add_up_to": "2,72,93,732",
+      "page_prints": "2,72,29,538",
+      "off": "64,194",
+      "text_layer_sum": "2,72,93,732",
+      "text_layer_numbers": 31,
+      "confirmed": true
+     },
+     {
+      "id": "U2711-03",
+      "date": "04.08.2026",
+      "ministry": "RURAL DEVELOPMENT",
+      "subject": "VB-GRAM-G Scheme for Assam",
+      "page": 3,
+      "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU2711_jgtHxg.pdf?source=lsapps",
+      "column": 3,
+      "heading": "2026-27 (Mahatma Gandhi NREGS and VB G RAM G)",
+      "rows_add_up_to": "2,05,43,704",
+      "page_prints": "2,05,43,709",
+      "off": "5",
+      "text_layer_sum": "2,05,43,704",
+      "text_layer_numbers": 35,
+      "confirmed": true
+     },
+     {
+      "id": "U3217-03",
+      "date": "06.08.2026",
+      "ministry": "MICRO, SMALL AND MEDIUM ENTERPRISES",
+      "subject": "Udyam Sakhi Portal",
+      "page": 3,
+      "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU3217_i9FxZY.pdf?source=lsapps",
+      "column": 3,
+      "heading": "Amount approved (in Rs. crore)",
+      "rows_add_up_to": "2,42,184",
+      "page_prints": "2,42,182",
+      "off": "2",
+      "text_layer_sum": "2,42,184",
+      "text_layer_numbers": 36,
+      "confirmed": true
+     },
+     {
+      "id": "U787-03",
+      "date": "23.07.2026",
+      "ministry": "MICRO, SMALL AND MEDIUM ENTERPRISES",
+      "subject": "Access to Formal Credit for MSMEs",
+      "page": 3,
+      "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU787_4lnqxA.pdf?source=lsapps",
+      "column": 4,
+      "heading": "FY 2025-26",
+      "rows_add_up_to": "183.653",
+      "page_prints": "183.63",
+      "off": "0.023",
+      "text_layer_sum": "183.653",
+      "text_layer_numbers": 36,
+      "confirmed": true
+     }
+    ]
+   },
+   "december": {
+    "tables_with_a_closing_total": 34,
+    "tables_flagged": 4,
+    "totals_flagged": 5,
+    "totals_confirmed_by_text": 5,
+    "list": [
+     {
+      "id": "U12-02",
+      "date": "21.12.2026",
+      "ministry": "FINANCE",
+      "subject": "Appointment of Bank Mitras",
+      "page": 2,
+      "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/189/AU12_N3YXrK.pdf?source=lsapps",
+      "column": 3,
+      "heading": "31.03.2025",
+      "rows_add_up_to": "15,24,523",
+      "page_prints": "15,24,490",
+      "off": "33",
+      "text_layer_sum": "15,24,523",
+      "text_layer_numbers": 41,
+      "confirmed": true
+     },
+     {
+      "id": "U167-03",
+      "date": "21.12.2026",
+      "ministry": "CULTURE",
+      "subject": "Assessment of Centrally Protected Monuments",
+      "page": 3,
+      "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/189/AU167_PU55so.pdf?source=lsapps",
+      "column": 6,
+      "heading": "2024-25 Expenditure",
+      "rows_add_up_to": "312.95",
+      "page_prints": "313.04",
+      "off": "0.09",
+      "text_layer_sum": "312.95",
+      "text_layer_numbers": 39,
+      "confirmed": true
+     },
+     {
+      "id": "U223-03",
+      "date": "21.12.2026",
+      "ministry": "SKILL DEVELOPMENT AND ENTREPRENEURSHIP",
+      "subject": "Selection for Upgradation of ITIs under PM-SETU Scheme",
+      "page": 3,
+      "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/189/AU223_iY0CQQ.pdf?source=lsapps",
+      "column": 5,
+      "heading": "Project Cost (Rs. Cr.)",
+      "rows_add_up_to": "5,654",
+      "page_prints": "5,655",
+      "off": "1",
+      "text_layer_sum": null,
+      "text_layer_numbers": 0,
+      "confirmed": true
+     },
+     {
+      "id": "U3-09",
+      "date": "21.12.2026",
+      "ministry": "SKILL DEVELOPMENT AND ENTREPRENEURSHIP",
+      "subject": "Establishment of New NSTIs",
+      "page": 9,
+      "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/189/AU3_zqmt6g.pdf?source=lsapps",
+      "column": 4,
+      "heading": "2021-22",
+      "rows_add_up_to": "8,315",
+      "page_prints": "8,177",
+      "off": "138",
+      "text_layer_sum": "8,315",
+      "text_layer_numbers": 21,
+      "confirmed": true
+     },
+     {
+      "id": "U3-09",
+      "date": "21.12.2026",
+      "ministry": "SKILL DEVELOPMENT AND ENTREPRENEURSHIP",
+      "subject": "Establishment of New NSTIs",
+      "page": 9,
+      "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/189/AU3_zqmt6g.pdf?source=lsapps",
+      "column": 5,
+      "heading": "2022-23",
+      "rows_add_up_to": "9,693",
+      "page_prints": "9,917",
+      "off": "224",
+      "text_layer_sum": "9,693",
+      "text_layer_numbers": 23,
+      "confirmed": true
+     }
+    ]
+   },
+   "both": {
+    "tables_with_a_closing_total": 71,
+    "tables_flagged": 11,
+    "totals_flagged": 17,
+    "totals_confirmed_by_text": 17
+   }
+  }
+ },
  "notes": [
   "Wrong among accepted = accepted numbers that differ from the answer key. Brackets: 95% bootstrap intervals over pages.",
   "Scanned pages: two independent transcriptions, committed before each frozen run (eval/labels). Kerala: the PDF text layer.",
-  "The forwarded-photo set is real pages with synthetic damage."
+  "The forwarded-photo sets are real pages with synthetic damage.",
+  "Parliament set: the key is the PDF's own text; no arithmetic filters it."
  ]
 }

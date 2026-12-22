@@ -4,17 +4,33 @@ import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from PIL import Image
 from kul.pipeline import run_page
+from kul.table import run_table
+from kul.auto import web
 from kul.read import read_header
 from kul.degrade import forwarded_photo
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "web", "public", "sheets")
 os.makedirs(OUT, exist_ok=True)
 items = json.load(open(sys.argv[1]))
+ORDER = ["ls_1939", "cg23_005-09", "ls_3", "br25_100-15", "ls_12", "od24_120-03", "cg23_025-04", "k26_004-02"]
 cards = []
 for it in items:
     img = Image.open(os.path.join(os.environ.get("KUL_DATA", os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), it["image"])).convert("RGB")
     if it.get("forwarded"):
         img = forwarded_photo(img, seed=sum(map(ord, it["id"])))
+    if it.get("mode") == "table":          # Kul v4: a table with a Total row (kul/table.py)
+        res = run_table(img); img = res.pop("image", img); res["mode"] = "table"
+        w = web(res, img)
+        img.save(os.path.join(OUT, it["id"] + ".jpg"), quality=82)
+        th = img.copy(); th.thumbnail((640, 640)); th.save(os.path.join(OUT, it["id"] + "_t.jpg"), quality=78)
+        sheet = {"id": it["id"], "title": it["place"], "place": it["place"], "election": it["election"], "page": it["page"], "source_url": it["source_url"],
+                 "source_name": it.get("source_name", ""), "image": f"/sheets/{it['id']}.jpg", "width": img.width, "height": img.height, "ncols": res["ncols"],
+                 "mode": "table", "equations": [], "bands": res["bands"], **w}
+        if it.get("synthetic"): sheet["synthetic"] = it["synthetic"]
+        json.dump(sheet, open(os.path.join(OUT, it["id"] + ".json"), "w"), ensure_ascii=False)
+        cards.append({"id": it["id"], "title": it["place"], "place": it["place"], "election": it["election"], "thumb": f"/sheets/{it['id']}_t.jpg", "stats": w["stats"],
+                      "off": len(w["findings"]), **({"synthetic": it["synthetic"]} if it.get("synthetic") else {})})
+        print(it["id"], w["stats"], w["findings"], flush=True); continue
     res = run_page(img)
     img = res.pop("image", img)
     res["rows"] = [r for r in res["rows"] if any(isinstance(c.get("value"), int) for c in r["cells"])]   # a row nothing was read in is not a row
@@ -60,4 +76,8 @@ for it in items:
     cards.append({"id": it["id"], "title": it["place"], "place": it["place"], "election": it["election"],
                   "thumb": f"/sheets/{it['id']}_t.jpg", "stats": stats, **({"synthetic": it["synthetic"]} if it.get("synthetic") else {})})
     print(it["id"], stats, flush=True)
-json.dump(cards, open(os.path.join(OUT, "index.json"), "w"), ensure_ascii=False, indent=1)
+old = os.path.join(OUT, "index.json")
+if len(sys.argv) > 2 and sys.argv[2] == "--add" and os.path.exists(old):      # keep the pages already exported
+    cards += [c for c in json.load(open(old)) if c["id"] not in {x["id"] for x in cards}]
+cards.sort(key=lambda c: ORDER.index(c["id"]) if c["id"] in ORDER else 99)
+json.dump(cards, open(old, "w"), ensure_ascii=False, indent=1)
