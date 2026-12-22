@@ -20,6 +20,9 @@ const rowName = (sheet: Sheet, r: Row) => (sheet.mode === "table" ? r.key : `Row
 
 function Findings({ list }: { list: Finding[] }) {
   const same = list.every(f => f.same_twice || f.read_once === 1);      // at most one number of the column was read only once
+  const cut = !same && list.some(f => f.cut);       // no column total closes: the table may have started on another page
+  const why = (f: Finding) => f.cut ? "" : (same ? "" : f.same_twice || (f.kind === "row" && f.differ === false) ? "Read the same way twice, so look at the page itself." : "The two reads differ somewhere here, so it may be the reading.")
+    + (f.suspects.length > 0 && f.suspects.length < 3 ? ` One changed digit would close the gap in: ${f.suspects.join(", ")}.` : "");
   const once = same && list.some(f => !f.same_twice);
   // the page's own totals that its own rows do not reach: said in the page's numbers, nothing corrected
   return (
@@ -30,11 +33,12 @@ function Findings({ list }: { list: Finding[] }) {
           <li key={i}>
             <span className="f-name">{f.kind === "col" ? (f.name || `Column ${f.col + 1}`) : f.row}</span>
             <span className="f-nums">rows add up to <b>{f.sum}</b> · page prints <b className="bad">{f.printed}</b> · off by <b>{f.off}</b></span>
-            {(!same || (f.suspects.length > 0 && f.suspects.length < 3)) && <span className="f-why">{!same && (f.same_twice ? "Read the same way twice, so look at the page itself." : "The two reads differ somewhere here, so it may be the reading.")}{f.suspects.length > 0 && f.suspects.length < 3 && <> One changed digit would close the gap in: {f.suspects.join(", ")}.</>}</span>}
+            {why(f) && <span className="f-why">{why(f)}</span>}
           </li>
         ))}
         {list.length > 4 && <li className="muted">and {list.length - 4} more</li>}
       </ul>
+      {cut && <p className="f-all">No column total on this page equals the rows above it, so part of the table may be on another page. Sums inside a row are still checked.</p>}
       {same && <p className="f-all">Patram read every number in {list.length === 1 ? "this column" : "these columns"} the same way twice{once ? ", except one row that it read once" : ""}, so look at the page itself.</p>}
     </div>
   );
