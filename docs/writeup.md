@@ -53,7 +53,7 @@ that condition changes no result). **Tables from Parliament (path B):** built on
 | ... + the printed totals (one read) | 18.6% of 5,918 | 0.18% (2) |
 | Kul: two Patram reads + the printed totals | 18.4% of 5,918 | 0.09% (1) |
 
-Every set, CORD and the rest: README and numbers.json (commit c34b7a3).
+Every set, CORD and the rest: README and numbers.json (commit 7af652c).
 <!-- /RESULTS -->
 
 **Totals that do not add up.** 71 Parliament pages hold a whole table (a printed total closes). On 11 of them Kul flags another printed total its own rows
