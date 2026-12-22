@@ -75,10 +75,13 @@ def findings(res):
             continue
         i, j = c["target"]
         cells = [x for r in rows for x in r["cells"] if x["col"] == j] if c["kind"] == "col" else at[i]["cells"]
-        twice = all(not x.get("reads") and x.get("why") != "only one read has this number" for x in cells if x["status"] != "text")
+        once = sum(x.get("why") == "only one read has this number" for x in cells)
+        differ = any(x.get("reads") for x in cells)
+        whole = any(k["kind"] == "col" and k["state"] == "exact" for k in res["checks"])     # another total closes: no row is missing
+        twice = whole and all(not x.get("reads") and x.get("why") != "only one read has this number" for x in cells if x["status"] != "text")
         head = (res.get("headers") or [])
         out.append({"kind": c["kind"], "col": j, "row": at[i]["key"], "name": head[j] if j < len(head) else "", "sum": c["sum"], "printed": c["printed"],
-                    "off": c["off"], "same_twice": twice, "suspects": [at[a]["key"] for a, b in c.get("suspects", []) if a in at]})
+                    "off": c["off"], "same_twice": twice, "read_once": once if whole and not differ else None, "suspects": [at[a]["key"] for a, b in c.get("suspects", []) if a in at]})
     return out
 
 

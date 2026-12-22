@@ -17,7 +17,7 @@ Official tables print their own totals, so the page can check its own reader. Ev
 2. **The page's arithmetic is discovered, no template:** on election sheets which column is the sum of which run of columns (and which way up the
    page is: the way its rows add up); on other tables which rows each Total row adds up, and columns that are sums or differences of others.
 3. **Decide.** Accept when both reads agree, a sum confirms the cell and Patram is confident. When the reads differ and only one choice among
-   Patram's own readings closes the sum, the sum chooses: booth 266 of Bhatgaon was read 289, then 269; only 269 makes the row reach its printed 619.
+   Patram's own readings closes the sum, the sum chooses: booth 266 of Bhatgaon was read 269, then 289; only 269 makes the row reach its printed 619.
    Everything else goes to a person with the reason in numbers. Kul never writes a value Patram did not read.
 4. **When both reads agree and the sum still fails, look at the page.** Kul reports the gap and corrects nothing.
 
@@ -58,6 +58,11 @@ Every set, CORD and the rest: README and numbers.json (commit c34b7a3).
 
 **Totals that do not add up.** 71 Parliament pages hold a whole table (a printed total closes). On 11 of them Kul flags another printed total its own rows
 miss, 17 in all; recomputed from the PDF text without a model, 17 of 17 are confirmed (21 December alone: 4 of 34 pages, 5 totals). A confidence score cannot find these: the number is read right and printed wrong.
+
+![Kul on question 1939, read live from the 12-page PDF: the first read skipped a row, the totals showed it, and four printed totals still miss their rows](question1939.jpg)
+
+**The totals also catch what a reader leaves out.** On the live app Patram's first read of question 1939 skipped the Arunachal Pradesh row; every column was off by exactly that row, the second read had it, and
+eight totals close only with it. (Added after the freeze; it changes no score above.)
 
 ![Trade-off on held-out set 3](tradeoff.png)
 

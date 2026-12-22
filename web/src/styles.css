@@ -212,3 +212,7 @@ button.link { background: none; border: 0; font: inherit; font-weight: 600; colo
 .parl p b { color: var(--ink); }
 .parl-t { max-height: none; max-width: 980px; }
 .parl-t .ev { max-width: none; }
+.findings ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 12px 28px; }
+.f-all { margin: 10px 0 0; color: var(--ink-2); }
+.detail-reads { margin: 0; font-size: 18px; font-variant-numeric: tabular-nums lining-nums; }
+.detail-reads .ok { color: var(--green); } .detail-reads .bad { color: var(--saffron); }

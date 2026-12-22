@@ -99,6 +99,9 @@ def _note(res, pages, at=1):
         notes.append("No printed total on this page equals the sum of its rows (the table may continue on another page), so nothing could be confirmed; every number needs a person.")
     elif res.get("mode") != "table" and not res["equations"]:
         notes.append("Kul found no columns that add up to a printed total on this page, so nothing could be checked against a sum; every number needs a person.")
+    if res.get("restored_rows"):
+        k = res["restored_rows"]
+        notes.append(f"Patram's first read skipped {k} row{'s' if k > 1 else ''}; the second read had {'them' if k > 1 else 'it'}, and the printed totals close only with {'them' if k > 1 else 'it'}.")
     if pages > 1:
         notes.append(f"This file has {pages} pages; Kul read page {at}" + (", where it found the table" if res["rows"] else "") + ". To read another page, type its number under Try a page of your own and send the file again.")
     return " ".join(notes) or None

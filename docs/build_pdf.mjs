@@ -6,7 +6,8 @@ const { marked } = req('marked')
 const { chromium } = req('playwright')
 const md = fs.readFileSync('docs/writeup.md', 'utf8').replace(/<!--.*?-->/g, '')
 const img = 'data:image/png;base64,' + fs.readFileSync('docs/tradeoff.png').toString('base64')
-const body = marked.parse(md).replace('src="tradeoff.png"', 'src="' + img + '"')
+const img2 = 'data:image/jpeg;base64,' + fs.readFileSync('docs/question1939.jpg').toString('base64')
+const body = marked.parse(md).replace('src="tradeoff.png"', 'src="' + img + '"').replace('src="question1939.jpg"', 'src="' + img2 + '"')
 const css = `@page { size: A4; margin: 11mm 12mm; }
 body { font: 8.2pt/1.28 "DejaVu Sans", sans-serif; color: #1d1b17; }
 h1 { font-size: 13.5pt; margin: 0 0 2pt; } h2 { font-size: 10pt; margin: 7pt 0 2pt; color: #1d6a46; }

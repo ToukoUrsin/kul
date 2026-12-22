@@ -1,6 +1,6 @@
 export type Status = "accept" | "resolved" | "review" | "abstain" | "text";
 export type Cell = { col: number; value: number | string | null; status: Status; why?: string; reads?: (number | string | null)[]; lp?: number };
-export type Finding = { kind: "col" | "row"; col: number; row: string; name: string; sum: string; printed: string; off: string; same_twice: boolean; suspects: string[] };
+export type Finding = { kind: "col" | "row"; col: number; row: string; name: string; sum: string; printed: string; off: string; same_twice: boolean; read_once?: number | null; suspects: string[] };
 export type RowNote = { why?: string | null; sums: { target: number; from: number; to: number; sum: number; printed: number }[]; differ: { col: number; reads?: (number | string | null)[] }[] };
 export type Row = { key: string; cells: Cell[]; band?: number | null; y?: [number, number] | null; note?: RowNote | null };
 export type Sheet = {

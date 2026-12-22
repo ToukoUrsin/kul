@@ -16,6 +16,8 @@ It was built on Form 20, the booth-by-booth result sheet of every Indian electio
 stamped scans. The author of a [public archive](https://github.com/raphael-susewind/india-religion-politics/blob/master/KNOWN-ISSUES.md)
 of those results found in September 2026 that in one Uttar Pradesh table "about a third of booth rows fail basic vote accounting".
 
+![Kul on page 7 of question 1939, read live from the PDF](docs/question1939.jpg)
+
 ## What it finds in Parliament's own tables
 Tables from answers to the Lok Sabha: 45 pages from a random 260 answers of July and August 2026 (used to build this part of
 Kul), and 51 pages from all 250 answers tabled on 21 December 2026, fetched after this part was frozen (git tag
@@ -124,7 +126,7 @@ and 0.1% (1 of 1,086). On the December photos alone, Kul and that cut are level;
    Grand Total row adds up, column by column, plus columns that are sums or differences of others. A rate or an average in the Total row is recognised as not a sum.
 4. **Decide every cell.** Accept, or "settled by the sum" when the reads differ and exactly one choice among Patram's own readings closes it
    (refused when so many choices were possible that chance could close it); review otherwise; abstain when nothing is readable. If a page's sums cannot be found,
-   nothing on it is accepted as checked.
+   nothing on it is accepted as checked. If a total misses because Patram's first read skipped a row that the second read has, the row goes back in when the totals close only with it.
 
 Patram does all the reading: no other OCR or vision model runs anywhere in Kul. Code: path A kul/pipeline.py + decide.py, path B kul/table.py, the choice kul/auto.py.
 
@@ -164,7 +166,8 @@ Full account in the write-up (docs/writeup.pdf). In short:
 - Images under 800 pixels and password PDFs are refused in plain words. Hindi headings and village names are not scored.
 - The live app has two guards the frozen Form 20 runs do not use: it splits a first cell like "80-पंडरीतराई" (booth
   number joined to the village name) into two cells, and it skips the three extra page turns when Patram's page read runs
-  away into repeated text. After the freeze path B got one fix that changes no score: a serial column that also numbers the Total row is not summed.
+  away into repeated text. After the freeze path B got two fixes; re-run on the same stored reads they change no score: a serial column that also numbers the Total row is not summed,
+  and a row the first read skipped is put back from the second read when the printed totals close only with it (found on the live app, on page 7 of question 1939).
 
 ## Run it
 - A Patram 1.5 server: `modal deploy serving/modal_app.py` (vLLM 0.30 with BharatGen's patch, one L40S, scales to zero),

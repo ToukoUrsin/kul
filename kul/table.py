@@ -103,7 +103,7 @@ def is_data(r):
 
 
 def label(r):
-    return " ".join(c[0] for c in r if c[0] and num(c[0].rstrip(".)")) is None and not NIL.match(c[0]))
+    return " ".join(c[0] for c in r if c[0] and c[0] != "?" and num(c[0].rstrip(".)")) is None and not NIL.match(c[0]))
 
 
 def is_total(r):
@@ -153,6 +153,54 @@ def match(page, bands):
             else:
                 j -= 1
     return got
+
+
+def skipped(page, bands, got):
+    """Rows that a band read shows but the page read skipped: [(place in the page, row)]. Patram now and then drops a line."""
+    where = {}
+    for i, (row, bi, _) in got.items():
+        where[(bi, id(row))] = i
+    out = []
+    for bi, rows in enumerate(bands):
+        at = None
+        for k, r in enumerate(rows):
+            hit = next((i for i, p in enumerate(page) if _sim(p, r) >= 0.5), None)
+            if hit is not None:
+                at = hit; continue
+            if at is None:                # first row of the band: place it before the next row that is known
+                nxt = next((i for q in rows[k + 1:] for i, p in enumerate(page) if _sim(p, q) >= 0.5), None)
+                at = nxt - 1 if nxt is not None else None
+            if at is None or not label(r) or sum(num(c[0]) is not None for c in r) < 2:
+                continue
+            if not any(_sim(r, q) >= 0.8 for _, q in out):
+                out.append((at, r))
+    return sorted(out, key=lambda x: x[0])
+
+
+def is_serial(page, s):
+    v = [num(r[0][0].rstrip(".")) for r in page if not is_total(r)]
+    return num(s.rstrip(".")) is not None and len(v) >= 3 and all(x is not None for x in v) and all(0 < b - a <= 3 for a, b in zip(v, v[1:]))
+
+
+def with_skipped(page, second, extra):
+    """The page with those rows put back; the page read's side of them is marked unread, so each number was read once."""
+    P, S, k = [], {}, 0
+    def add(r):
+        S[len(P)] = r
+        # words and the row's serial number come along as its name; its numbers count as read once
+        P.append([(c[0], c[1]) if c[0] and num(c[0]) is None or j == 0 and is_serial(page, c[0]) else ("?", 0.0) if num(c[0]) is not None else ("", 0.0) for j, c in enumerate(r)])
+    for at, r in [e for e in extra if e[0] < 0]:
+        add(r)
+    for i, r in enumerate(page):
+        if i in second: S[len(P)] = second[i]
+        P.append(r)
+        for at, e in extra:
+            if at == i: add(e)
+    return P, S
+
+
+def closed(out):
+    return sum(c["kind"] == "col" and c["state"] == "exact" for c in out["checks"])
 
 
 def closes(parts, target):
@@ -490,6 +538,14 @@ def run_from(img, pg, raw, skew, workers=6, second_read=True):
     m = match(page, rb)
     second = {i: v[0] for i, v in m.items()}
     out = decide(page, second, n, use_second=second_read)
+    extra = skipped(page, rb, m) if any(c["state"] == "off" and c["kind"] == "col" for c in out["checks"]) else []
+    out["skipped_rows"] = len(extra)
+    if extra:
+        P, S = with_skipped(page, second, extra)
+        alt = decide(P, S, n, use_second=second_read)
+        if closed(alt) > closed(out):               # the printed totals decide whether the row belongs
+            page, second, out = P, S, {**alt, "skipped_rows": 0, "restored_rows": len(extra)}
+            m = {i: (r, next((bi for bi, rows in enumerate(rb) if any(x is r for x in rows)), None), 1.0) for i, r in S.items()}
     for r in out["rows"]:
         r["band"] = m[r["i"]][1] if r["i"] in m else None
     out.update({"mode": "table", "image": img, "skew": skew, "ncols": n, "headers": headers, "bands": [list(map(int, b)) for b in bands],

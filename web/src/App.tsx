@@ -19,20 +19,23 @@ function fmt(v: number | string | null | undefined) {
 const rowName = (sheet: Sheet, r: Row) => (sheet.mode === "table" ? r.key : `Row ${r.key}`);
 
 function Findings({ list }: { list: Finding[] }) {
+  const same = list.every(f => f.same_twice || f.read_once === 1);      // at most one number of the column was read only once
+  const once = same && list.some(f => !f.same_twice);
   // the page's own totals that its own rows do not reach: said in the page's numbers, nothing corrected
   return (
     <div className="findings" role="note">
-      <h3>{list.every(f => f.same_twice) ? <>{list.length === 1 ? "One printed total does" : `${list.length} printed totals do`} not match the rows</> : <>{list.length === 1 ? "One total does" : `${list.length} totals do`} not close as read</>}</h3>
+      <h3>{same ? <>{list.length === 1 ? "One printed total does" : `${list.length} printed totals do`} not match the rows</> : <>{list.length === 1 ? "One total does" : `${list.length} totals do`} not close as read</>}</h3>
       <ul>
         {list.slice(0, 4).map((f, i) => (
           <li key={i}>
             <span className="f-name">{f.kind === "col" ? (f.name || `Column ${f.col + 1}`) : f.row}</span>
             <span className="f-nums">rows add up to <b>{f.sum}</b> · page prints <b className="bad">{f.printed}</b> · off by <b>{f.off}</b></span>
-            <span className="f-why">{f.same_twice ? "Patram read every number here the same way twice, so look at the page itself." : "The two reads differ somewhere here, so it may be the reading."}{f.suspects.length > 0 && f.suspects.length < 3 && <> One changed digit would close the gap in: {f.suspects.join(", ")}.</>}</span>
+            {(!same || (f.suspects.length > 0 && f.suspects.length < 3)) && <span className="f-why">{!same && (f.same_twice ? "Read the same way twice, so look at the page itself." : "The two reads differ somewhere here, so it may be the reading.")}{f.suspects.length > 0 && f.suspects.length < 3 && <> One changed digit would close the gap in: {f.suspects.join(", ")}.</>}</span>}
           </li>
         ))}
         {list.length > 4 && <li className="muted">and {list.length - 4} more</li>}
       </ul>
+      {same && <p className="f-all">Patram read every number in {list.length === 1 ? "this column" : "these columns"} the same way twice{once ? ", except one row that it read once" : ""}, so look at the page itself.</p>}
     </div>
   );
 }
@@ -111,8 +114,8 @@ export default function App() {
           <span className="mark-en">Kul</span><span className="mark-hi" lang="hi">कुल</span>
         </a>
         <nav className="nav">
-          <a href="#sheets">Sheets</a>
-          <a href="#try">Try a sheet</a>
+          <a href="#sheets">Pages</a>
+          <a href="#try">Try a page</a>
           <a href="#evidence">How well it works</a>
           <a href="https://github.com/ToukoUrsin/kul" rel="noopener">Code</a>
         </nav>
@@ -137,7 +140,7 @@ export default function App() {
               <div className="stat"><b className="ok">{kul.wrong}</b><span>wrong among the {fmtN(kul.accepted)} it accepted</span></div>
               <div className="stat"><b className="bad">{fmtN(pub.wrong)}</b><span>wrong for Patram alone on the same pages{best ? `; ${fmtN(best.wrong)} with its own confidence cut` : ""}</span></div>
             </div>
-            <p className="cta"><a className="btn" href="#try">Try a sheet of your own</a><a className="link" href="#sheet">See a flagged row ↓</a></p>
+            <p className="cta"><a className="btn" href="#try">Try a page of your own</a><a className="link" href="#sheet">See a flagged row ↓</a></p>
           </>
         )}
       </section>
@@ -202,7 +205,12 @@ function SheetView({ sheet, onReview }: { sheet: Sheet; onReview: () => void }) 
   const scanRef = useRef<HTMLDivElement>(null);
   const flaggedRows = useMemo(() => sheet.rows.filter(r => r.cells.some(c => c.status === "review")), [sheet]);
   const flagged = useMemo(() => flaggedRows.map(r => ({ row: r, cell: r.cells.find(c => c.status === "review")! })), [flaggedRows]);
-  useEffect(() => { setSel(flagged[0] ?? null); setAll(false); }, [sheet, flagged]);
+  useEffect(() => {
+    // a page whose own total is off opens on that Total row
+    const f = sheet.findings?.find(x => x.kind === "col");
+    const at = f && flagged.find(x => x.row.key === f.row);
+    setSel(at ? { row: at.row, cell: at.row.cells.find(c => c.col === f!.col) ?? at.cell } : flagged[0] ?? null); setAll(false);
+  }, [sheet, flagged]);
   const shown = all ? flagged : flagged.slice(0, 5);
   const s = sheet.stats;
   const bandOf = sel && sel.row.band != null ? sheet.bands[sel.row.band] : null;
@@ -340,7 +348,8 @@ function Detail({ sheet, sel, band, rowY }: { sheet: Sheet; sel: { row: Row; cel
       {row.note?.differ?.slice(0, 3).map((d, i) => (
         <p key={i} className="detail-why">Column {d.col}: first read <b>{fmt(d.reads?.[0])}</b>, second read <b>{fmt(d.reads?.[1])}</b></p>
       ))}
-      {cell.status !== "review" && cell.why && <p className="detail-why">{cell.why}</p>}
+      {cell.status === "resolved" && cell.reads && <p className="detail-reads">First read <b className={fmt(cell.reads[0]) === fmt(cell.value) ? "ok" : "bad"}>{fmt(cell.reads[0])}</b>, second read <b className={fmt(cell.reads[1]) === fmt(cell.value) ? "ok" : "bad"}>{fmt(cell.reads[1])}</b>. {(() => { const eq = sheet.equations.find(([t, s]) => cell.col >= s && cell.col <= t); const tot = eq && row.cells.find(c => c.col === eq[0])?.value; return tot != null && eq ? <>Only {fmt(cell.value)} makes the row add up to its printed {fmt(tot)}.</> : <>Only {fmt(cell.value)} makes the page add up.</>; })()}</p>}
+      {cell.status !== "review" && cell.status !== "resolved" && cell.why && <p className="detail-why">{cell.why}</p>}
     </div>
   );
 }
