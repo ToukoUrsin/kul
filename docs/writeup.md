@@ -24,7 +24,7 @@ Official tables print their own totals, so the page can check its own reader. Ev
 ## Evaluation
 **Election scans (path A):** three rounds of pages never used before (34, 42, 42; Chhattisgarh 2023, Bihar 2025, Odisha 2024), Kul frozen by git tag before each.
 Answer keys: two separate AI passes (Claude reading enlarged crops, never seeing Kul's output), committed before the run; a number counts only where both agree and its row's printed sum holds (dropping
-that condition changes no result). **Tables from Parliament (path B):** built on 45 pages of July and August 2026; frozen; then 51 pages of the 250 answers tabled on 21 December 2026. The key is the PDF's own text.
+that condition changes no result). **Tables from Parliament (path B):** built on 45 pages of July and August 2026; frozen; then 51 pages of the 250 answers tabled on 21 December 2026, and 41 pages of three other kinds of table. The key is the PDF's own text.
 **Also:** CORD v2 receipts, born-digital and photocopied Kerala sheets, Qwen2.5-VL-7B in Patram's place. Baselines come from the same Patram reads.
 
 <!-- RESULTS -->
@@ -74,7 +74,10 @@ Cost: a median election page takes 5 Patram calls and 94 s of GPU request time o
 - **Coverage is the price:** a quarter of numbers on new election scans, a third on Parliament pages (whole columns, or tables that run over several pages) and four fifths on a badly blurred phone photo go to a person.
 - **Mistakes that cancel out in one sum are invisible to it.** Round 1: 50 of 55 wrong numbers came from one sideways page whose rows slid. Round 2: a plain
   confidence cut beat Kul v2 (87 wrong against 131, at 82% against 85% accepted); most were zeros written into blank columns no total covers. Each failure gave one fix, tested on the next round's new pages.
-- **On easy pages the margin is thin.** At matched coverage Kul's lead on held-out set 3 is -0.19 points [-0.47, +0.00]; on 50 photocopied Kerala pages it ties (11 wrong against 10), and on the December photos it is level with the best cut.
+- **Outside election sheets Kul does not read clearly better than Patram's own confidence.** On 41 pages of state accounts, coal statistics and the Union Budget, collected before the freeze and run once,
+  Kul accepts 38% with 2 wrong; the confidence cut that accepts as many, chosen afterwards, lets 5 through (difference -0.23 points [-1.03, +0.38]). On the 51 Lok Sabha pages that cut lets 1 through against Kul's 2, on their photos 0 against 1.
+  There Kul's use is a check that needs no tuning, a reason for every flag, and the printed totals that do not add up.
+- **On easy pages the margin is thin.** At matched coverage Kul's lead on held-out set 3 is -0.19 points [-0.47, +0.00]; on 50 photocopied Kerala pages it ties (11 wrong against 10).
 - **The sums do the work, not the second read:** one read plus the sums gives the same 2 wrong on held-out set 3. Patram's own "unclear" marks never fired inside these tables (four prompts tried); its token confidence and the sums stand in for them.
 - Tables with 18 or more narrow columns can make Patram lose its place. Hindi headings and village names are not scored.
 

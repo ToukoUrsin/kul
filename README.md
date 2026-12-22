@@ -111,7 +111,20 @@ almost never wrong, and Kul's use there is the totals above.
 
 **A fixed confidence cut does not travel.** On the forwarded-photo pages the cut -0.003 lets through 10.2% wrong numbers on the
 July and August pages (180 of 1,771) and 0.15% on the December ones (2 of 1,297). The printed totals let through 0.2% (3 of 1,422)
-and 0.1% (1 of 1,086). On the December photos alone, Kul and that cut are level; you only know which cut to use afterwards.
+and 0.1% (1 of 1,086). But you can always find a good cut afterwards, and against that one Kul's table path has no clear lead.
+
+**Path B does not read clearly better than Patram's own confidence.** A second test used other kinds of table, collected and hashed by a separate agent before the freeze and
+run once on the frozen version, no page dropped: 41 pages from state accounts (CAG), coal statistics and the Union Budget 2026-27, key = the PDF's text. The confidence cut is chosen afterwards so
+that it accepts as many numbers as Kul (eval/matched.py):
+
+| Pages | Kul: accepted, wrong | Patram + cut at the same share: wrong | Accept every number: accepted, wrong |
+|---|---|---|---|
+| State accounts, coal statistics, Union Budget (41) | 38.0%, 2 | 5 (difference -0.23 points [-1.03, +0.38]) | 74.8%, 22 |
+| Lok Sabha, 21 December, as published (51) | 67.4%, 2 | 1 | 99.0%, 3 |
+| Lok Sabha, 21 December, as a forwarded photo (51) | 18.4%, 1 | 0 | 97.6%, 939 |
+
+Kul found the sums on 22 of the 41 pages, and on only 3 of 14 Budget pages, whose tables print few plain totals. So on tables outside election sheets, what Kul adds is a check that needs no
+tuning, a reason in numbers for every flag, and the printed totals that do not add up. The result that Kul reads better rests on the election scans.
 
 ## How it works (one page through Kul)
 0. **What is this page?** One short question to Patram: do the rows stand for polling stations, something else, or is there no table?
@@ -137,7 +150,8 @@ Patram does all the reading: no other OCR or vision model runs anywhere in Kul. 
   (frozen-heldout-v1, -v2, -v3). Each round's failures gave one fix, tested only on the next round's new pages. A number is a label only
   where both transcriptions agree and the row's printed arithmetic holds.
 - **Tables from Parliament (path B).** 51 pages of 21 December 2026, the key is the PDF's own text, no arithmetic filters it; as published, and as a
-  phone photo forwarded in a chat (synthetic damage). 45 pages of July and August are the development set.
+  phone photo forwarded in a chat (synthetic damage). 45 pages of July and August are the development set. Then 41 pages of state accounts,
+  coal statistics and the Union Budget, collected before the freeze and run once.
 - **Development set for path A.** 27 other scanned pages.
 - **Born-digital sheets.** Kerala 2026 Form 20, and 50 Kerala 2021 pages photocopied and turned: the PDF text layer is the answer key.
 - **Public benchmark.** CORD v2 receipts (test split, CC BY 4.0): a receipt's item prices add up to its total; a receipt version of the same check (eval/cord/).
@@ -162,6 +176,7 @@ Full account in the write-up (docs/writeup.pdf). In short:
   votes swapped. On one page of the July and August photo set several misreads in one column cancelled out, and three got through.
 - **Columns no printed total covers** rely on the two reads agreeing: 33 of the 58 wrong numbers when round 2 was re-run with v3 were zeros written into such blank cells.
 - **Very wide tables** (18 or more narrow columns) can make Patram lose its place; Kul then accepts little or nothing.
+- **On other tables than election sheets Kul shows no clear lead over a well-chosen confidence cut** (table above), and it accepts fewer numbers than such pages allow.
 - **Against Patram's own confidence the margin is thin on easy pages:** on the photocopied Kerala pages Kul ties it (11 wrong against 10 at about 97% accepted).
 - Images under 800 pixels and password PDFs are refused in plain words. Hindi headings and village names are not scored.
 - The live app has two guards the frozen Form 20 runs do not use: it splits a first cell like "80-पंडरीतराई" (booth

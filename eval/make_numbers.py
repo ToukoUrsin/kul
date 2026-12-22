@@ -141,6 +141,8 @@ if os.path.exists(ut):
 label_check = json.loads(subprocess.run([sys.executable, os.path.join(ROOT, "eval", "label_check.py")], capture_output=True, text=True).stdout or "null")
 from eval.parliament import numbers as parliament_numbers
 parliament = parliament_numbers()
+from eval.matched import numbers as matched_numbers
+if parliament: parliament["matched"] = matched_numbers()
 commit = subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
 out = {"generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "commit": commit, "sets": sets, "cord": cord, "cost": cost, "wrong_kinds": wrong_kinds, "label_check": label_check, "user_test": user_test, "parliament": parliament,
        "notes": ["Wrong among accepted = accepted numbers that differ from the answer key. Brackets: 95% bootstrap intervals over pages.",
