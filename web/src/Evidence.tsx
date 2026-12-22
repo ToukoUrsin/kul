@@ -74,7 +74,7 @@ function Parliament({ p }: { p: NonNullable<Numbers["parliament"]> }) {
   return (
     <div className="parl">
       <h3 className="ev-h3">Tables given to Parliament that do not add up</h3>
-      <p><b>{b.tables_flagged} of {b.tables_with_a_closing_total}</b> whole tables from Lok Sabha answers (July, August and 21 December 2026) print a total their own rows miss: {b.totals_flagged} totals. The PDF's own text, added up without any model, confirms {b.totals_confirmed_by_text} of {b.totals_flagged}.</p>
+      <p><b>{b.tables_flagged} of {b.tables_with_a_closing_total}</b> whole tables from Lok Sabha answers (July, August and 21 December 2026) print a total their own rows miss: {b.totals_flagged} totals. The PDF's own text, added up without any model, confirms {b.totals_confirmed_by_text} of {b.totals_flagged}. Six of the gaps are 2 or less and may be rounding.</p>
       {d && <div className="table-wrap parl-t"><table className="ev">
         <thead><tr><th>Tabled 21 December 2026</th><th>Column</th><th>Rows add up to</th><th>Page prints</th><th>Off by</th></tr></thead>
         <tbody>{d.list.map((x, i) => <tr key={i}><td><a href={x.url} rel="noopener">{x.subject}</a>, page {x.page}</td><td>{x.heading}</td><td>{x.rows_add_up_to}</td><td>{x.page_prints}</td><td>{x.off}</td></tr>)}</tbody>

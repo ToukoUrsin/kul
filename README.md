@@ -26,7 +26,7 @@ Kul), and 51 pages from all 250 answers tabled on 21 December 2026, fetched afte
 `frozen-parliament`). On **71 of these pages a printed total closes, so the whole table is there. On 11 of the 71 Kul flags
 another printed total that its own rows do not add up to, 17 totals in all.** Each of the 17 was then recomputed from the PDF's own
 text, without any model (data/verify_totals.py): 17 of 17 confirmed. One table was tabled twice and is counted twice. On the
-21 December pages alone: 4 of 34 pages, 5 totals. Some gaps are 1 or 2, some are thousands; Kul does not know why, only that the
+21 December pages alone: 4 of 34 pages, 5 totals. Six of the 17 gaps are 2 or less and may be rounding. Others run into the thousands; Kul does not know why, only that the
 page disagrees with itself. The list: eval/sets/parliament*_totals.json.
 
 <!-- RESULTS -->

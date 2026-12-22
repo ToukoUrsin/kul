@@ -58,7 +58,7 @@ Every set, CORD and the rest: README and numbers.json (commit 824ed89).
 <!-- /RESULTS -->
 
 **Totals that do not add up.** 71 Parliament pages hold a whole table (a printed total closes). On 11 of them Kul flags another printed total its own rows
-miss, 17 in all; recomputed from the PDF text without a model, 17 of 17 are confirmed (21 December alone: 4 of 34 pages, 5 totals). A confidence score cannot find these: the number is read right and printed wrong.
+miss, 17 in all; recomputed from the PDF text without a model, 17 of 17 are confirmed (21 December alone: 4 of 34 pages, 5 totals). Six of the 17 gaps are 2 or less and may be rounding. A confidence score cannot find these: the number is read right and printed wrong.
 
 ![Kul on question 1939, read live from the 12-page PDF: the first read skipped a row, the totals showed it, and four printed totals still miss their rows](question1939.jpg)
 
