@@ -3,7 +3,8 @@ Touko Ursin · Patram Innovision Hackathon by BharatGen · Track 3, Zero silent 
 
 ## Problem
 In July 2026 a table given to the Lok Sabha said 9,238 pedestrians were killed in Uttarakhand in 2025; the year before it was 303
-(question 1939, page 7). Nothing on the page marks it. But its rows add up to 48,961 and the total it prints is 48,039.
+(question 1939, page 7). Page 6 of the same answer counts 1,288 road deaths there in all: the rows of Uttarakhand and Uttar Pradesh look swapped. No sum can
+see a swap, but the column has a second fault: its rows add up to 48,961 and it prints 48,039. So Kul accepts no number in it.
 India's public numbers sit in pages like this, and in scans. Every Indian election is published booth by booth as Form 20, in many
 states as crooked, stamped scans; the author of a public archive built from them found in September 2026 that in one Uttar Pradesh table
 "about a third of booth rows fail basic vote accounting" (github.com/raphael-susewind/india-religion-politics, KNOWN-ISSUES.md).

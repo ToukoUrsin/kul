@@ -4,7 +4,9 @@
 
 In July 2026 a table given to the Lok Sabha said that 9,238 pedestrians were killed in Uttarakhand in 2025. The year before
 it was 303 ([question 1939, page 7](https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1939_spQtse.pdf?source=lsapps)).
-Nothing on the page marks it. But the page gives itself away: its rows add up to 48,961, and the total it prints is 48,039.
+Nothing on the page marks it. One page earlier the same answer counts 1,288 road deaths there in all, and 27,547 in Uttar Pradesh:
+the rows of the two states look swapped for 2025 and 2026. A swap leaves a total unchanged, so no sum can see it. But the column has a second
+fault, and that one shows: its rows add up to 48,961, and the total it prints is 48,039. So Kul accepts no number in that column.
 
 Official tables print their own totals. Kul has BharatGen's **Patram 1.5** read a page twice, finds the page's own
 arithmetic, and returns every number with a status: **accept**, **send for review** or **abstain**. A number is accepted

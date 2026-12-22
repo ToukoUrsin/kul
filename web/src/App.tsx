@@ -125,7 +125,9 @@ export default function App() {
         <h1>Every number in India's public tables, checked against the table's own total.</h1>
         <p className="case">
           July 2026: a table given to Parliament says 9,238 pedestrians were killed in Uttarakhand in 2025. The year before it
-          was 303. Nothing on the page marks it, but its own rows miss its own printed total by 922.{" "}
+          was 303. One page earlier, the same answer counts 1,288 road deaths there in all: the rows of Uttarakhand and Uttar
+          Pradesh look swapped. No sum can see a swap, but this column also misses its own printed total by 922, so Kul accepts
+          no number in it.{" "}
           <a href="https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1939_spQtse.pdf?source=lsapps" rel="noopener">The answer, page 7</a>
         </p>
         <p className="lede">
