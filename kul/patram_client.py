@@ -10,7 +10,7 @@ def _data_url(img):
     if isinstance(img, (bytes, bytearray)):
         return "data:image/png;base64," + base64.b64encode(img).decode()
     if hasattr(img, "save"):  # PIL image
-        buf = io.BytesIO(); img.save(buf, format="PNG")
+        buf = io.BytesIO(); img.save(buf, format="PNG", compress_level=1 if os.environ.get("KUL_FAST") else 6)   # same pixels either way
         return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
     mime = mimetypes.guess_type(img)[0] or "image/png"
     with open(img, "rb") as f:

@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import type { Sheet } from "./types";
 
-type Phase = "idle" | "sending" | "waking" | "reading" | "done" | "error";
+type Phase = "idle" | "sending" | "queued" | "waking" | "reading" | "done" | "error";
 
 export function toSheet(res: any, name: string): Sheet {
   const cells = res.rows.flatMap((x: any) => x.cells).filter((c: any) => c.status !== "text");
@@ -18,13 +18,16 @@ export function Upload({ onResult }: { onResult: (s: Sheet) => void }) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [msg, setMsg] = useState("");
   const [secs, setSecs] = useState(0);
+  const [page, setPage] = useState("");
   const input = useRef<HTMLInputElement>(null);
+
+  const busy = ["sending", "queued", "waking", "reading"].includes(phase);
 
   async function send(f: File) {
     if (f.size > 8 * 1024 * 1024) { setPhase("error"); setMsg("That file is over 8 MB. Send one page as a PDF, PNG or JPG."); return; }
     setPhase("sending"); setMsg(""); setSecs(0);
     const warm = await fetch("/api/gpu").then(r => r.json()).then(j => j.warm).catch(() => false);
-    const fd = new FormData(); fd.append("file", f);
+    const fd = new FormData(); fd.append("file", f); if (/^\d+$/.test(page)) fd.append("page", page);
     const r = await fetch("/api/run", { method: "POST", body: fd });
     if (!r.ok) { const j = await r.json().catch(() => ({})); setPhase("error"); setMsg(j.detail || "The page could not be sent. Try again."); return; }
     const { id } = await r.json();
@@ -37,7 +40,9 @@ export function Upload({ onResult }: { onResult: (s: Sheet) => void }) {
       if (resp && resp.status === 404) { clearInterval(tick); setPhase("error"); setMsg("The server restarted while reading your page, so the read was lost. Please send the page again."); return; }
       const j = resp && resp.ok ? await resp.json().catch(() => null) : null;
       if (!j) return;
-      if (j.stage === "reading") setPhase("reading");
+      if (j.stage === "queued") setPhase("queued");
+      if (j.stage === "starting") setPhase(warm ? "reading" : "waking");
+      if (j.stage === "reading") setPhase(p => (p === "waking" ? p : "reading"));
       if (j.stage === "error") { clearInterval(tick); setPhase("error"); setMsg(j.error); }
       if (j.stage === "done") {
         clearInterval(tick); setPhase("done");
@@ -51,19 +56,21 @@ export function Upload({ onResult }: { onResult: (s: Sheet) => void }) {
     <section id="try" className="try">
       <h2>Try a page of your own</h2>
       <p>A Form 20 result sheet, an answer from Parliament, or any other table that prints its own total. PDF or image, up to 8 MB; from a longer PDF Kul reads the page with the table. Pages are read live by Patram 1.5 on a GPU. The result stays in this browser so you can reload it; the server keeps nothing once it goes idle, and uses pages for nothing else.</p>
-      <div className={"drop" + (phase === "sending" || phase === "waking" || phase === "reading" ? " busy" : "")}
+      <div className={"drop" + (busy ? " busy" : "")}
         onDragOver={e => e.preventDefault()}
         onDrop={e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) send(f); }}>
         <input ref={input} type="file" accept=".pdf,image/*,.heic" hidden onChange={e => { const f = e.target.files?.[0]; if (f) send(f); e.target.value = ""; }} />
-        <button className="btn" onClick={() => input.current?.click()} disabled={phase === "sending" || phase === "waking" || phase === "reading"}>
+        <button className="btn" onClick={() => input.current?.click()} disabled={busy}>
           Choose a page
         </button>
         <span className="drop-hint">or drop it here</span>
+        <label className="drop-page">Page <input value={page} onChange={e => setPage(e.target.value.replace(/\D/g, "").slice(0, 3))} inputMode="numeric" placeholder="auto" aria-label="Page of the PDF to read; leave empty and Kul finds the table" /></label>
       </div>
       <p className="status" aria-live="polite">
         {phase === "sending" && "Sending the page…"}
-        {phase === "waking" && `Starting the GPU, which sleeps when nobody uses it. This takes about two minutes. (${secs} s)`}
-        {phase === "reading" && `Patram is reading the page, then each band of rows again. (${secs} s)`}
+        {phase === "queued" && `Other pages are being read first; yours is next in line. (${secs} s)`}
+        {phase === "waking" && `The GPU sleeps when nobody uses it: about two minutes to start, then Patram reads the page. (${secs} s)`}
+        {phase === "reading" && `Patram is reading the page, then every few rows again, enlarged. (${secs} s)`}
         {phase === "done" && "Done. The result is shown above."}
         {phase === "error" && <span className="err">{msg}</span>}
       </p>

@@ -3,7 +3,10 @@ import { useEffect, useState } from "react";
 type Row = { id: string; system: string; cells: number; accepted: number; wrong: number; accepted_share: number; wrong_share: number; wrong_share_ci95: [number, number] };
 type Pt = { cut: number; accepted_share: number; wrong_share: number; wrong: number };
 type Set = { label: string; pages: number; rows: Row[]; compare: Record<string, { pages: number; diff: number; ci95: [number, number] }>; curve?: { patram: Pt[]; kul: Pt[] } };
-export type Numbers = { generated: string; commit: string; sets: Record<string, Set>; cord?: Record<string, { receipts: number; accepted: number; wrong: number }>; notes: string[] };
+export type Numbers = { generated: string; commit: string; sets: Record<string, Set>; cord?: Record<string, { receipts: number; accepted: number; wrong: number }>; notes: string[];
+  parliament?: { photo?: { pages: number; rows: Row[] } | null; published?: { pages: number; rows: Row[] } | null;
+    totals?: { both: Tot; december?: Tot & { list: { id: string; ministry: string; subject: string; page: number; url: string; heading: string; rows_add_up_to: string; page_prints: string; off: string }[] } } } };
+type Tot = { tables_with_a_closing_total: number; tables_flagged: number; totals_flagged: number; totals_confirmed_by_text: number };
 
 export const pct = (x: number, d = 1) => (100 * x).toFixed(d) + "%";
 export const n = (x: number) => x.toLocaleString("en-IN");
@@ -41,7 +44,8 @@ export function Evidence({ nums }: { nums: Numbers | null }) {
         ))}
       </div>
       {main.curve && <TradeOff curve={main.curve} />}
-      <h3 className="ev-h3">Earlier rounds, each frozen before it ran</h3>
+      {nums.parliament?.totals?.both && <Parliament p={nums.parliament} />}
+      <h3 className="ev-h3">Election sheets: earlier rounds, each frozen before it ran</h3>
       <ul className="ev-notes">
         {hist.map(h => { const k = h.rows.find(r => r.id === "kul")!; const p = h.rows.find(r => r.id === "published_raw"); return (
           <li key={h.label}>{h.label}: Kul {pct(k.wrong_share, 2)} wrong at {pct(k.accepted_share, 0)} accepted{p ? <>; Patram as published {pct(p.wrong_share, 1)} wrong</> : null}.</li>
@@ -58,6 +62,22 @@ export function Evidence({ nums }: { nums: Numbers | null }) {
       )}
       <p className="muted">From numbers.json, commit {nums.commit}, generated {nums.generated}. One command reproduces every number: see the code.</p>
     </section>
+  );
+}
+
+function Parliament({ p }: { p: NonNullable<Numbers["parliament"]> }) {
+  const b = p.totals!.both, d = p.totals!.december, ph = p.photo;
+  const k = ph?.rows.find(r => r.id === "kul"), raw = ph?.rows.find(r => r.id === "patram");
+  return (
+    <div className="parl">
+      <h3 className="ev-h3">Tables given to Parliament that do not add up</h3>
+      <p><b>{b.tables_flagged} of {b.tables_with_a_closing_total}</b> whole tables from Lok Sabha answers (July, August and 21 December 2026) print a total their own rows miss: {b.totals_flagged} totals. The PDF's own text, added up without any model, confirms {b.totals_confirmed_by_text} of {b.totals_flagged}.</p>
+      {d && <div className="table-wrap parl-t"><table className="ev">
+        <thead><tr><th>Tabled 21 December 2026</th><th>Column</th><th>Rows add up to</th><th>Page prints</th><th>Off by</th></tr></thead>
+        <tbody>{d.list.map((x, i) => <tr key={i}><td><a href={x.url} rel="noopener">{x.subject}</a>, page {x.page}</td><td>{x.heading}</td><td>{x.rows_add_up_to}</td><td>{x.page_prints}</td><td>{x.off}</td></tr>)}</tbody>
+      </table></div>}
+      {k && raw && <p className="muted">The same {ph!.pages} December pages as a blurred phone photo (synthetic damage): Patram alone {n(raw.wrong)} wrong of {n(raw.accepted)}; Kul accepts {pct(k.accepted_share, 0)}, {n(k.wrong)} wrong, and sends the rest to a person.</p>}
+    </div>
   );
 }
 

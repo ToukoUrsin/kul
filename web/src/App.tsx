@@ -22,7 +22,7 @@ function Findings({ list }: { list: Finding[] }) {
   // the page's own totals that its own rows do not reach: said in the page's numbers, nothing corrected
   return (
     <div className="findings" role="note">
-      <h3>{list.length === 1 ? "One printed total does" : `${list.length} printed totals do`} not match the rows</h3>
+      <h3>{list.every(f => f.same_twice) ? <>{list.length === 1 ? "One printed total does" : `${list.length} printed totals do`} not match the rows</> : <>{list.length === 1 ? "One total does" : `${list.length} totals do`} not close as read</>}</h3>
       <ul>
         {list.slice(0, 4).map((f, i) => (
           <li key={i}>

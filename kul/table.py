@@ -290,6 +290,8 @@ def decide(page, second, n, tau=TAU, tau_unchecked=TAU_UNCHECKED, use_second=Tru
     # the serial column is a row's name, not a number to check
     first = [A[i][0] for i in range(len(page)) if A[i][0] is not None and not is_total(page[i])]
     serial = len(first) >= 3 and all(b - a == 1 for a, b in zip(first, first[1:])) and len(first) >= 0.6 * len(page)
+    every = [A[i][0] for i in range(len(page)) if A[i][0] is not None]      # spreadsheets number the Total row too
+    serial = serial or len(every) >= 5 and all(b - a == 1 for a, b in zip(every, every[1:])) and len(every) >= 0.9 * len(page)
     c0 = 1 if serial else 0
     totals = [i for i, r in enumerate(page) if is_total(r)]
     V = [list(r) for r in A]

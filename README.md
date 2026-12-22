@@ -1,22 +1,29 @@
-# Kul — every number on India's election result sheets, checked against the sheet's own totals
+# Kul: every number in India's public tables, checked against the table's own total
 
 **Live:** https://hk-bharatgen-hackathon-20.fly.dev · **Track 3: Zero silent errors** · Patram Innovision Hackathon by BharatGen
 
-In September 2026 the author of a public archive of India's booth-level election results, built from the Election
-Commission's PDFs ("garbled, scanned PDFs", in its README), audited it. In one Uttar Pradesh table "about a third of booth
-rows fail basic vote accounting"; in another "191 of 288 party vote columns hold another party's votes"
-([KNOWN-ISSUES.md](https://github.com/raphael-susewind/india-religion-politics/blob/master/KNOWN-ISSUES.md)). Errors like these are silent: nothing in the table says which numbers are wrong.
+In July 2026 a table given to the Lok Sabha said that 9,238 pedestrians were killed in Uttarakhand in 2025. The year before
+it was 303 ([question 1939, page 7](https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1939_spQtse.pdf?source=lsapps)).
+Nothing on the page marks it. But the page gives itself away: its rows add up to 48,961, and the total it prints is 48,039.
 
-On 18 June 2020 a PhD student asked India's DataMeet list for booth-level election returns: the official sheets exist, but as
-PDFs "of varying quality" that "will probably require a decent amount of work" ([the post](https://www.mail-archive.com/datameet@googlegroups.com/msg06789.html)).
+Official tables print their own totals. Kul has BharatGen's **Patram 1.5** read a page twice, finds the page's own
+arithmetic, and returns every number with a status: **accept**, **send for review** or **abstain**. A number is accepted
+when both reads agree and the sum it belongs to closes. When the reads differ and only one of them makes the sum close,
+the sum chooses. When both reads agree and the sum still does not close, Kul says so in the page's own numbers: then it is
+the page, not the reader. It never writes a value Patram did not read, and it corrects nothing on the page.
 
-After every Indian election, the result of each polling booth is published as Form 20, a "final result sheet" per
-constituency: one row per booth, one column per candidate, then valid votes, rejected, NOTA, total. Many states publish
-these as scanned PDFs — tilted, sideways, stamped, in Hindi or English. Researchers and newsrooms type them in by hand.
+It was built on Form 20, the booth-by-booth result sheet of every Indian election, which many states publish as crooked,
+stamped scans. The author of a [public archive](https://github.com/raphael-susewind/india-religion-politics/blob/master/KNOWN-ISSUES.md)
+of those results found in September 2026 that in one Uttar Pradesh table "about a third of booth rows fail basic vote accounting".
 
-Kul has BharatGen's **Patram 1.5** read every sheet, and returns every number with a status — **accept**, **send for
-review**, or **abstain** — decided by something the model cannot fake: the sheet's own arithmetic. Each row's candidate
-votes must add up to its printed total of valid votes; valid + rejected + NOTA must add up to its printed total.
+## What it finds in Parliament's own tables
+Tables from answers to the Lok Sabha: 45 pages from a random 260 answers of July and August 2026 (used to build this part of
+Kul), and 51 pages from all 250 answers tabled on 21 December 2026, fetched after this part was frozen (git tag
+`frozen-parliament`). On **71 of these pages a printed total closes, so the whole table is there. On 11 of the 71 Kul flags
+another printed total that its own rows do not add up to, 17 totals in all.** Each of the 17 was then recomputed from the PDF's own
+text, without any model (data/verify_totals.py): 17 of 17 confirmed. One table was tabled twice and is counted twice. On the
+21 December pages alone: 4 of 34 pages, 5 totals. Some gaps are 1 or 2, some are thousands; Kul does not know why, only that the
+page disagrees with itself. The list: eval/sets/parliament*_totals.json.
 
 <!-- RESULTS -->
 
@@ -93,69 +100,76 @@ votes must add up to its printed total of valid votes; valid + rejected + NOTA m
 | Kul: two reads agree + the receipt's sum closes | 61 of 95 | 0 |
 | Kul, or Patram's confidence >= -0.001 | 73 of 95 | 0 |
 
-All numbers: numbers.json (commit 04ddcf6). Reproduce: `python eval/reproduce.py`.
+All numbers: numbers.json (commit 0db1735). Reproduce: `python eval/reproduce.py`.
 <!-- /RESULTS -->
 
-## How it works (one page through Kul)
-1. **Straighten and turn.** Scans are often tilted, so a row's right-hand columns drift into the next row. Kul levels
-   the page (projection-profile deskew). If the rows Patram reads still do not add up, Kul reads the page turned a quarter
-   each way and keeps the orientation whose rows add up best — the sums decide which way is up.
-2. **Read twice with Patram 1.5.** A plain table prompt asks for the table as CSV, empty cells kept empty. Then each band of
-   about six rows is cropped, enlarged and read again as a second, independent read. Patram's own token
-   log-probabilities come back with every cell.
-3. **Find the sheet's arithmetic.** Kul discovers which column is the sum of which run of columns by testing every
-   candidate equation on the rows it read (no template per state; it works on any table that prints its own totals).
-4. **Decide every cell.** Accept when both reads agree, the row's sums close and Patram is confident; "resolved" when
-   the reads differ on one number and only one of the two values makes the sums close (the arithmetic chooses between
-   two values Patram read — it never writes a value); review otherwise; abstain when nothing is readable. If a page's
-   sums cannot be found for most of its columns, every number on it goes to a person.
+Reading note on the 21 December pages as published: both numbers counted wrong for Kul are one printed total (3691) that the PDF's
+text layer splits into "3", "69" and "1"; Kul read 3691. The key stays as it was. On such clean pages Patram alone is
+almost never wrong, and Kul's use there is the totals above.
 
-Patram does all the reading, including choosing which way up a page is: no other OCR or vision model runs anywhere in Kul.
+**A fixed confidence cut does not travel.** On the forwarded-photo pages the cut -0.003 lets through 10.2% wrong numbers on the
+July and August pages (180 of 1,771) and 0.15% on the December ones (2 of 1,297). The printed totals let through 0.2% (3 of 1,422)
+and 0.1% (1 of 1,086). On the December photos alone, Kul and that cut are level; you only know which cut to use afterwards.
+
+## How it works (one page through Kul)
+0. **What is this page?** One short question to Patram: do the rows stand for polling stations, something else, or is there no table?
+   Election sheets take path A, other tables path B, a page without a table is refused in plain words. Of a longer PDF, Kul picks the page with the table.
+1. **Straighten and turn.** Scans are often tilted, so a row's right-hand columns drift into the next row. Kul levels
+   the page (projection-profile deskew). On election sheets, if the rows still do not add up, Kul reads the page turned a quarter each
+   way and keeps the orientation whose rows add up best: the sums decide which way is up.
+2. **Read twice with Patram 1.5.** The whole page as a table, empty cells kept empty; then every six or seven rows again, cropped and
+   enlarged, with the number of columns and their headings told to Patram (OCR 3.0: the prompt says which region, which format, which
+   labels). Patram's own token log-probabilities come back with every cell. When grouped headings repeat, Patram is asked for the wider heading too.
+3. **Find the page's arithmetic.** No template. A: which column is the sum of which run of columns. B: which rows the Total, Sub-total or
+   Grand Total row adds up, column by column, plus columns that are sums or differences of others. A rate or an average in the Total row is recognised as not a sum.
+4. **Decide every cell.** Accept, or "settled by the sum" when the reads differ and exactly one choice among Patram's own readings closes it
+   (refused when so many choices were possible that chance could close it); review otherwise; abstain when nothing is readable. If a page's sums cannot be found,
+   nothing on it is accepted as checked.
+
+Patram does all the reading: no other OCR or vision model runs anywhere in Kul. Code: path A kul/pipeline.py + decide.py, path B kul/table.py, the choice kul/auto.py.
 
 ## Evaluation
-- **Real scanned sheets, held out, in three rounds.** 118 pages never used while building Kul (Chhattisgarh 2023,
+- **Real scanned election sheets, held out, in three rounds.** 118 pages never used while building Kul (Chhattisgarh 2023,
   Bihar 2025, Odisha 2024), drawn at random: 34, then 42, then 42 pages. Before each round every page was transcribed twice,
   independently, both transcriptions were committed (eval/labels/), and that version of Kul was frozen with a git tag
   (frozen-heldout-v1, -v2, -v3). Each round's failures gave one fix, tested only on the next round's new pages. A number is a label only
   where both transcriptions agree and the row's printed arithmetic holds.
-- **Development set.** 27 other scanned pages, used to build Kul.
-- **Born-digital sheets.** Kerala 2026 Form 20: the PDF text layer is the answer key.
-- **Public benchmark.** CORD v2 receipts (test split): a receipt's item prices add up to its total; a receipt version of the same check (eval/cord/; the web app reads only tables with numbered rows).
+- **Tables from Parliament (path B).** 51 pages of 21 December 2026, the key is the PDF's own text, no arithmetic filters it; as published, and as a
+  phone photo forwarded in a chat (synthetic damage). 45 pages of July and August are the development set.
+- **Development set for path A.** 27 other scanned pages.
+- **Born-digital sheets.** Kerala 2026 Form 20, and 50 Kerala 2021 pages photocopied and turned: the PDF text layer is the answer key.
+- **Public benchmark.** CORD v2 receipts (test split, CC BY 4.0): a receipt's item prices add up to its total; a receipt version of the same check (eval/cord/).
 - **Baselines, from the same Patram reads.** Patram once, accept everything; Patram once with its own "unclear" marks;
-  Patram once with a cut on its own token confidence; the sheet's sums with a single read; and Qwen2.5-VL-7B through
-  the same gate.
+  Patram once with a cut on its own token confidence; the page's sums with a single read; and Qwen2.5-VL-7B through the same gate.
 
 Reproduce: `python eval/reproduce.py` re-scores every number from the stored Patram reads (eval/reads, no GPU);
 `python eval/reproduce.py --rerun` fetches every page from its public PDF (eval/sets/), calls a Patram 1.5 server
 (PATRAM_URL) and runs today's Kul on every set again; the frozen rounds run from their git tags.
 
 ## What is real, synthetic, or simulated
-- Every Form 20 page is a real public document from a Chief Electoral Officer's website (links in eval/labels and in the app).
-- The "forwarded photo" stress set is real Kerala pages with synthetic damage (half resolution, blur, noise, JPEG 20).
-- The answer keys for scanned pages were transcribed by AI agents (Claude) reading the images; they are test labels only.
+- Every page is a real public document: Form 20 from Chief Electoral Officers' websites, answers from sansad.in (links in eval/sets, eval/labels and in the app).
+- The forwarded-photo and photocopy sets are real pages with synthetic damage.
+- The answer keys for scanned election pages were transcribed by AI agents (Claude) reading the images; they are test labels only.
+- The bill, marksheet, cash book and village table in the 30-file user test were made for the test.
 
 ## Limits (where it fails)
 Full account in the write-up (docs/writeup.pdf). In short:
-- **A value that moves inside one sum is invisible to the sum.** A block of rows that slides by one on a curved page, or two
-  neighbouring candidates' votes swapped, still add up. Curved pages caused most wrong numbers in round 2.
-- **Columns no printed total covers** (tendered votes; blank columns after the total) rely only on the two reads agreeing:
-  33 of the 58 wrong numbers when round 2 was re-run with v3 were zeros written into such blank cells.
-- **Pages whose sums cannot be found go to a person whole** (a sideways photocopy, for example): about a quarter of numbers
-  on new pages go to a person.
-- **Out of scope, refused in plain words:** tables whose rows do not start with a serial number (bills, marksheets), images
-  under 1,000 pixels, password PDFs. In a test of 30 files a user might send, 27 gave right answers or clear refusals;
-  2 had wrong accepted numbers (the two kinds above) and 1 took 7 minutes before refusing.
-- On clean born-digital pages made into crooked photocopies (50 pages, key = the PDF's text), Kul ties Patram's own
-  confidence cut (11 wrong against 10 at about 97% accepted); all 11 are two rows on one page read under the wrong serial.
-- Hindi headings and village names are not scored.
-- The live app has two guards the frozen evaluation runs do not use: it splits a first cell like "80-पंडरीतराई" (booth
+- **Coverage is the price.** About a quarter of the numbers on new election scans go to a person, a third on Parliament pages (whole columns, when a
+  total does not close or the table runs over several pages), and four fifths on a badly blurred phone photo.
+- **What a sum cannot see.** Two mistakes that cancel out inside one sum, a block of rows that slides by one on a curved page, two neighbouring
+  votes swapped. On one page of the July and August photo set several misreads in one column cancelled out, and three got through.
+- **Columns no printed total covers** rely on the two reads agreeing: 33 of the 58 wrong numbers when round 2 was re-run with v3 were zeros written into such blank cells.
+- **Very wide tables** (18 or more narrow columns) can make Patram lose its place; Kul then accepts little or nothing.
+- **Against Patram's own confidence the margin is thin on easy pages:** on the photocopied Kerala pages Kul ties it (11 wrong against 10 at about 97% accepted).
+- Images under 800 pixels and password PDFs are refused in plain words. Hindi headings and village names are not scored.
+- The live app has two guards the frozen Form 20 runs do not use: it splits a first cell like "80-पंडरीतराई" (booth
   number joined to the village name) into two cells, and it skips the three extra page turns when Patram's page read runs
-  away into repeated text.
+  away into repeated text. After the freeze path B got one fix that changes no score: a serial column that also numbers the Total row is not summed.
 
 ## Run it
 - A Patram 1.5 server: `modal deploy serving/modal_app.py` (vLLM 0.30 with BharatGen's patch, one L40S, scales to zero),
   or BharatGen's own `vllm_patch/launch_vllm.sh` on any 24 GB+ GPU. Set `PATRAM_URL` (and `PATRAM_API_KEY` if you set one).
-- `pip install -r server/requirements.txt`, then `python -m kul.try_page page.png out.json`.
+- `pip install -r server/requirements.txt`, then `python -m kul.try_page page.png out.json` (election sheet) or `python -m kul.try_table page.png` (any other table).
 - Every number in this README: `python eval/reproduce.py` (no GPU, from eval/reads). Everything again from the public PDFs:
   `python eval/reproduce.py --rerun` (needs the server; some state election sites answer only Indian IP addresses).
 - Web app: `server/app.py` (FastAPI) + `web/` (React), `fly deploy`.

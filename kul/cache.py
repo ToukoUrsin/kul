@@ -7,7 +7,10 @@ DIR = os.environ.get("KUL_CACHE", os.path.join(os.path.dirname(os.path.dirname(o
 
 def key(image, prompt, **kw):
     h = hashlib.sha256()
-    buf = io.BytesIO(); image.save(buf, format="PNG"); h.update(buf.getvalue())
+    if os.environ.get("KUL_FAST"):          # live app: hash the pixels; the stored evaluation cache is keyed by the PNG bytes
+        h.update(repr((image.size, image.mode)).encode()); h.update(image.tobytes())
+    else:
+        buf = io.BytesIO(); image.save(buf, format="PNG"); h.update(buf.getvalue())
     h.update(prompt.encode()); h.update(json.dumps(kw, sort_keys=True).encode())
     model = os.environ.get("KUL_MODEL_TAG", "patram")  # which reader answered (patram, or a baseline model)
     if model != "patram":

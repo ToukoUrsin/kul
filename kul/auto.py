@@ -6,7 +6,7 @@ from .patram_client import ask
 from .pipeline import run_page
 from .render import _dark_rows
 from .read import read_raw
-from .table import run_table
+from .table import run_table, TOTAL
 
 KIND_PROMPT = ("Look at the main table on this page. What does each row stand for? Answer with exactly one of these: "
                "polling stations / something else / no table")
@@ -102,15 +102,23 @@ def web(res, img):
 
 
 def pick_page(doc):
-    """The page of a PDF that holds the table: the first with at least 6 ruled rows, else page 1. (0-based)"""
+    """The page of a PDF to read (0-based): the first whose ruled table has a Total row, else the one with the most ruled rows."""
     from PIL import Image
     import io
     best = (0, 0)
-    for i in range(min(doc.page_count, 15)):
-        g = Image.open(io.BytesIO(doc[i].get_pixmap(dpi=72).tobytes("png")))
-        n = ruled(g)
+    for i in range(min(doc.page_count, 25)):
+        n = 0
+        try:
+            for t in doc[i].find_tables(strategy="lines").tables:
+                rows = t.extract()
+                if len(rows) >= 5 and any(c and TOTAL.search(c) for r in rows[1:] for c in r[:3]):
+                    return i
+                n = max(n, len(rows))
+        except Exception:
+            pass
+        if not n and len(doc[i].get_text().strip()) < 40:      # a scanned page: count the ruled lines in the picture
+            g = np.asarray(Image.open(io.BytesIO(doc[i].get_pixmap(dpi=120).tobytes("png"))).convert("L"))
+            n = len(_dark_rows(np.where(g < 175, 0, 255), 0.4))
         if n > best[0]:
             best = (n, i)
-        if n >= 12:
-            return i
     return best[1] if best[0] >= 5 else 0

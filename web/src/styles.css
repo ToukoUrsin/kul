@@ -204,3 +204,11 @@ button.link { background: none; border: 0; font: inherit; font-weight: 600; colo
 .th-long { display: block; max-width: 150px; min-width: 70px; white-space: normal; line-height: 1.2; font-size: 13px; }
 .flag-row { flex: none; max-width: 45%; }
 .flag-why { text-align: right; }
+.drop { flex-wrap: wrap; }
+.drop-page { margin-left: auto; color: var(--ink-2); font-size: 15px; }
+.drop-page input { width: 64px; font: inherit; padding: 7px 9px; border: 1px solid var(--rule-2); border-radius: 8px; background: #fff; }
+.parl { margin-top: 26px; }
+.parl p { max-width: 74ch; color: var(--ink-2); }
+.parl p b { color: var(--ink); }
+.parl-t { max-height: none; max-width: 980px; }
+.parl-t .ev { max-width: none; }
