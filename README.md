@@ -102,7 +102,7 @@ page disagrees with itself. The list: eval/sets/parliament*_totals.json.
 | Kul: two reads agree + the receipt's sum closes | 61 of 95 | 0 |
 | Kul, or Patram's confidence >= -0.001 | 73 of 95 | 0 |
 
-All numbers: numbers.json (commit 96c7494). Reproduce: `python eval/reproduce.py`.
+All numbers: numbers.json (commit 824ed89). Reproduce: `python eval/reproduce.py`.
 <!-- /RESULTS -->
 
 Reading note on the 21 December pages as published: both numbers counted wrong for Kul are one printed total (3691) that the PDF's

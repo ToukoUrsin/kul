@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-22 04:54 UTC",
- "commit": "96c7494",
+ "generated": "2026-12-22 05:08 UTC",
+ "commit": "824ed89",
  "sets": {
   "heldout3": {
    "label": "Held-out set 3: 42 scanned pages never seen, Kul v3 frozen before the run",
@@ -2778,6 +2778,160 @@
     "tables_flagged": 11,
     "totals_flagged": 17,
     "totals_confirmed_by_text": 17
+   }
+  },
+  "matched": {
+   "parliament": {
+    "pages": 51,
+    "pages_with_sums": 37,
+    "cut": -9.178694017464295e-05,
+    "patram_all": {
+     "cells": 5918,
+     "accepted": 5861,
+     "wrong": 3
+    },
+    "kul": {
+     "cells": 5918,
+     "accepted": 3986,
+     "wrong": 2
+    },
+    "patram_cut": {
+     "cells": 5918,
+     "accepted": 3986,
+     "wrong": 1
+    },
+    "diff": 0.0002508780732563974,
+    "ci95": [
+     0.0,
+     0.0009319580258135465
+    ]
+   },
+   "parliament_photo": {
+    "pages": 51,
+    "pages_with_sums": 16,
+    "cut": -0.0020096360240131617,
+    "patram_all": {
+     "cells": 5926,
+     "accepted": 5783,
+     "wrong": 939
+    },
+    "kul": {
+     "cells": 5918,
+     "accepted": 1086,
+     "wrong": 1
+    },
+    "patram_cut": {
+     "cells": 5918,
+     "accepted": 1086,
+     "wrong": 0
+    },
+    "diff": 0.0009208103130755065,
+    "ci95": [
+     0.0,
+     0.00375
+    ]
+   },
+   "three_types": {
+    "pages": 41,
+    "pages_with_sums": 22,
+    "cut": -6.151010165922344e-05,
+    "patram_all": {
+     "cells": 3507,
+     "accepted": 2622,
+     "wrong": 22
+    },
+    "kul": {
+     "cells": 3496,
+     "accepted": 1328,
+     "wrong": 2
+    },
+    "patram_cut": {
+     "cells": 3499,
+     "accepted": 1328,
+     "wrong": 5
+    },
+    "diff": -0.002259036144578313,
+    "ci95": [
+     -0.010330578512396695,
+     0.0037735849056603774
+    ],
+    "types": {
+     "budget": {
+      "pages": 14,
+      "pages_with_sums": 3,
+      "cut": -4.386805812828243e-05,
+      "patram_all": {
+       "cells": 2094,
+       "accepted": 1225,
+       "wrong": 22
+      },
+      "kul": {
+       "cells": 2083,
+       "accepted": 438,
+       "wrong": 2
+      },
+      "patram_cut": {
+       "cells": 2084,
+       "accepted": 439,
+       "wrong": 3
+      },
+      "diff": -0.0022675029383925696,
+      "ci95": [
+       -0.022004889975550123,
+       0.014366669327160984
+      ]
+     },
+     "cag": {
+      "pages": 13,
+      "pages_with_sums": 9,
+      "cut": -8.654219709569588e-05,
+      "patram_all": {
+       "cells": 462,
+       "accepted": 446,
+       "wrong": 0
+      },
+      "kul": {
+       "cells": 462,
+       "accepted": 265,
+       "wrong": 0
+      },
+      "patram_cut": {
+       "cells": 462,
+       "accepted": 265,
+       "wrong": 0
+      },
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "coal": {
+      "pages": 14,
+      "pages_with_sums": 10,
+      "cut": -6.83045873302035e-05,
+      "patram_all": {
+       "cells": 951,
+       "accepted": 951,
+       "wrong": 0
+      },
+      "kul": {
+       "cells": 951,
+       "accepted": 625,
+       "wrong": 0
+      },
+      "patram_cut": {
+       "cells": 951,
+       "accepted": 624,
+       "wrong": 0
+      },
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
    }
   }
  },
