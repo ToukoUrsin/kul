@@ -9,15 +9,26 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 STATIC = os.path.join(ROOT, "web", "dist")
 SHEETS = os.path.join(ROOT, "web", "public", "sheets")
-# the GPU runs on a free monthly credit; most of December's went into the evaluation
-DAILY_CAP = int(os.environ.get("KUL_DAILY_CAP") or (12 if time.strftime("%Y-%m") == "2026-12" else 40))
+# The GPU runs on a free monthly credit. Most of December's went into the evaluation, so December has one total for all days.
+DAILY_CAP = int(os.environ.get("KUL_DAILY_CAP") or 40)
 PER_IP = int(os.environ.get("KUL_PER_IP", "10"))
+TIGHT_MONTH, MONTH_CAP, MONTH_PER_IP = "2026-12", int(os.environ.get("KUL_MONTH_CAP", "10")), 4
 LIMIT_S = int(os.environ.get("KUL_LIMIT_S", "420"))
 
 app = FastAPI()
 jobs = {}
 usage = collections.Counter()
-day = [time.strftime("%Y-%m-%d")]
+started = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+last_read = [0.0]                  # when Patram last answered this app; the GPU stays up for 180 s after that
+
+
+def _period():
+    """(what the count runs over, reads for everyone, reads per connection)"""
+    tight = time.strftime("%Y-%m", time.gmtime()) == TIGHT_MONTH
+    return (TIGHT_MONTH, MONTH_CAP, MONTH_PER_IP) if tight else (time.strftime("%Y-%m-%d", time.gmtime()), DAILY_CAP, PER_IP)
+
+
+day = [_period()[0]]
 lock = threading.Lock()
 turn = threading.Semaphore(3)      # pages read at the same time on this small machine; more wait their turn
 
@@ -25,31 +36,35 @@ turn = threading.Semaphore(3)      # pages read at the same time on this small m
 def _count(ip):
     """None when the read may run, else the reason it may not (a GPU costs money; these caps keep the demo free)."""
     with lock:
-        today = time.strftime("%Y-%m-%d")
-        if today != day[0]:
-            usage.clear(); day[0] = today
-        if usage["*"] >= DAILY_CAP:
-            return "Today's %d live reads for everyone are used up. The sheets above were read the same way; try again tomorrow (UTC)." % DAILY_CAP
-        if usage[ip] >= PER_IP:
-            return "You have used today's %d live reads from this connection. The sheets above were read the same way." % PER_IP
+        now, cap, per_ip = _period()
+        if now != day[0]:
+            usage.clear(); day[0] = now
+        when = "on 1 January" if now == TIGHT_MONTH else "tomorrow"
+        if usage["*"] >= cap:
+            return "The %d live reads the free GPU credit allows are used up. The sheets above were read the same way; live reads are back %s (UTC)." % (cap, when)
+        if usage[ip] >= per_ip:
+            return "You have used the %d live reads for one connection. The sheets above were read the same way; you can send more %s (UTC)." % (per_ip, when)
         usage["*"] += 1; usage[ip] += 1
         return None
 
 
+def _give_back(ip):
+    """A file that was refused before Patram saw it costs nothing, so it does not count."""
+    with lock:
+        for k in ("*", ip):
+            if usage[k] > 0: usage[k] -= 1
+
+
 @app.get("/api/health")
 def health():
-    return {"ok": True, "runs_today": usage["*"], "cap": DAILY_CAP}
+    now, cap, _ = _period()
+    return {"ok": True, "period": now, "reads": usage["*"] if now == day[0] else 0, "cap": cap, "since": started}
 
 
 @app.get("/api/gpu")
 def gpu():
-    import requests
-    url = os.environ.get("PATRAM_URL", "")
-    try:
-        r = requests.get(url + "/v1/models", headers={"Authorization": "Bearer " + os.environ.get("PATRAM_API_KEY", "")}, timeout=4)
-        return {"warm": r.ok}
-    except Exception:
-        return {"warm": False}
+    """Is the GPU awake? Answered from this app's own last read: asking the GPU server would wake it, and that costs money."""
+    return {"warm": time.time() - last_read[0] < 170}
 
 
 class Refuse(Exception):
@@ -116,13 +131,13 @@ def _finish(jid, img, out):
     jobs[jid].update(stage="done", result=out)
 
 
-def _work(jid, data, name, want=0):
+def _work(jid, data, name, want=0, ip=None):
     with turn:
         jobs[jid].update(stage="starting", t0=time.time())
-        _read(jid, data, name, want)
+        _read(jid, data, name, want, ip)
 
 
-def _read(jid, data, name, want):
+def _read(jid, data, name, want, ip=None):
     from PIL import Image
     from kul.auto import read_any, web
     try:
@@ -134,6 +149,7 @@ def _read(jid, data, name, want):
         jobs[jid]["stage"] = "reading"
         t = time.time()
         res = read_any(img, workers=6)
+        last_read[0] = time.time()
         img = res.pop("image", img)
         if res["mode"] != "form20":
             w = web(res, img) if res["rows"] else {"rows": [], "findings": [], "headers": None, "stats": None}
@@ -163,7 +179,9 @@ def _read(jid, data, name, want):
         _finish(jid, img, {"mode": "form20", "ncols": res["ncols"], "equations": res["equations"], "rows": res["rows"],
                            "bands": [list(map(int, b)) for b in res.get("bands", [])], "calls": res["calls"],
                            "seconds": round(time.time() - t, 1), "pages": pages, "page": at, "note": _note(res, pages, at)})
-    except Refuse as e:
+    except Refuse as e:            # only raised before the page goes to Patram
+        if ip:
+            _give_back(ip)
         jobs[jid].update(stage="error", error=str(e))
     except Exception as e:
         jobs[jid].update(stage="error", error="Kul could not read this page (" + str(e)[:200] + "). Try a clearer scan or a PNG/JPG of the page.")
@@ -179,13 +197,14 @@ async def run(request: Request, file: UploadFile = File(...), page: int = Form(0
     ip = request.headers.get("fly-client-ip") or request.client.host
     test = os.environ.get("KUL_TEST_TOKEN")
     sent = (request.headers.get("x-kul-test") or "").strip()
-    if not (test and sent and sent == test.strip()):
+    counted = not (test and sent and sent == test.strip())
+    if counted:
         why = _count(ip)
         if why:
             raise HTTPException(429, why)
     jid = uuid.uuid4().hex[:12]
     jobs[jid] = {"stage": "queued", "t0": time.time()}
-    threading.Thread(target=_work, args=(jid, data, file.filename or "", max(0, page)), daemon=True).start()
+    threading.Thread(target=_work, args=(jid, data, file.filename or "", max(0, page), ip if counted else None), daemon=True).start()
     return {"id": jid}
 
 
