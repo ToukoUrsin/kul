@@ -55,7 +55,7 @@ RERUN = [("heldout3", [], "heldout3.json"), ("heldout3", ["--as-given"], "heldou
          ("heldout1", [], "heldout1_v3prompt.json"), ("heldout1", ["--as-given"], "heldout_v1_asgiven.json"),
          ("dev", [], "scans_v6_blanks.json"),
          ("kerala26", [], "kerala26_clean.json"), ("kerala21", ["--forwarded"], "kerala21_forwarded.json"), ("copyset", ["--degrade", "3", "--tilt", "3"], "kerala21_copy.json"),
-         ("parliament21", [], "parliament21.json"), ("parliament21", ["--forwarded"], "parliament21_photo.json")]
+         ("parliament21", [], "parliament21.json"), ("parliament21", ["--forwarded"], "parliament21_photo.json"), ("threetypes", [], "threetypes.json")]
 
 
 def rerun():
@@ -76,7 +76,7 @@ def rerun():
                 pymupdf.open(pdf)[p["page"] - 1].get_pixmap(dpi=p.get("dpi", 150)).save(img)
             idx.append({**p, "image": img})
         ip = os.path.join(tmp, name + ".json"); json.dump(idx, open(ip, "w"))
-        if name.startswith("parliament"):
+        if name.startswith("parliament") or name == "threetypes":
             subprocess.run([sys.executable, os.path.join(ROOT, "eval", "run_table.py"), "--index", ip, "--out", os.path.join(ROOT, "eval", "out", out), *flags], check=True)
             continue
         subprocess.run([sys.executable, os.path.join(ROOT, "eval", "run.py"), "--index", ip, "--out", os.path.join(ROOT, "eval", "out", out), *flags], check=True)

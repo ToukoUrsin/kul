@@ -4,8 +4,10 @@ type Row = { id: string; system: string; cells: number; accepted: number; wrong:
 type Pt = { cut: number; accepted_share: number; wrong_share: number; wrong: number };
 type Set = { label: string; pages: number; rows: Row[]; compare: Record<string, { pages: number; diff: number; ci95: [number, number] }>; curve?: { patram: Pt[]; kul: Pt[] } };
 export type Numbers = { generated: string; commit: string; sets: Record<string, Set>; cord?: Record<string, { receipts: number; accepted: number; wrong: number }>; notes: string[];
-  parliament?: { photo?: { pages: number; rows: Row[] } | null; published?: { pages: number; rows: Row[] } | null;
+  parliament?: { matched?: { three_types?: Match }; photo?: { pages: number; rows: Row[] } | null; published?: { pages: number; rows: Row[] } | null;
     totals?: { both: Tot; december?: Tot & { list: { id: string; ministry: string; subject: string; page: number; url: string; heading: string; rows_add_up_to: string; page_prints: string; off: string }[] } } } };
+type Cnt = { cells: number; accepted: number; wrong: number };
+type Match = { pages: number; kul: Cnt; patram_cut: Cnt };
 type Tot = { tables_with_a_closing_total: number; tables_flagged: number; totals_flagged: number; totals_confirmed_by_text: number };
 
 export const pct = (x: number, d = 1) => (100 * x).toFixed(d) + "%";
@@ -67,6 +69,7 @@ export function Evidence({ nums }: { nums: Numbers | null }) {
 
 function Parliament({ p }: { p: NonNullable<Numbers["parliament"]> }) {
   const b = p.totals!.both, d = p.totals!.december, ph = p.photo;
+  const m = p.matched?.three_types;
   const k = ph?.rows.find(r => r.id === "kul"), raw = ph?.rows.find(r => r.id === "patram");
   return (
     <div className="parl">
@@ -77,6 +80,7 @@ function Parliament({ p }: { p: NonNullable<Numbers["parliament"]> }) {
         <tbody>{d.list.map((x, i) => <tr key={i}><td><a href={x.url} rel="noopener">{x.subject}</a>, page {x.page}</td><td>{x.heading}</td><td>{x.rows_add_up_to}</td><td>{x.page_prints}</td><td>{x.off}</td></tr>)}</tbody>
       </table></div>}
       {k && raw && <p className="muted">The same {ph!.pages} December pages as a blurred phone photo (synthetic damage): Patram alone {n(raw.wrong)} wrong of {n(raw.accepted)}; Kul accepts {pct(k.accepted_share, 0)}, {n(k.wrong)} wrong, and sends the rest to a person.</p>}
+      {m && <p className="muted">On {m.pages} pages of state accounts, coal statistics and the Union Budget, Kul accepts {pct(m.kul.accepted / m.kul.cells, 0)} with {m.kul.wrong} wrong; Patram's own confidence, cut afterwards to accept as many, lets {m.patram_cut.wrong} through. That is no clear lead: outside election sheets, what Kul adds is the totals that do not add up.</p>}
     </div>
   );
 }
