@@ -30,6 +30,7 @@ def _period():
 
 day = [_period()[0]]
 lock = threading.Lock()
+KEEP_S, SEEN_S, READS_S = 30 * 60, 120, 10 * 60      # a visitor's page and result are deleted 2 minutes after the browser fetched them, 30 minutes after sending at the latest
 turn = threading.Semaphore(3)      # pages read at the same time on this small machine; more wait their turn
 
 
@@ -122,6 +123,36 @@ def _note(res, pages, at=1):
     return " ".join(notes) or None
 
 
+def _forget():
+    """Delete finished uploads from memory and disk. The machine is suspended when idle, not stopped, so nothing goes away by itself."""
+    now = time.time(); old = now - KEEP_S
+    for jid in [k for k, j in list(jobs.items()) if j["sent"] < old or now - j.get("seen", now) > SEEN_S]:
+        jobs.pop(jid, None)
+        for ext in (".jpg", ".json"):
+            try: os.remove(f"/tmp/kul_jobs/{jid}{ext}")
+            except OSError: pass
+    for top, limit in (("/tmp/kul_jobs", old), (os.environ.get("KUL_CACHE") or "/tmp/kul_cache", now - READS_S)):   # the pages, and Patram's raw reads of them
+        for d, _, names in os.walk(top):
+            for f in names:
+                p = os.path.join(d, f)
+                try:
+                    if os.path.getmtime(p) < limit: os.remove(p)
+                except OSError:
+                    pass
+
+
+def _sweep():
+    while True:
+        time.sleep(30)
+        try:
+            _forget()
+        except Exception as e:
+            print("sweep:", e, flush=True)
+
+
+threading.Thread(target=_sweep, daemon=True).start()
+
+
 def _finish(jid, img, out):
     buf = io.BytesIO(); img.convert("RGB").save(buf, "JPEG", quality=85)
     os.makedirs("/tmp/kul_jobs", exist_ok=True)
@@ -203,7 +234,7 @@ async def run(request: Request, file: UploadFile = File(...), page: int = Form(0
         if why:
             raise HTTPException(429, why)
     jid = uuid.uuid4().hex[:12]
-    jobs[jid] = {"stage": "queued", "t0": time.time()}
+    jobs[jid] = {"stage": "queued", "t0": time.time(), "sent": time.time()}
     threading.Thread(target=_work, args=(jid, data, file.filename or "", max(0, page), ip if counted else None), daemon=True).start()
     return {"id": jid}
 
@@ -214,20 +245,24 @@ def re_ok(jid):
 
 @app.get("/api/job/{jid}")
 def job(jid: str):
+    _forget()
     j = jobs.get(jid)
     if not j:
         p = f"/tmp/kul_jobs/{jid}.json"
         if re_ok(jid) and os.path.exists(p):
             return json.load(open(p)) | {"elapsed": 0}
-        raise HTTPException(404, "This read is no longer here: the server keeps a result only until it restarts. Send the page again.")
+        raise HTTPException(404, "This read is no longer here: the server deletes a page and its result once a browser has them. Send the page again.")
     el = time.time() - j["t0"]
     if j["stage"] in ("starting", "reading") and el > LIMIT_S:
         j.update(stage="error", error="Kul could not finish reading this page within %d minutes. The page may be very blurry, very small or very large; try a sharper scan, or a PNG of one page." % (LIMIT_S // 60))
-    return {k: v for k, v in j.items() if k != "t0"} | {"elapsed": round(el, 1)}
+    if j["stage"] == "done":
+        j.setdefault("seen", time.time())
+    return {k: v for k, v in j.items() if k not in ("t0", "sent", "seen")} | {"elapsed": round(el, 1)}
 
 
 @app.get("/api/job/{jid}/image")
 def job_image(jid: str):
+    _forget()
     p = f"/tmp/kul_jobs/{jid}.jpg"
     if not os.path.exists(p):
         raise HTTPException(404)

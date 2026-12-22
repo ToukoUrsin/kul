@@ -46,8 +46,13 @@ export function Upload({ onResult }: { onResult: (s: Sheet) => void }) {
       if (j.stage === "error") { clearInterval(tick); setPhase("error"); setMsg(j.error); }
       if (j.stage === "done") {
         clearInterval(tick); setPhase("done");
-        try { localStorage.setItem("kul_job_" + id, JSON.stringify({ name: f.name, result: j.result })); } catch {}
-        onResult(toSheet(j.result, f.name));
+        // the server deletes its copy of the page soon after this, so the browser keeps the picture too
+        const image = await fetch(j.result.image).then(r => r.ok ? r.blob() : Promise.reject(r.status)).then(b => new Promise<string>((ok, no) => {
+          const fr = new FileReader(); fr.onload = () => ok(String(fr.result)); fr.onerror = no; fr.readAsDataURL(b);
+        })).catch(() => j.result.image);
+        const result = { ...j.result, image };
+        try { localStorage.setItem("kul_job_" + id, JSON.stringify({ name: f.name, result })); } catch {}
+        onResult(toSheet(result, f.name));
       }
     }, 2500);
   }
@@ -55,7 +60,7 @@ export function Upload({ onResult }: { onResult: (s: Sheet) => void }) {
   return (
     <section id="try" className="try">
       <h2>Try a page of your own</h2>
-      <p>A Form 20 result sheet, an answer from Parliament, or any other table that prints its own total. PDF or image, up to 8 MB; from a longer PDF Kul reads the page with the table. Pages are read live by Patram 1.5 on a GPU. The result stays in this browser so you can reload it; the server keeps nothing once it goes idle, and uses pages for nothing else.</p>
+      <p>A Form 20 result sheet, an answer from Parliament, or any other table that prints its own total. PDF or image, up to 8 MB; from a longer PDF Kul reads the page with the table. Pages are read live by Patram 1.5 on a GPU. The result stays in this browser so you can reload it. The server deletes its copy a few minutes after your browser has it, and uses pages for nothing else.</p>
       <div className={"drop" + (busy ? " busy" : "")}
         onDragOver={e => e.preventDefault()}
         onDrop={e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) send(f); }}>
