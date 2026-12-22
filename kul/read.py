@@ -71,6 +71,25 @@ def read_csv(image, prompt=PAGE_PROMPT, max_tokens=6000):
             "rows": _cells_from_tokens(r["text"], r["logprobs"])}
 
 
+def read_raw(image, prompt, max_tokens=6000):
+    """Patram's text and token log-probabilities for one prompt (kul/table.py splits it into cells itself)."""
+    from . import cache
+    k = cache.key(image, prompt, max_tokens=max_tokens, logprobs=1)
+    r = cache.get(k)
+    if r is None:
+        for attempt in range(3):
+            try:
+                r = ask(prompt, [image], max_tokens=max_tokens, logprobs=1)
+                break
+            except Exception:
+                if attempt == 2:
+                    raise
+                import time; time.sleep(5)
+        r["logprobs"] = [[t[0], t[1]] for t in (r["logprobs"] or [])]
+        cache.put(k, r)
+    return r
+
+
 def read_header(image):
     r = ask(HEADER_PROMPT, [image], max_tokens=600)
     return [l.strip(" -*\t") for l in r["text"].splitlines() if l.strip()]
