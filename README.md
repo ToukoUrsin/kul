@@ -189,7 +189,7 @@ Full account in the write-up (docs/writeup.pdf). In short:
 ## Run it
 - A Patram 1.5 server: `modal deploy serving/modal_app.py` (vLLM 0.30 with BharatGen's patch, one L40S, scales to zero),
   or BharatGen's own `vllm_patch/launch_vllm.sh` on any 24 GB+ GPU. Set `PATRAM_URL` (and `PATRAM_API_KEY` if you set one).
-- `pip install -r server/requirements.txt`, then `python -m kul.try_page page.png out.json` (election sheet) or `python -m kul.try_table page.png` (any other table).
+- `python3 -m venv .venv && . .venv/bin/activate && pip install -r server/requirements.txt` (Python 3.10 to 3.15), then `python -m kul.try_page page.png out.json` (election sheet) or `python -m kul.try_table page.png` (any other table).
 - Every number in this README: `python eval/reproduce.py` (no GPU, from eval/reads). Everything again from the public PDFs:
   `python eval/reproduce.py --rerun` (needs the server; some state election sites answer only Indian IP addresses).
 - Web app: `server/app.py` (FastAPI) + `web/` (React), `fly deploy`.

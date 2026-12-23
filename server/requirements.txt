@@ -2,7 +2,11 @@ fastapi==0.115.6
 uvicorn==0.32.1
 python-multipart==0.0.20
 requests==2.32.3
-pillow==11.0.0
-numpy==2.2.1
-pymupdf==1.25.1
+# the pinned versions of these three have no ready-made files for Python 3.14 and newer
+pillow==11.0.0; python_version < "3.14"
+numpy==2.2.1; python_version < "3.14"
+pymupdf==1.25.1; python_version < "3.14"
+pillow>=12; python_version >= "3.14"
+numpy>=2.3; python_version >= "3.14"
+pymupdf>=1.26; python_version >= "3.14"
 pillow-heif
