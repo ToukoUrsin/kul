@@ -17,7 +17,7 @@
    "page_prints": "15,24,490",
    "off": "33",
    "text_layer_sum": "15,24,523",
-   "text_layer_numbers": 41,
+   "text_layer_added_by": "position",
    "confirmed": true
   },
   {
@@ -33,7 +33,7 @@
    "page_prints": "313.04",
    "off": "0.09",
    "text_layer_sum": "312.95",
-   "text_layer_numbers": 39,
+   "text_layer_added_by": "position",
    "confirmed": true
   },
   {
@@ -48,8 +48,8 @@
    "rows_add_up_to": "5,654",
    "page_prints": "5,655",
    "off": "1",
-   "text_layer_sum": null,
-   "text_layer_numbers": 0,
+   "text_layer_sum": "5,654",
+   "text_layer_added_by": "table cells",
    "confirmed": true
   },
   {
@@ -65,7 +65,7 @@
    "page_prints": "8,177",
    "off": "138",
    "text_layer_sum": "8,315",
-   "text_layer_numbers": 21,
+   "text_layer_added_by": "position",
    "confirmed": true
   },
   {
@@ -81,7 +81,7 @@
    "page_prints": "9,917",
    "off": "224",
    "text_layer_sum": "9,693",
-   "text_layer_numbers": 23,
+   "text_layer_added_by": "position",
    "confirmed": true
   }
  ]

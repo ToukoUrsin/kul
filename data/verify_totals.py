@@ -24,7 +24,7 @@ def by_position(page, total_text, rows_text):
     best = None
     for t in [w for w in words if w[4] == total_text]:
         cx0, cx1 = t[0], t[2]
-        col = [w for w in words if w[3] < t[1] + 1 and K.num(w[4]) is not None and min(w[2], cx1) - max(w[0], cx0) > 0.25 * min(w[2] - w[0], cx1 - cx0)]
+        col = [w for w in words if (w[1] + w[3]) / 2 < t[1] and K.num(w[4]) is not None and min(w[2], cx1) - max(w[0], cx0) > 0.25 * min(w[2] - w[0], cx1 - cx0)]
         want = [K.num(x) for x in rows_text if K.num(x) is not None]
         col.sort(key=lambda w: w[1]); got = [K.num(w[4]) for w in col][-len(want):]      # headings (years) stand above the first row
         if best is None or sum(a == b for a, b in zip(got, want)) > best[2]:
@@ -41,9 +41,10 @@ for f in sorted(os.listdir(sys.argv[2])):
     said = {(c["sum"], c["printed"]) for c in K.decide(key, {i: r for i, r in enumerate(key)}, len(key[0]))["checks"] if c["kind"] == "col" and c["state"] == "off"}
     for c in off:
         i, j = c["target"]; b = by_position(pymupdf.open(items[p["id"].rsplit("-", 1)[0]]["file"])[p["page"] - 1], pg[i][j][0], [r[j][0] for k, r in enumerate(pg) if k < i and not K.is_total(r)])
+        cells = (c["sum"], c["printed"]) in said; where = b and K.show(b[0]) == c["sum"]      # by position first; where several tables or a "Rs." sign break that, the PDF's table cells
         out.append({"id": p["id"], "date": p["date"], "ministry": p["ministry"], "subject": " ".join(p["subject"].split()), "page": p["page"], "url": p["pdf_url"], "column": j,
                     "heading": (o["headers"] or [""] * o["ncols"])[j], "rows_add_up_to": c["sum"], "page_prints": c["printed"], "off": c["off"],
-                    "text_layer_sum": K.show(b[0]) if b else None, "text_layer_numbers": b[1] if b else 0, "confirmed": bool(b and K.show(b[0]) == c["sum"]) or (c["sum"], c["printed"]) in said})
+                    "text_layer_sum": c["sum"] if where or cells else K.show(b[0]) if b else None, "text_layer_added_by": "position" if where else "table cells" if cells else None, "confirmed": bool(where or cells)})
 json.dump({"tables_with_a_closing_total": whole, "tables_flagged": len({x["id"] for x in out}), "totals_flagged": len(out), "totals_confirmed_by_text": sum(x["confirmed"] for x in out), "list": out},
           open(sys.argv[3], "w"), indent=1, ensure_ascii=False)
 print(whole, "tables with a closing total;", len({x["id"] for x in out}), "flagged;", len(out), "totals;", sum(x["confirmed"] for x in out), "confirmed by the text layer")
