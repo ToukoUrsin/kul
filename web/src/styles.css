@@ -163,7 +163,7 @@ button.more { font: inherit; font-size: 14px; color: var(--ink); background: non
 .bar-row { border-bottom: 1px solid #ece6da; font-size: 15px; }
 .bar-row.kul { background: var(--green-bg); border-radius: 8px; }
 .bar-cell { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.bar { display: inline-block; height: 10px; border-radius: 3px; background: var(--saffron-line); flex: 0 0 auto; max-width: 55%; }
+.bar { display: inline-block; height: 10px; border-radius: 3px; background: var(--saffron-line); flex: 0 0 auto; }
 .bar-row.kul .bar { background: var(--green); }
 .tradeoff { margin: 28px 0 8px; max-width: 760px; }
 .tradeoff figcaption { color: var(--ink-2); font-size: 15px; margin-bottom: 8px; max-width: 68ch; }

@@ -39,7 +39,7 @@ export function Evidence({ nums }: { nums: Numbers | null }) {
             <span className="bar-name" role="cell">{r.system}</span>
             <span className="bar-acc" role="cell">{pct(r.accepted_share, 0)}</span>
             <span className="bar-cell" role="cell">
-              <span className="bar" style={{ width: `${Math.max(0.6, (100 * r.wrong_share) / max)}%` }} />
+              <span className="bar" style={{ width: `${Math.max(0.6, (55 * r.wrong_share) / max)}%` }} />
               <b>{pct(r.wrong_share, 2)}</b> <span className="muted">({n(r.wrong)} of {n(r.accepted)})</span>
             </span>
           </div>
