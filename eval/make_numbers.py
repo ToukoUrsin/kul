@@ -143,8 +143,10 @@ from eval.parliament import numbers as parliament_numbers
 parliament = parliament_numbers()
 from eval.matched import numbers as matched_numbers
 if parliament: parliament["matched"] = matched_numbers()
+from eval.injection import numbers as injection_numbers
+injection = injection_numbers()
 commit = subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-out = {"generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "commit": commit, "sets": sets, "cord": cord, "cost": cost, "wrong_kinds": wrong_kinds, "label_check": label_check, "user_test": user_test, "parliament": parliament,
+out = {"generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "commit": commit, "sets": sets, "cord": cord, "cost": cost, "wrong_kinds": wrong_kinds, "label_check": label_check, "user_test": user_test, "parliament": parliament, "injection": injection,
        "notes": ["Wrong among accepted = accepted numbers that differ from the answer key. Brackets: 95% bootstrap intervals over pages.",
                  "Scanned pages: two independent transcriptions, committed before each frozen run (eval/labels). Kerala: the PDF text layer.",
                  "The forwarded-photo sets are real pages with synthetic damage.",

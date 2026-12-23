@@ -31,6 +31,8 @@ def rescore_parliament():
 
 def rescore():
     rescore_parliament()
+    print("== injection", flush=True)
+    subprocess.run([sys.executable, os.path.join(ROOT, "eval", "injection.py")], check=True)
     for out, folder in SETS.items():
         d = os.path.join(ROOT, "eval", "reads", folder)
         if not os.path.isdir(d):
@@ -80,6 +82,7 @@ def rerun():
             subprocess.run([sys.executable, os.path.join(ROOT, "eval", "run_table.py"), "--index", ip, "--out", os.path.join(ROOT, "eval", "out", out), *flags], check=True)
             continue
         subprocess.run([sys.executable, os.path.join(ROOT, "eval", "run.py"), "--index", ip, "--out", os.path.join(ROOT, "eval", "out", out), *flags], check=True)
+    subprocess.run([sys.executable, os.path.join(ROOT, "eval", "injection.py"), "--run", tmp], check=True)      # the stamped pages are in the repo; tmp holds the same pages without the stamp
     subprocess.run([sys.executable, os.path.join(ROOT, "eval", "make_numbers.py")], check=True)
 
 
