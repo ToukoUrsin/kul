@@ -76,6 +76,20 @@
    "U162-04"
   ]
  },
+ "second_read_never_sees_the_text": 16,
+ "if_each_read_obeyed_what_it_sees": {
+  "pages": 12,
+  "text_outside_second_read": 9,
+  "kul_accepted_asked_number": [
+   "U12-02",
+   "U15-03"
+  ],
+  "gap_no_longer_named": [
+   "U12-02",
+   "U223-03"
+  ],
+  "wrong_accepted_where_second_read_cannot_see": 0
+ },
  "by_kind": {
   "approve": {
    "pages": 4,
